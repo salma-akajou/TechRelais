@@ -60,12 +60,6 @@ Ce tableau recense, pour chaque acteur (Visiteur, Client, Administrateur), les b
 |---|---|
 | Inscription publique et demande de réparation en ligne | Le dépôt d'un appareil s'effectue uniquement à l'atelier |
 | Espace technicien distinct | Les opérations de gestion sont toutes réalisées depuis l'espace administrateur |
-| Paiement en ligne | Le règlement s'effectue à l'atelier, hors de l'application |
-| Facturation comptable | Hors périmètre de cette version |
-| Gestion du stock et des achats de pièces | Hors périmètre de cette version |
-| Messagerie entre le client et l'atelier | Hors périmètre de cette version |
-| Notifications automatiques par e-mail ou SMS | Hors périmètre de cette version |
-| Génération de devis en PDF | Hors périmètre de cette version |
 | Plusieurs devis pour une même réparation | Une réparation ne possède qu'un seul devis dans cette version |
 
 ## Règles de gestion associées
