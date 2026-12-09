@@ -728,3 +728,349 @@ html {
     transition: none;
   }
 }
+
+/* ==================================================
+   TECHRELAIS — CONNEXION
+================================================== */
+
+.tr-login-page {
+  background: #edf7f4;
+}
+
+/* Centrage */
+
+.tr-login-layout {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 25px 0;
+}
+
+.tr-login-layout > .container {
+  max-width: 1080px;
+}
+
+/* Logo */
+
+.tr-login-brand-wrap {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.tr-login-brand-wrap .tr-brand {
+  font-size: 34px;
+}
+
+.tr-login-brand-wrap .tr-brand-icon {
+  width: 52px;
+  height: 46px;
+}
+
+.tr-login-brand-wrap .tr-brand-icon .bi-laptop {
+  font-size: 51px;
+}
+
+.tr-login-brand-wrap .tr-brand-icon .bi-wrench {
+  top: 9px;
+  left: 17px;
+  font-size: 19px;
+}
+
+/* Carte */
+
+.tr-login-card {
+  display: grid;
+  grid-template-columns: 43% 57%;
+  overflow: hidden;
+  border: 1px solid #dde8e4;
+  border-radius: 19px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgb(21 62 72 / 8%);
+}
+
+/* Photo */
+
+.tr-login-visual {
+  position: relative;
+  min-height: 490px;
+  overflow: hidden;
+  background: var(--tr-petrol);
+}
+
+.tr-login-visual > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.tr-login-visual::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(
+    transparent,
+    rgb(21 62 72 / 45%) 55%,
+    rgb(21 62 72 / 98%)
+  );
+}
+
+.tr-login-caption {
+  position: absolute;
+  right: 27px;
+  bottom: 28px;
+  left: 27px;
+  z-index: 1;
+}
+
+.tr-login-caption h2 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+}
+
+.tr-login-caption p {
+  margin: 0;
+  color: #edf7f4;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Formulaire */
+
+.tr-login-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 34px 36px;
+}
+
+.tr-login-content .tr-eyebrow {
+  margin-bottom: 12px;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+}
+
+.tr-login-content h1 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 2.5vw, 34px);
+  line-height: 1.3;
+  letter-spacing: -1px;
+}
+
+.tr-login-intro {
+  margin: 0 0 25px;
+  color: var(--tr-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.tr-login-field {
+  margin-bottom: 18px;
+}
+
+.tr-login-field .form-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--tr-petrol);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tr-login-field .form-control {
+  min-height: 47px;
+  padding: 11px 13px;
+  border: 1px solid #c8d5d9;
+  border-radius: 7px;
+  background: #ffffff;
+  color: var(--tr-text);
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.tr-login-field .form-control::placeholder {
+  color: #7b898e;
+  opacity: 1;
+}
+
+.tr-login-field .form-control:focus {
+  border-color: var(--tr-teal);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(8 127 121 / 12%);
+}
+
+/* Bouton œil */
+
+.tr-login-password {
+  position: relative;
+}
+
+.tr-login-password .form-control {
+  padding-right: 50px;
+}
+
+.tr-login-eye {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 36px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--tr-muted);
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.tr-login-eye:hover,
+.tr-login-eye[aria-pressed="true"] {
+  background: var(--tr-mint);
+  color: var(--tr-teal);
+}
+
+/* Connexion */
+
+.tr-login-submit {
+  width: 100%;
+  min-height: 47px;
+  margin-top: 5px;
+  cursor: pointer;
+}
+
+/* Encadré informatif */
+
+.tr-login-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 22px;
+  padding: 13px 15px;
+  border-radius: 8px;
+  background: var(--tr-mint);
+}
+
+.tr-login-info > i {
+  flex-shrink: 0;
+  color: var(--tr-teal);
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.tr-login-info p {
+  margin: 0;
+  color: var(--tr-petrol);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Message de la maquette */
+
+.tr-login-message {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--tr-border);
+  border-radius: 7px;
+  background: #f5f8f8;
+  color: var(--tr-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Retour à l’accueil */
+
+.tr-login-back {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.tr-login-back a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--tr-teal);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tr-login-back a:hover {
+  color: var(--tr-petrol);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Tablettes */
+
+@media (max-width: 991.98px) {
+  .tr-login-content {
+    padding: 30px 27px;
+  }
+
+  .tr-login-caption {
+    right: 22px;
+    left: 22px;
+  }
+
+  .tr-login-caption h2 {
+    font-size: 22px;
+  }
+}
+
+/* Téléphones */
+
+@media (max-width: 767.98px) {
+  .tr-login-layout {
+    padding: 28px 0;
+  }
+
+  .tr-login-layout > .container {
+    max-width: 540px;
+  }
+
+  .tr-login-brand-wrap {
+    margin-bottom: 24px;
+  }
+
+  .tr-login-brand-wrap .tr-brand {
+    font-size: 30px;
+  }
+
+  .tr-login-card {
+    grid-template-columns: 1fr;
+    border-radius: 15px;
+  }
+
+  .tr-login-visual {
+    display: none;
+  }
+
+  .tr-login-content {
+    padding: 30px 25px;
+  }
+
+  .tr-login-content h1 {
+    font-size: 29px;
+  }
+}
+
+@media (max-width: 399.98px) {
+  .tr-login-content {
+    padding: 27px 20px;
+  }
+
+  .tr-login-content h1 {
+    font-size: 26px;
+  }
+}
