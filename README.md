@@ -6,8 +6,6 @@ Elle permet d’enregistrer les clients et leurs appareils, de réaliser un diag
 
 Le client dispose d’un espace personnel pour consulter ses dossiers, accepter ou refuser un devis et suivre les interventions.
 
-Ce projet est réalisé dans le cadre de la formation **Développeur Web et Web Mobile (DWWM)**.
-
 ## Objectifs du projet
 
 - Centraliser les informations des clients et de leurs appareils.
