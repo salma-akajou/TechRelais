@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Gestion des clients — TechRelais</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="tr-admin-page tr-clients-page">
+
+  <!-- Barre latérale -->
+  <aside class="tr-admin-sidebar">
+
+    <div class="tr-admin-brand-wrap">
+      <a href="tableau-de-bord.html" class="tr-admin-brand">
+        <span class="tr-admin-logo-icon" aria-hidden="true">
+          <i class="bi bi-laptop"></i>
+          <i class="bi bi-wrench"></i>
+        </span>
+
+        <span>TechRelais</span>
+      </a>
+
+      <p>Espace administrateur</p>
+    </div>
+
+    <nav class="tr-admin-navigation"
+         aria-label="Navigation administrateur">
+
+      <a href="tableau-de-bord.html" class="tr-admin-nav-link">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a href="clients.html"
+         class="tr-admin-nav-link active"
+         aria-current="page">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Clients</span>
+      </a>
+
+      <a href="appareils.html" class="tr-admin-nav-link">
+        <i class="bi bi-laptop" aria-hidden="true"></i>
+        <span>Appareils</span>
+      </a>
+
+      <a href="reparations.html" class="tr-admin-nav-link">
+        <i class="bi bi-wrench" aria-hidden="true"></i>
+        <span>Réparations</span>
+      </a>
+
+    </nav>
+
+    <div class="tr-admin-sidebar-bottom">
+      <a href="../public/accueil.html" class="tr-admin-nav-link">
+        <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+        <span>Retour au site</span>
+      </a>
+
+      <a href="../public/connexion.html" class="tr-admin-nav-link">
+        <i class="bi bi-power" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <div class="tr-admin-main">
+
+    <!-- En-tête -->
+    <header class="tr-admin-header">
+      <div>
+        <h1>Gestion des clients</h1>
+        <p>
+          Retrouvez les coordonnées des clients et leurs appareils.
+        </p>
+      </div>
+
+      <div class="tr-admin-user">
+        <span class="tr-admin-avatar" aria-hidden="true">NB</span>
+
+        <div class="tr-admin-user-info">
+          <strong>Nadia Benali</strong>
+          <span>Administrateur</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="tr-clients-content">
+
+      <!-- Recherche et ajout -->
+      <div class="tr-clients-toolbar">
+
+        <div class="tr-clients-search">
+          <label for="recherche-client" class="visually-hidden">
+            Rechercher un client par nom, e-mail ou téléphone
+          </label>
+
+          <i class="bi bi-search" aria-hidden="true"></i>
+
+          <input
+            type="search"
+            id="recherche-client"
+            class="form-control"
+            placeholder="Rechercher un nom, un e-mail ou un téléphone…">
+        </div>
+
+        <a href="ajouter-client.html"
+           class="tr-admin-button tr-admin-button-primary">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          Ajouter un client
+        </a>
+
+      </div>
+
+      <!-- Liste des clients -->
+      <section class="tr-admin-panel tr-clients-panel"
+               aria-labelledby="titre-clients">
+
+        <div class="tr-admin-panel-header">
+          <div class="tr-clients-title">
+            <h2 id="titre-clients">Liste des clients</h2>
+
+            <span class="tr-clients-count"
+                  id="nombre-clients"
+                  aria-live="polite">
+              6 clients
+            </span>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table tr-admin-table tr-clients-table">
+
+            <caption class="visually-hidden">
+              Liste des clients, coordonnées et nombre d'appareils.
+            </caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Client</th>
+                <th scope="col">Adresse e-mail</th>
+                <th scope="col">Téléphone</th>
+                <th scope="col" class="text-center">Appareils</th>
+                <th scope="col" class="text-center">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr class="tr-client-row">
+                <th scope="row">
+                  <div class="tr-clients-person">
+                    <span class="tr-clients-initials" aria-hidden="true">
+                      LM
+                    </span>
+                    <span class="tr-client-name">Lina Morel</span>
+                  </div>
+                </th>
+
+                <td class="tr-client-email">
+                  lina.morel@example.com
+                </td>
+
+                <td class="tr-client-phone">06 12 34 56 78</td>
+
+                <td class="text-center">3</td>
+
+                <td>
+                  <div class="tr-clients-row-actions">
+                    <a href="detail-client.html?id=1"
+                       class="tr-admin-icon-button"
+                       aria-label="Consulter le client Lina Morel"
+                       title="Consulter">
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </a>
+
+                    <a href="modifier-client.html?id=1"
+                       class="tr-admin-icon-button"
+                       aria-label="Modifier le client Lina Morel"
+                       title="Modifier">
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="tr-client-row">
+                <th scope="row">
+                  <div class="tr-clients-person">
+                    <span class="tr-clients-initials" aria-hidden="true">
+                      AM
+                    </span>
+                    <span class="tr-client-name">Adam Martin</span>
+                  </div>
+                </th>
+
+                <td class="tr-client-email">
+                  adam.martin@example.com
+                </td>
+
+                <td class="tr-client-phone">06 23 45 67 89</td>
+
+                <td class="text-center">1</td>
+
+                <td>
+                  <div class="tr-clients-row-actions">
+                    <a href="detail-client.html?id=2"
+                       class="tr-admin-icon-button"
+                       aria-label="Consulter le client Adam Martin"
+                       title="Consulter">
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </a>
+
+                    <a href="modifier-client.html?id=2"
+                       class="tr-admin-icon-button"
+                       aria-label="Modifier le client Adam Martin"
+                       title="Modifier">
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="tr-client-row">
+                <th scope="row">
+                  <div class="tr-clients-person">
+                    <span class="tr-clients-initials" aria-hidden="true">
+                      SA
+                    </span>
+                    <span class="tr-client-name">Sarah Ali</span>
+                  </div>
+                </th>
+
+                <td class="tr-client-email">
+                  sarah.ali@example.com
+                </td>
+
+                <td class="tr-client-phone">06 34 56 78 90</td>
+
+                <td class="text-center">2</td>
+
+                <td>
+                  <div class="tr-clients-row-actions">
+                    <a href="detail-client.html?id=3"
+                       class="tr-admin-icon-button"
+                       aria-label="Consulter le client Sarah Ali"
+                       title="Consulter">
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </a>
+
+                    <a href="modifier-client.html?id=3"
+                       class="tr-admin-icon-button"
+                       aria-label="Modifier le client Sarah Ali"
+                       title="Modifier">
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="tr-client-row">
+                <th scope="row">
+                  <div class="tr-clients-person">
+                    <span class="tr-clients-initials" aria-hidden="true">
+                      KS
+                    </span>
+                    <span class="tr-client-name">Karim Said</span>
+                  </div>
+                </th>
+
+                <td class="tr-client-email">
+                  karim.said@example.com
+                </td>
+
+                <td class="tr-client-phone">06 45 67 89 01</td>
+
+                <td class="text-center">1</td>
+
+                <td>
+                  <div class="tr-clients-row-actions">
+                    <a href="detail-client.html?id=4"
+                       class="tr-admin-icon-button"
+                       aria-label="Consulter le client Karim Said"
+                       title="Consulter">
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </a>
+
+                    <a href="modifier-client.html?id=4"
+                       class="tr-admin-icon-button"
+                       aria-label="Modifier le client Karim Said"
+                       title="Modifier">
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="tr-client-row">
+                <th scope="row">
+                  <div class="tr-clients-person">
+                    <span class="tr-clients-initials" aria-hidden="true">
+                      ER
+                    </span>
+                    <span class="tr-client-name">Emma Robert</span>
+                  </div>
+                </th>
+
+                <td class="tr-client-email">
+                  emma.robert@example.com
+                </td>
+
+                <td class="tr-client-phone">06 56 78 90 12</td>
+
+                <td class="text-center">1</td>
+
+                <td>
+                  <div class="tr-clients-row-actions">
+                    <a href="detail-client.html?id=5"
+                       class="tr-admin-icon-button"
+                       aria-label="Consulter le client Emma Robert"
+                       title="Consulter">
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </a>
+
+                    <a href="modifier-client.html?id=5"
+                       class="tr-admin-icon-button"
+                       aria-label="Modifier le client Emma Robert"
+                       title="Modifier">
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="tr-client-row">
+                <th scope="row">
+                  <div class="tr-clients-person">
+                    <span class="tr-clients-initials" aria-hidden="true">
+                      YB
+                    </span>
+                    <span class="tr-client-name">Yacine Bernard</span>
+                  </div>
+                </th>
+
+                <td class="tr-client-email">
+                  yacine.bernard@example.com
+                </td>
+
+                <td class="tr-client-phone">06 67 89 01 23</td>
+
+                <td class="text-center">0</td>
+
+                <td>
+                  <div class="tr-clients-row-actions">
+                    <a href="detail-client.html?id=6"
+                       class="tr-admin-icon-button"
+                       aria-label="Consulter le client Yacine Bernard"
+                       title="Consulter">
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </a>
+
+                    <a href="modifier-client.html?id=6"
+                       class="tr-admin-icon-button"
+                       aria-label="Modifier le client Yacine Bernard"
+                       title="Modifier">
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Aucun résultat -->
+              <tr id="aucun-client" hidden>
+                <td colspan="5" class="tr-clients-empty">
+                  <i class="bi bi-search" aria-hidden="true"></i>
+                  <p>Aucun client ne correspond à votre recherche.</p>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer class="tr-admin-footer">
+      <p><strong>TechRelais</strong> · Espace administrateur</p>
+    </footer>
+
+  </div>
+
+  <!-- Recherche instantanée sur les données de la maquette -->
+  <script>
+    const recherche = document.getElementById("recherche-client");
+    const lignesClients = document.querySelectorAll(".tr-client-row");
+    const compteurClients = document.getElementById("nombre-clients");
+    const messageVide = document.getElementById("aucun-client");
+
+    function normaliser(texte) {
+      return texte
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "");
+    }
+
+    recherche.addEventListener("input", function () {
+      const terme = normaliser(recherche.value.trim());
+      const chiffres = terme.replace(/\D/g, "");
+      const rechercheTelephone =
+        chiffres !== "" && /^[\d\s()+.-]+$/.test(terme);
+
+      let nombreVisible = 0;
+
+      lignesClients.forEach(function (ligne) {
+        const nom = normaliser(
+          ligne.querySelector(".tr-client-name").textContent
+        );
+
+        const email = normaliser(
+          ligne.querySelector(".tr-client-email").textContent
+        );
+
+        const telephone =
+          ligne.querySelector(".tr-client-phone").textContent;
+
+        const correspond =
+          terme === "" ||
+          nom.includes(terme) ||
+          email.includes(terme) ||
+          (
+            rechercheTelephone &&
+            telephone.replace(/\D/g, "").includes(chiffres)
+          );
+
+        ligne.hidden = !correspond;
+
+        if (correspond) {
+          nombreVisible++;
+        }
+      });
+
+      compteurClients.textContent =
+        nombreVisible + (nombreVisible > 1 ? " clients" : " client");
+
+      messageVide.hidden = nombreVisible !== 0;
+    });
+  </script>
+
+</body>
+</html>

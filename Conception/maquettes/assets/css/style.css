@@ -5413,3 +5413,233 @@ html {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ==========================================
+   TECHRELAIS — GESTION DES CLIENTS
+   ========================================== */
+
+.tr-clients-content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.tr-clients-page .tr-admin-header {
+  margin-bottom: 30px;
+}
+
+/* Recherche et ajout */
+
+.tr-clients-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tr-clients-search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.tr-clients-search > i {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  color: var(--admin-muted);
+  font-size: 20px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.tr-clients-search .form-control {
+  min-height: 48px;
+  padding: 11px 16px 11px 47px;
+  border: 1px solid #bdcdd3;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--admin-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.tr-clients-search .form-control::placeholder {
+  color: #7a8991;
+  opacity: 1;
+}
+
+.tr-clients-search .form-control:focus {
+  border-color: var(--admin-teal);
+  box-shadow: 0 0 0 3px rgb(8 127 121 / 12%);
+}
+
+.tr-clients-toolbar > .tr-admin-button {
+  flex-shrink: 0;
+  min-height: 48px;
+  padding-right: 22px;
+  padding-left: 22px;
+}
+
+/* Panneau et titre */
+
+.tr-clients-panel {
+  padding-top: 24px;
+}
+
+.tr-clients-panel .tr-admin-panel-header {
+  margin-bottom: 23px;
+}
+
+.tr-clients-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 17px;
+}
+
+.tr-clients-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 13px;
+  border-radius: 25px;
+  background: #d9f3e9;
+  color: var(--admin-teal-dark);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Tableau */
+
+.tr-clients-table {
+  min-width: 900px;
+}
+
+.tr-clients-table > thead > tr > th {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.tr-clients-table > tbody > tr > th,
+.tr-clients-table > tbody > tr > td {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.tr-clients-person {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--admin-petrol);
+  white-space: nowrap;
+}
+
+.tr-clients-initials {
+  display: grid;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: #d9f5e9;
+  color: var(--admin-teal-dark);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tr-client-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tr-client-email,
+.tr-client-phone {
+  white-space: nowrap;
+}
+
+/* Actions */
+
+.tr-clients-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tr-clients-row-actions .tr-admin-icon-button {
+  width: 37px;
+  height: 33px;
+}
+
+.tr-clients-row-actions .bi-pencil {
+  font-size: 17px;
+}
+
+/* Aucun résultat */
+
+.tr-clients-table [hidden] {
+  display: none !important;
+}
+
+.tr-clients-table .tr-clients-empty {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.tr-clients-empty > i {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--admin-muted);
+  font-size: 27px;
+}
+
+.tr-clients-empty p {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 991.98px) {
+  .tr-clients-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .tr-clients-toolbar > .tr-admin-button {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .tr-clients-page .tr-admin-header {
+    margin-bottom: 24px;
+  }
+
+  .tr-clients-content {
+    gap: 22px;
+  }
+
+  .tr-clients-toolbar {
+    gap: 12px;
+  }
+
+  .tr-clients-toolbar > .tr-admin-button {
+    align-self: stretch;
+    width: 100%;
+  }
+
+  .tr-clients-search .form-control {
+    font-size: 12px;
+  }
+
+  .tr-clients-title {
+    gap: 12px;
+  }
+
+  .tr-clients-panel .tr-admin-panel-header {
+    margin-bottom: 18px;
+  }
+}
