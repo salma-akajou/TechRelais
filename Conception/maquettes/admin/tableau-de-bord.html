@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Tableau de bord administrateur — TechRelais</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="tr-admin-page">
+
+  <!-- Barre latérale -->
+  <aside class="tr-admin-sidebar">
+
+    <div class="tr-admin-brand-wrap">
+      <a href="tableau-de-bord.html" class="tr-admin-brand">
+        <span class="tr-admin-logo-icon" aria-hidden="true">
+          <i class="bi bi-laptop"></i>
+          <i class="bi bi-wrench"></i>
+        </span>
+
+        <span>TechRelais</span>
+      </a>
+
+      <p>Espace administrateur</p>
+    </div>
+
+    <nav class="tr-admin-navigation"
+         aria-label="Navigation administrateur">
+
+      <a href="tableau-de-bord.html"
+         class="tr-admin-nav-link active"
+         aria-current="page">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a href="clients.html" class="tr-admin-nav-link">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Clients</span>
+      </a>
+
+      <a href="appareils.html" class="tr-admin-nav-link">
+        <i class="bi bi-laptop" aria-hidden="true"></i>
+        <span>Appareils</span>
+      </a>
+
+      <a href="reparations.html" class="tr-admin-nav-link">
+        <i class="bi bi-wrench" aria-hidden="true"></i>
+        <span>Réparations</span>
+      </a>
+
+    </nav>
+
+    <div class="tr-admin-sidebar-bottom">
+      <a href="../public/accueil.html" class="tr-admin-nav-link">
+        <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+        <span>Retour au site</span>
+      </a>
+
+      <a href="../public/connexion.html" class="tr-admin-nav-link">
+        <i class="bi bi-power" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <div class="tr-admin-main">
+
+    <!-- En-tête -->
+    <header class="tr-admin-header">
+
+      <div>
+        <h1>Tableau de bord</h1>
+        <p>Une vue d’ensemble de l’activité de votre atelier.</p>
+      </div>
+
+      <div class="tr-admin-user">
+        <span class="tr-admin-avatar" aria-hidden="true">NB</span>
+
+        <div class="tr-admin-user-info">
+          <strong>Nadia Benali</strong>
+          <span>Administrateur</span>
+        </div>
+      </div>
+
+    </header>
+
+    <main class="tr-admin-dashboard">
+
+      <!-- Actions rapides -->
+      <div class="tr-admin-actions">
+
+        <a href="ajouter-client.html"
+           class="tr-admin-button tr-admin-button-outline">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          Ajouter un client
+        </a>
+
+        <a href="ajouter-reparation.html"
+           class="tr-admin-button tr-admin-button-primary">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          Enregistrer une réparation
+        </a>
+
+      </div>
+
+      <!-- Statistiques -->
+      <section class="tr-admin-stats"
+               aria-label="Statistiques de l’atelier">
+
+        <article class="tr-admin-stat">
+          <div class="tr-admin-stat-top">
+            <span class="tr-admin-stat-icon tr-admin-icon-mint">
+              <i class="bi bi-wrench" aria-hidden="true"></i>
+            </span>
+
+            <p class="tr-admin-stat-value">8</p>
+          </div>
+
+          <h2>Réparations en cours</h2>
+          <p class="tr-admin-stat-note">
+            Hors appareils prêts et restitués
+          </p>
+        </article>
+
+        <article class="tr-admin-stat">
+          <div class="tr-admin-stat-top">
+            <span class="tr-admin-stat-icon tr-admin-icon-amber">
+              <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+            </span>
+
+            <p class="tr-admin-stat-value">3</p>
+          </div>
+
+          <h2>Devis en attente</h2>
+          <p class="tr-admin-stat-note">
+            Réponse du client attendue
+          </p>
+        </article>
+
+        <article class="tr-admin-stat">
+          <div class="tr-admin-stat-top">
+            <span class="tr-admin-stat-icon tr-admin-icon-mint">
+              <i class="bi bi-box-seam" aria-hidden="true"></i>
+            </span>
+
+            <p class="tr-admin-stat-value">2</p>
+          </div>
+
+          <h2>Appareils prêts</h2>
+          <p class="tr-admin-stat-note">
+            À récupérer à l’atelier
+          </p>
+        </article>
+
+        <article class="tr-admin-stat">
+          <div class="tr-admin-stat-top">
+            <span class="tr-admin-stat-icon tr-admin-icon-teal">
+              <i class="bi bi-people" aria-hidden="true"></i>
+            </span>
+
+            <p class="tr-admin-stat-value">24</p>
+          </div>
+
+          <h2>Clients</h2>
+          <p class="tr-admin-stat-note">
+            Comptes enregistrés
+          </p>
+        </article>
+
+      </section>
+
+      <!-- Derniers dossiers -->
+      <section class="tr-admin-panel"
+               aria-labelledby="titre-dossiers">
+
+        <div class="tr-admin-panel-header">
+          <h2 id="titre-dossiers">Derniers dossiers</h2>
+
+          <a href="reparations.html" class="tr-admin-text-link">
+            Toutes les réparations
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table tr-admin-table">
+
+            <caption class="visually-hidden">
+              Les cinq derniers dossiers de réparation de l’atelier.
+            </caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Référence</th>
+                <th scope="col">Client</th>
+                <th scope="col">Appareil</th>
+                <th scope="col">Date de dépôt</th>
+                <th scope="col">Statut</th>
+                <th scope="col" class="text-center">Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <th scope="row" class="tr-admin-reference">
+                  TR-008
+                </th>
+
+                <td>Lina Morel</td>
+                <td>HP Pavilion</td>
+
+                <td>
+                  <time datetime="2026-12-09">09/12/2026</time>
+                </td>
+
+                <td>
+                  <span class="tr-admin-badge tr-admin-status-waiting">
+                    En attente de décision
+                  </span>
+                </td>
+
+                <td class="text-center">
+                  <a href="detail-reparation.html?id=8"
+                     class="tr-admin-icon-button"
+                     aria-label="Consulter le dossier TR-008"
+                     title="Consulter">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <tr>
+                <th scope="row" class="tr-admin-reference">
+                  TR-007
+                </th>
+
+                <td>Adam Martin</td>
+                <td>Acer Aspire</td>
+
+                <td>
+                  <time datetime="2026-12-09">09/12/2026</time>
+                </td>
+
+                <td>
+                  <span class="tr-admin-badge tr-admin-status-diagnostic">
+                    En diagnostic
+                  </span>
+                </td>
+
+                <td class="text-center">
+                  <a href="detail-reparation.html?id=7"
+                     class="tr-admin-icon-button"
+                     aria-label="Consulter le dossier TR-007"
+                     title="Consulter">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <tr>
+                <th scope="row" class="tr-admin-reference">
+                  TR-006
+                </th>
+
+                <td>Sarah Ali</td>
+                <td>Lenovo ThinkPad</td>
+
+                <td>
+                  <time datetime="2026-12-08">08/12/2026</time>
+                </td>
+
+                <td>
+                  <span class="tr-admin-badge tr-admin-status-progress">
+                    En réparation
+                  </span>
+                </td>
+
+                <td class="text-center">
+                  <a href="detail-reparation.html?id=6"
+                     class="tr-admin-icon-button"
+                     aria-label="Consulter le dossier TR-006"
+                     title="Consulter">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <tr>
+                <th scope="row" class="tr-admin-reference">
+                  TR-005
+                </th>
+
+                <td>Karim Said</td>
+                <td>Dell OptiPlex</td>
+
+                <td>
+                  <time datetime="2026-12-07">07/12/2026</time>
+                </td>
+
+                <td>
+                  <span class="tr-admin-badge tr-admin-status-ready">
+                    Prêt à récupérer
+                  </span>
+                </td>
+
+                <td class="text-center">
+                  <a href="detail-reparation.html?id=5"
+                     class="tr-admin-icon-button"
+                     aria-label="Consulter le dossier TR-005"
+                     title="Consulter">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <tr>
+                <th scope="row" class="tr-admin-reference">
+                  TR-004
+                </th>
+
+                <td>Emma Robert</td>
+                <td>Asus VivoBook</td>
+
+                <td>
+                  <time datetime="2026-12-06">06/12/2026</time>
+                </td>
+
+                <td>
+                  <span class="tr-admin-badge tr-admin-status-returned">
+                    Restitué
+                  </span>
+                </td>
+
+                <td class="text-center">
+                  <a href="detail-reparation.html?id=4"
+                     class="tr-admin-icon-button"
+                     aria-label="Consulter le dossier TR-004"
+                     title="Consulter">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- Appareils prêts -->
+      <aside class="tr-admin-notice">
+
+        <div class="tr-admin-notice-content">
+          <i class="bi bi-box-seam" aria-hidden="true"></i>
+          <p>2 appareils sont prêts à être récupérés.</p>
+        </div>
+
+        <a href="reparations.html?statut=PRET_A_RECUPERER"
+           class="tr-admin-text-link">
+          Voir les appareils prêts
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+
+      </aside>
+
+    </main>
+
+    <footer class="tr-admin-footer">
+      <p><strong>TechRelais</strong> · Espace administrateur</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
