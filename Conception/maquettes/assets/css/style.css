@@ -3867,3 +3867,782 @@ html {
     padding-left: 22px;
   }
 }
+
+/* ==========================================
+   TECHRELAIS — MON PROFIL
+   ========================================== */
+
+.tr-profile-page {
+  --profile-petrol: #153e48;
+  --profile-teal: #087f79;
+  --profile-teal-dark: #06645f;
+  --profile-text: #243d46;
+  --profile-muted: #627780;
+  --profile-background: #f3f5f6;
+  --profile-mint: #e7f6f1;
+  --profile-border: #d2dcdf;
+
+  margin: 0;
+  background: var(--profile-background);
+  color: var(--profile-text);
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tr-profile-page *,
+.tr-profile-page *::before,
+.tr-profile-page *::after {
+  box-sizing: border-box;
+}
+
+.tr-profile-page a {
+  text-decoration: none;
+}
+
+.tr-profile-page [hidden] {
+  display: none !important;
+}
+
+.tr-profile-page a:focus-visible,
+.tr-profile-page button:focus-visible {
+  outline: 3px solid var(--profile-teal);
+  outline-offset: 4px;
+}
+
+/* Barre latérale */
+
+.tr-profile-page .tr-client-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  width: 245px;
+  padding: 25px 14px 20px;
+  overflow-y: auto;
+  border-right: 1px solid var(--profile-border);
+  background: #fff;
+}
+
+.tr-profile-page .tr-client-brand-wrap {
+  margin-bottom: 42px;
+  text-align: center;
+}
+
+.tr-profile-page .tr-client-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--profile-petrol);
+  font-family: "Manrope", sans-serif;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.tr-profile-page .tr-client-logo-icon {
+  position: relative;
+  display: block;
+  width: 78px;
+  height: 64px;
+  color: var(--profile-teal);
+}
+
+.tr-profile-page .tr-client-logo-icon .bi-laptop {
+  position: absolute;
+  inset: -10px 0 auto;
+  font-size: 72px;
+  line-height: 1;
+}
+
+.tr-profile-page .tr-client-logo-icon .bi-wrench {
+  position: absolute;
+  top: 8px;
+  left: 27px;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.tr-profile-page .tr-client-brand-wrap p {
+  margin: 3px 0 0;
+  color: var(--profile-muted);
+  font-size: 16px;
+}
+
+.tr-profile-page .tr-client-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tr-profile-page .tr-client-nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 49px;
+  padding: 11px 15px;
+  border-radius: 7px;
+  color: var(--profile-petrol);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.tr-profile-page .tr-client-nav-link > i {
+  flex-shrink: 0;
+  font-size: 22px;
+}
+
+.tr-profile-page .tr-client-nav-link:hover {
+  background: #f1f7f6;
+  color: var(--profile-teal);
+}
+
+.tr-profile-page .tr-client-nav-link.active {
+  background: var(--profile-mint);
+  color: var(--profile-teal-dark);
+  font-weight: 700;
+}
+
+.tr-profile-page .tr-client-nav-link.active::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  border-radius: 7px 0 0 7px;
+  background: var(--profile-teal);
+  content: "";
+}
+
+.tr-profile-page .tr-client-sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 35px;
+}
+
+/* Structure */
+
+.tr-profile-page .tr-client-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin-left: 245px;
+  padding: 29px;
+}
+
+.tr-profile-header {
+  margin-bottom: 26px;
+}
+
+.tr-profile-header h1 {
+  margin: 0 0 5px;
+  color: var(--profile-petrol);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+
+.tr-profile-header p {
+  margin: 0;
+  color: var(--profile-muted);
+  font-size: 16px;
+}
+
+.tr-profile-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Bandeau d’identité */
+
+.tr-profile-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 155px;
+  padding: 28px 32px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #11535c, #153e48);
+  color: #fff;
+}
+
+.tr-profile-avatar {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex-shrink: 0;
+  width: 98px;
+  height: 98px;
+  place-items: center;
+  border-radius: 50%;
+  background: #d5f3e9;
+  color: var(--profile-petrol);
+  font-family: "Manrope", sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.tr-profile-identity {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding-left: 28px;
+  border-left: 1px solid rgb(255 255 255 / 28%);
+}
+
+.tr-profile-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+
+.tr-profile-name-row h2 {
+  margin: 0;
+  color: #fff;
+  font-family: "Manrope", sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.tr-profile-role {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 13px;
+  border-radius: 25px;
+  background: #09877e;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tr-profile-contact {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 23px;
+}
+
+.tr-profile-contact > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: #eef8f7;
+  font-size: 14px;
+}
+
+.tr-profile-contact > span > span {
+  overflow-wrap: anywhere;
+}
+
+.tr-profile-contact i {
+  flex-shrink: 0;
+  font-size: 19px;
+}
+
+/* Décor technique réalisé en CSS */
+
+.tr-profile-decoration {
+  position: absolute;
+  top: -10px;
+  right: -30px;
+  width: 230px;
+  height: 190px;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.tr-profile-decoration span {
+  position: absolute;
+  right: 0;
+  width: 170px;
+  height: 34px;
+  border-top: 2px solid #75d6c8;
+  border-left: 2px solid #75d6c8;
+  transform: skewX(-40deg);
+}
+
+.tr-profile-decoration span::before {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #75d6c8;
+  border-radius: 50%;
+  background: #153e48;
+  content: "";
+}
+
+.tr-profile-decoration span:nth-child(1) {
+  top: 20px;
+  right: 20px;
+}
+
+.tr-profile-decoration span:nth-child(2) {
+  top: 65px;
+  right: -10px;
+  width: 220px;
+}
+
+.tr-profile-decoration span:nth-child(3) {
+  top: 110px;
+  right: 15px;
+}
+
+.tr-profile-decoration span:nth-child(4) {
+  top: 155px;
+  right: -20px;
+  width: 210px;
+}
+
+/* Carte et onglets */
+
+.tr-profile-card {
+  overflow: hidden;
+  border: 1px solid var(--profile-border);
+  border-radius: 13px;
+  background: #fff;
+}
+
+.tr-profile-tabs {
+  gap: 23px;
+  padding: 0 25px;
+  border-bottom: 1px solid var(--profile-border);
+}
+
+.tr-profile-tabs .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 64px;
+  padding: 16px 11px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--profile-muted);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tr-profile-tabs .nav-link i {
+  font-size: 21px;
+}
+
+.tr-profile-tabs .nav-link:hover {
+  color: var(--profile-teal);
+}
+
+.tr-profile-tabs .nav-link.active {
+  border-bottom-color: var(--profile-teal);
+  background: transparent;
+  color: var(--profile-teal);
+}
+
+/* Formulaires */
+
+.tr-profile-form-body {
+  padding: 25px 28px 14px;
+}
+
+.tr-profile-section-heading {
+  margin-bottom: 18px;
+}
+
+.tr-profile-section-heading h2 {
+  margin: 0 0 5px;
+  color: var(--profile-petrol);
+  font-family: "Manrope", sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.tr-profile-section-heading p {
+  margin: 0;
+  color: var(--profile-muted);
+  font-size: 14px;
+}
+
+.tr-profile-form-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: center;
+  gap: 25px;
+  padding: 15px 0;
+}
+
+.tr-profile-form-row + .tr-profile-form-row {
+  border-top: 1px solid #e0e7e9;
+}
+
+.tr-profile-form-row > label {
+  margin: 0;
+  color: var(--profile-petrol);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tr-profile-form-row > div {
+  min-width: 0;
+}
+
+.tr-profile-page .form-control {
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 13px;
+  border: 1px solid #bdcbd0;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--profile-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.tr-profile-page .form-control:focus {
+  border-color: var(--profile-teal);
+  box-shadow: 0 0 0 3px rgb(8 127 121 / 12%);
+}
+
+/* Mot de passe */
+
+.tr-profile-password {
+  position: relative;
+}
+
+.tr-profile-password .form-control {
+  padding-right: 48px;
+}
+
+.tr-profile-eye {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--profile-muted);
+  font-size: 19px;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.tr-profile-eye:hover {
+  background: var(--profile-mint);
+  color: var(--profile-teal);
+}
+
+.tr-profile-hint {
+  margin: 5px 0 0;
+  color: var(--profile-muted);
+  font-size: 12px;
+}
+
+/* Barre d’action */
+
+.tr-profile-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 17px 28px;
+  border-top: 1px solid #e2e8ea;
+  background: #f1f4f5;
+}
+
+.tr-profile-form-footer p {
+  margin: 0;
+  color: var(--profile-muted);
+  font-size: 12px;
+}
+
+.tr-profile-submit {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 20px;
+  border: 1px solid var(--profile-teal);
+  border-radius: 7px;
+  background: var(--profile-teal);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tr-profile-submit:hover {
+  border-color: var(--profile-teal-dark);
+  background: var(--profile-teal-dark);
+}
+
+/* Messages */
+
+.tr-profile-message {
+  margin: 12px 0 8px;
+  padding: 12px 15px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.tr-profile-message-success {
+  border-color: #c4e4d6;
+  background: #eaf7f0;
+  color: #226447;
+}
+
+.tr-profile-message-error {
+  border-color: #edc9c2;
+  background: #fff0ed;
+  color: #984536;
+}
+
+/* Pied de page */
+
+.tr-profile-page .tr-client-footer {
+  margin-top: 28px;
+  padding-top: 15px;
+  border-top: 1px solid var(--profile-border);
+  color: var(--profile-muted);
+}
+
+.tr-profile-page .tr-client-footer p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.tr-profile-page .tr-client-footer strong {
+  color: var(--profile-petrol);
+  font-weight: 600;
+}
+
+/* Responsive */
+
+@media (max-width: 1199.98px) {
+  .tr-profile-banner {
+    padding: 25px;
+  }
+
+  .tr-profile-decoration {
+    opacity: 0.15;
+  }
+
+  .tr-profile-form-footer {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .tr-profile-page .tr-client-sidebar {
+    width: 210px;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .tr-profile-page .tr-client-main {
+    margin-left: 210px;
+    padding: 24px 20px;
+  }
+
+  .tr-profile-page .tr-client-brand {
+    font-size: 26px;
+  }
+
+  .tr-profile-page .tr-client-nav-link {
+    gap: 10px;
+    padding-right: 10px;
+    padding-left: 12px;
+    font-size: 14px;
+  }
+
+  .tr-profile-banner {
+    gap: 20px;
+  }
+
+  .tr-profile-avatar {
+    width: 78px;
+    height: 78px;
+    font-size: 29px;
+  }
+
+  .tr-profile-identity {
+    padding-left: 20px;
+  }
+
+  .tr-profile-name-row h2 {
+    font-size: 25px;
+  }
+
+  .tr-profile-form-row {
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .tr-profile-page .tr-client-sidebar {
+    position: static;
+    width: 100%;
+    padding: 18px;
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid var(--profile-border);
+  }
+
+  .tr-profile-page .tr-client-brand-wrap {
+    margin-bottom: 20px;
+  }
+
+  .tr-profile-page .tr-client-navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .tr-profile-page .tr-client-sidebar-bottom {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid var(--profile-border);
+  }
+
+  .tr-profile-page .tr-client-main {
+    min-height: auto;
+    margin-left: 0;
+    padding: 25px 18px;
+  }
+
+  .tr-profile-header h1 {
+    font-size: 32px;
+  }
+
+  .tr-profile-header p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .tr-profile-banner {
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 18px;
+  }
+
+  .tr-profile-avatar {
+    width: 62px;
+    height: 62px;
+    font-size: 24px;
+  }
+
+  .tr-profile-identity {
+    flex: 1;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .tr-profile-name-row {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .tr-profile-name-row h2 {
+    width: 100%;
+    font-size: 23px;
+  }
+
+  .tr-profile-contact {
+    gap: 8px;
+  }
+
+  .tr-profile-contact > span {
+    width: 100%;
+    gap: 7px;
+    font-size: 12px;
+  }
+
+  .tr-profile-contact i {
+    font-size: 15px;
+  }
+
+  .tr-profile-decoration {
+    display: none;
+  }
+
+  .tr-profile-tabs {
+    gap: 0;
+    padding: 0 10px;
+  }
+
+  .tr-profile-tabs > li {
+    flex: 1;
+  }
+
+  .tr-profile-tabs .nav-link {
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    min-height: 60px;
+    padding: 14px 6px;
+    font-size: 12px;
+  }
+
+  .tr-profile-tabs .nav-link i {
+    font-size: 18px;
+  }
+
+  .tr-profile-form-body {
+    padding: 22px 18px 14px;
+  }
+
+  .tr-profile-section-heading h2 {
+    font-size: 23px;
+  }
+
+  .tr-profile-section-heading p {
+    font-size: 13px;
+  }
+
+  .tr-profile-form-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 14px 0;
+  }
+
+  .tr-profile-form-footer {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 13px;
+    padding: 18px;
+  }
+
+  .tr-profile-submit {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tr-profile-page .fade {
+    transition: none;
+  }
+}
