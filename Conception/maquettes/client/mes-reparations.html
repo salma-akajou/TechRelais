@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mes réparations — TechRelais</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="tr-client-page tr-repairs-page">
+
+  <!-- Barre latérale -->
+  <aside class="tr-client-sidebar">
+
+    <div class="tr-client-brand-wrap">
+      <a href="tableau-de-bord.html" class="tr-client-brand">
+        <span class="tr-client-logo-icon" aria-hidden="true">
+          <i class="bi bi-laptop"></i>
+          <i class="bi bi-wrench"></i>
+        </span>
+
+        <span>TechRelais</span>
+      </a>
+
+      <p>Espace client</p>
+    </div>
+
+    <nav class="tr-client-navigation" aria-label="Navigation client">
+
+      <a href="tableau-de-bord.html" class="tr-client-nav-link">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a href="mes-appareils.html" class="tr-client-nav-link">
+        <i class="bi bi-laptop" aria-hidden="true"></i>
+        <span>Mes appareils</span>
+      </a>
+
+      <a href="mes-reparations.html"
+         class="tr-client-nav-link active"
+         aria-current="page">
+        <i class="bi bi-wrench" aria-hidden="true"></i>
+        <span>Mes réparations</span>
+      </a>
+
+      <a href="mon-profil.html" class="tr-client-nav-link">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span>Mon profil</span>
+      </a>
+
+    </nav>
+
+    <div class="tr-client-sidebar-bottom">
+      <a href="../public/accueil.html" class="tr-client-nav-link">
+        <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+        <span>Retour au site</span>
+      </a>
+
+      <a href="../public/connexion.html" class="tr-client-nav-link">
+        <i class="bi bi-power" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <div class="tr-client-main">
+
+    <!-- En-tête -->
+    <header class="tr-client-header">
+      <div>
+        <h1>Mes réparations</h1>
+        <p>
+          Consultez l’avancement de vos réparations
+          et les décisions à prendre.
+        </p>
+      </div>
+
+      <a href="mon-profil.html" class="tr-client-user">
+        <span class="tr-client-avatar" aria-hidden="true">LM</span>
+
+        <span class="tr-client-user-info">
+          <strong>Lina Morel</strong>
+          <span>Client</span>
+        </span>
+      </a>
+    </header>
+
+    <main class="tr-repairs-content">
+
+      <!-- Filtres -->
+      <section class="tr-repairs-filters" aria-label="Filtrer les réparations">
+
+        <div>
+          <label for="filtre-appareil" class="form-label">
+            Appareil
+          </label>
+
+          <select id="filtre-appareil" class="form-select">
+            <option value="">Tous les appareils</option>
+            <option value="1">HP Pavilion</option>
+            <option value="2">Lenovo ThinkPad</option>
+            <option value="3">Dell OptiPlex</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filtre-statut" class="form-label">
+            Statut
+          </label>
+
+          <select id="filtre-statut" class="form-select">
+            <option value="">Tous les statuts</option>
+            <option value="DEPOSE">Déposé</option>
+            <option value="EN_DIAGNOSTIC">En diagnostic</option>
+            <option value="EN_ATTENTE_DECISION">
+              En attente de décision
+            </option>
+            <option value="EN_REPARATION">En réparation</option>
+            <option value="PRET_A_RECUPERER">Prêt à récupérer</option>
+            <option value="RESTITUE">Restitué</option>
+          </select>
+        </div>
+
+      </section>
+
+      <!-- Liste -->
+      <section aria-labelledby="titre-dossiers">
+
+        <div class="tr-repairs-section-heading">
+          <h2 id="titre-dossiers">Mes dossiers</h2>
+
+          <span class="tr-repairs-count"
+                id="nombre-reparations"
+                aria-live="polite">
+            4 réparations
+          </span>
+        </div>
+
+        <div class="tr-repairs-table-card">
+          <div class="table-responsive">
+
+            <table class="table tr-repairs-table">
+              <caption class="visually-hidden">
+                Liste des réparations des appareils de Lina Morel.
+              </caption>
+
+              <thead>
+                <tr>
+                  <th scope="col">Référence</th>
+                  <th scope="col">Appareil</th>
+                  <th scope="col">Date de dépôt</th>
+                  <th scope="col">Statut</th>
+                  <th scope="col" class="text-center">Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr class="tr-repair-row"
+                    data-appareil="1"
+                    data-statut="EN_ATTENTE_DECISION">
+
+                  <th scope="row" class="tr-repair-reference">
+                    TR-004
+                  </th>
+
+                  <td>
+                    <div class="tr-repair-device">
+                      <strong>HP Pavilion</strong>
+                      <span>Ordinateur portable</span>
+                    </div>
+                  </td>
+
+                  <td>
+                    <time datetime="2026-12-09">09/12/2026</time>
+                  </td>
+
+                  <td>
+                    <span class="tr-repair-status tr-repair-status-waiting">
+                      En attente de décision
+                    </span>
+                  </td>
+
+                  <td class="text-center">
+                    <a href="detail-reparation.html?id=4"
+                       class="tr-repair-view"
+                       aria-label="Consulter la réparation TR-004"
+                       title="Consulter">
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </a>
+                  </td>
+
+                </tr>
+
+                <tr class="tr-repair-row"
+                    data-appareil="2"
+                    data-statut="EN_REPARATION">
+
+                  <th scope="row" class="tr-repair-reference">
+                    TR-003
+                  </th>
+
+                  <td>
+                    <div class="tr-repair-device">
+                      <strong>Lenovo ThinkPad</strong>
+                      <span>Ordinateur portable</span>
+                    </div>
+                  </td>
+
+                  <td>
+                    <time datetime="2026-12-05">05/12/2026</time>
+                  </td>
+
+                  <td>
+                    <span class="tr-repair-status tr-repair-status-progress">
+                      En réparation
+                    </span>
+                  </td>
+
+                  <td class="text-center">
+                    <a href="detail-reparation.html?id=3"
+                       class="tr-repair-view"
+                       aria-label="Consulter la réparation TR-003"
+                       title="Consulter">
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </a>
+                  </td>
+
+                </tr>
+
+                <tr class="tr-repair-row"
+                    data-appareil="3"
+                    data-statut="PRET_A_RECUPERER">
+
+                  <th scope="row" class="tr-repair-reference">
+                    TR-002
+                  </th>
+
+                  <td>
+                    <div class="tr-repair-device">
+                      <strong>Dell OptiPlex</strong>
+                      <span>Unité centrale</span>
+                    </div>
+                  </td>
+
+                  <td>
+                    <time datetime="2026-12-02">02/12/2026</time>
+                  </td>
+
+                  <td>
+                    <span class="tr-repair-status tr-repair-status-ready">
+                      Prêt à récupérer
+                    </span>
+                  </td>
+
+                  <td class="text-center">
+                    <a href="detail-reparation.html?id=2"
+                       class="tr-repair-view"
+                       aria-label="Consulter la réparation TR-002"
+                       title="Consulter">
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </a>
+                  </td>
+
+                </tr>
+
+                <tr class="tr-repair-row"
+                    data-appareil="1"
+                    data-statut="RESTITUE">
+
+                  <th scope="row" class="tr-repair-reference">
+                    TR-001
+                  </th>
+
+                  <td>
+                    <div class="tr-repair-device">
+                      <strong>HP Pavilion</strong>
+                      <span>Ordinateur portable</span>
+                    </div>
+                  </td>
+
+                  <td>
+                    <time datetime="2026-11-10">10/11/2026</time>
+                  </td>
+
+                  <td>
+                    <span class="tr-repair-status tr-repair-status-returned">
+                      Restitué
+                    </span>
+                  </td>
+
+                  <td class="text-center">
+                    <a href="detail-reparation.html?id=1"
+                       class="tr-repair-view"
+                       aria-label="Consulter la réparation TR-001"
+                       title="Consulter">
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </a>
+                  </td>
+
+                </tr>
+
+                <!-- Visible si aucun dossier ne correspond aux filtres -->
+                <tr id="aucune-reparation" hidden>
+                  <td colspan="5" class="tr-repairs-empty">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <p>Aucune réparation ne correspond à ces filtres.</p>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Rappel du devis en attente -->
+      <aside class="tr-repairs-quote-notice">
+        <div>
+          <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+          <p>Un devis attend votre réponse.</p>
+        </div>
+
+        <a href="detail-reparation.html?id=4#devis">
+          Consulter le devis
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </aside>
+
+    </main>
+
+    <footer class="tr-client-footer">
+      <p><strong>TechRelais</strong> · Espace client</p>
+    </footer>
+
+  </div>
+
+  <!-- Filtres de démonstration sur les données de la maquette -->
+  <script>
+    const filtreAppareil = document.getElementById("filtre-appareil");
+    const filtreStatut = document.getElementById("filtre-statut");
+    const lignes = document.querySelectorAll(".tr-repair-row");
+    const compteur = document.getElementById("nombre-reparations");
+    const messageVide = document.getElementById("aucune-reparation");
+
+    function filtrerReparations() {
+      let nombreVisible = 0;
+
+      lignes.forEach(function (ligne) {
+        const appareilCorrespond =
+          filtreAppareil.value === "" ||
+          ligne.dataset.appareil === filtreAppareil.value;
+
+        const statutCorrespond =
+          filtreStatut.value === "" ||
+          ligne.dataset.statut === filtreStatut.value;
+
+        const afficher = appareilCorrespond && statutCorrespond;
+
+        ligne.hidden = !afficher;
+
+        if (afficher) {
+          nombreVisible++;
+        }
+      });
+
+      compteur.textContent =
+        nombreVisible + (nombreVisible > 1 ? " réparations" : " réparation");
+
+      messageVide.hidden = nombreVisible !== 0;
+    }
+
+    // Applique le filtre transmis depuis la page « Mes appareils ».
+    const parametres = new URLSearchParams(window.location.search);
+    const appareilSelectionne = parametres.get("appareil");
+
+    const appareilExiste = Array.from(filtreAppareil.options).some(
+      function (option) {
+        return option.value === appareilSelectionne;
+      }
+    );
+
+    if (appareilExiste) {
+      filtreAppareil.value = appareilSelectionne;
+    }
+
+    filtreAppareil.addEventListener("change", filtrerReparations);
+    filtreStatut.addEventListener("change", filtrerReparations);
+
+    filtrerReparations();
+  </script>
+
+</body>
+</html>
