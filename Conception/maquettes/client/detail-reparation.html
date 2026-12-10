@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Détail de ma réparation — TechRelais</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="tr-client-page tr-detail-page">
+
+  <!-- Barre latérale -->
+  <aside class="tr-client-sidebar">
+
+    <div class="tr-client-brand-wrap">
+      <a href="tableau-de-bord.html" class="tr-client-brand">
+        <span class="tr-client-logo-icon" aria-hidden="true">
+          <i class="bi bi-laptop"></i>
+          <i class="bi bi-wrench"></i>
+        </span>
+
+        <span>TechRelais</span>
+      </a>
+
+      <p>Espace client</p>
+    </div>
+
+    <nav class="tr-client-navigation" aria-label="Navigation client">
+
+      <a href="tableau-de-bord.html" class="tr-client-nav-link">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a href="mes-appareils.html" class="tr-client-nav-link">
+        <i class="bi bi-laptop" aria-hidden="true"></i>
+        <span>Mes appareils</span>
+      </a>
+
+      <a href="mes-reparations.html" class="tr-client-nav-link active">
+        <i class="bi bi-wrench" aria-hidden="true"></i>
+        <span>Mes réparations</span>
+      </a>
+
+      <a href="mon-profil.html" class="tr-client-nav-link">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span>Mon profil</span>
+      </a>
+
+    </nav>
+
+    <div class="tr-client-sidebar-bottom">
+      <a href="../public/accueil.html" class="tr-client-nav-link">
+        <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+        <span>Retour au site</span>
+      </a>
+
+      <a href="../public/connexion.html" class="tr-client-nav-link">
+        <i class="bi bi-power" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <div class="tr-client-main">
+
+    <!-- En-tête -->
+    <header class="tr-client-header">
+      <div>
+        <h1>Détail de ma réparation</h1>
+
+        <p>
+          Retrouvez le diagnostic, votre devis
+          et le suivi de votre appareil.
+        </p>
+      </div>
+
+      <a href="mon-profil.html" class="tr-client-user">
+        <span class="tr-client-avatar" aria-hidden="true">LM</span>
+
+        <span class="tr-client-user-info">
+          <strong>Lina Morel</strong>
+          <span>Client</span>
+        </span>
+      </a>
+    </header>
+
+    <main class="tr-detail-content">
+
+      <div>
+        <a href="mes-reparations.html" class="tr-detail-back">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          Retour à mes réparations
+        </a>
+      </div>
+
+      <!-- Résumé du dossier -->
+      <section class="tr-detail-summary" aria-labelledby="titre-dossier">
+        <h2 id="titre-dossier">Dossier TR-004</h2>
+
+        <span class="tr-detail-badge tr-detail-badge-waiting">
+          En attente de décision
+        </span>
+      </section>
+
+      <!-- Appareil et dépôt -->
+      <section class="tr-detail-panel" aria-labelledby="titre-appareil">
+
+        <h2 id="titre-appareil">Appareil et dépôt</h2>
+
+        <div class="tr-detail-device">
+
+          <div class="tr-detail-device-photo">
+            <img
+              src="../assets/images/hp-pavilion.png"
+              alt="Ordinateur portable HP Pavilion"
+              width="800"
+              height="600">
+          </div>
+
+          <dl class="tr-detail-device-fields">
+            <div>
+              <dt>Appareil</dt>
+              <dd>HP Pavilion</dd>
+            </div>
+
+            <div>
+              <dt>Type</dt>
+              <dd>Ordinateur portable</dd>
+            </div>
+
+            <div>
+              <dt>Numéro de série</dt>
+              <dd>HP-PAV-001</dd>
+            </div>
+
+            <div>
+              <dt>Date de dépôt</dt>
+              <dd>
+                <time datetime="2026-12-09T09:30">
+                  09/12/2026 à 09:30
+                </time>
+              </dd>
+            </div>
+          </dl>
+
+        </div>
+
+        <div class="tr-detail-deposit-notes">
+          <div>
+            <h3>Panne signalée</h3>
+            <p>L’ordinateur ne charge plus et ne démarre pas.</p>
+          </div>
+
+          <div>
+            <h3>Accessoires confiés</h3>
+            <p>Chargeur secteur</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Diagnostic et devis -->
+      <div class="tr-detail-columns">
+
+        <section class="tr-detail-panel"
+                 aria-labelledby="titre-diagnostic">
+
+          <h2 id="titre-diagnostic">Diagnostic de l’atelier</h2>
+
+          <p class="tr-detail-paragraph">
+            Le chargeur est défectueux. Les tests réalisés avec un
+            chargeur compatible confirment que l’ordinateur fonctionne
+            correctement.
+          </p>
+
+        </section>
+
+        <section class="tr-detail-panel tr-detail-quote"
+                 id="devis"
+                 aria-labelledby="titre-devis">
+
+          <div class="tr-detail-panel-heading">
+            <h2 id="titre-devis">Votre devis</h2>
+
+            <span id="statut-devis"
+                  class="tr-detail-badge tr-detail-badge-waiting">
+              En attente
+            </span>
+          </div>
+
+          <div class="tr-detail-quote-description">
+            <h3>Travaux proposés</h3>
+
+            <p>
+              Remplacement du chargeur et contrôle du fonctionnement.
+            </p>
+          </div>
+
+          <p class="tr-detail-price">45,00 €</p>
+
+          <p class="tr-detail-quote-date">
+            Émis le
+            <time datetime="2026-12-10">10/12/2026</time>
+          </p>
+
+          <div class="tr-detail-quote-actions" id="actions-devis">
+            <button type="button"
+                    class="tr-detail-button tr-detail-button-primary"
+                    id="accepter-devis">
+              Accepter le devis
+            </button>
+
+            <button type="button"
+                    class="tr-detail-button tr-detail-button-danger"
+                    id="refuser-devis">
+              Refuser le devis
+            </button>
+          </div>
+
+          <p class="tr-detail-quote-hint" id="indication-devis">
+            La réparation commencera après votre accord.
+          </p>
+
+          <div id="reponse-devis"
+               class="tr-detail-response"
+               role="status"
+               hidden>
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- Historique -->
+      <section class="tr-detail-panel"
+               aria-labelledby="titre-historique">
+
+        <h2 id="titre-historique">Historique du suivi</h2>
+
+        <ol class="tr-detail-timeline" id="historique">
+
+          <li class="tr-detail-timeline-item">
+            <time datetime="2026-12-10T10:00">
+              10/12/2026 à 10:00
+            </time>
+
+            <h3>Devis disponible</h3>
+
+            <p>
+              Le diagnostic est terminé.
+              Votre devis attend une réponse.
+            </p>
+
+            <span class="tr-detail-badge tr-detail-badge-waiting">
+              En attente de décision
+            </span>
+          </li>
+
+          <li class="tr-detail-timeline-item">
+            <time datetime="2026-12-09T14:00">
+              09/12/2026 à 14:00
+            </time>
+
+            <h3>Diagnostic en cours</h3>
+
+            <p>
+              L’atelier examine l’alimentation de votre appareil.
+            </p>
+
+            <span class="tr-detail-badge tr-detail-badge-neutral">
+              En diagnostic
+            </span>
+          </li>
+
+          <li class="tr-detail-timeline-item">
+            <time datetime="2026-12-09T09:30">
+              09/12/2026 à 09:30
+            </time>
+
+            <h3>Appareil déposé</h3>
+
+            <p>
+              Votre appareil et son chargeur ont été
+              enregistrés à l’atelier.
+            </p>
+
+            <span class="tr-detail-badge tr-detail-badge-neutral">
+              Déposé
+            </span>
+          </li>
+
+        </ol>
+
+      </section>
+
+    </main>
+
+    <footer class="tr-client-footer">
+      <p><strong>TechRelais</strong> · Espace client</p>
+    </footer>
+
+  </div>
+
+  <!-- Simulation de la réponse au devis -->
+  <script>
+    const boutonAccepter = document.getElementById("accepter-devis");
+    const boutonRefuser = document.getElementById("refuser-devis");
+    const actionsDevis = document.getElementById("actions-devis");
+    const statutDevis = document.getElementById("statut-devis");
+    const indicationDevis = document.getElementById("indication-devis");
+    const reponseDevis = document.getElementById("reponse-devis");
+    const historique = document.getElementById("historique");
+
+    let devisTraite = false;
+
+    function repondreAuDevis(accepte) {
+      if (devisTraite) {
+        return;
+      }
+
+      const question = accepte
+        ? "Confirmez-vous l’acceptation du devis de 45,00 € ?"
+        : "Confirmez-vous le refus du devis ? Aucune réparation ne sera effectuée.";
+
+      if (!window.confirm(question)) {
+        return;
+      }
+
+      devisTraite = true;
+
+      const statut = accepte ? "Accepté" : "Refusé";
+
+      const message = accepte
+        ? "Vous avez accepté le devis de 45,00 €. L’atelier peut commencer la réparation."
+        : "Vous avez refusé le devis. Aucune réparation ne sera effectuée. L’atelier vous indiquera quand récupérer votre appareil.";
+
+      // Mise à jour du bloc devis.
+      statutDevis.textContent = statut;
+      statutDevis.className = accepte
+        ? "tr-detail-badge tr-detail-badge-success"
+        : "tr-detail-badge tr-detail-badge-refused";
+
+      actionsDevis.hidden = true;
+      indicationDevis.hidden = true;
+
+      reponseDevis.textContent = message;
+      reponseDevis.className = accepte
+        ? "tr-detail-response tr-detail-response-success"
+        : "tr-detail-response tr-detail-response-refused";
+
+      reponseDevis.hidden = false;
+
+      // Ajout d’un point dans l’historique.
+      const maintenant = new Date();
+
+      const dateAffichee =
+        maintenant.toLocaleDateString("fr-FR") +
+        " à " +
+        maintenant.toLocaleTimeString("fr-FR", {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+
+      const point = document.createElement("li");
+      point.className = "tr-detail-timeline-item";
+
+      const date = document.createElement("time");
+      date.dateTime = maintenant.toISOString();
+      date.textContent = dateAffichee;
+
+      const titre = document.createElement("h3");
+      titre.textContent = accepte ? "Devis accepté" : "Devis refusé";
+
+      const texte = document.createElement("p");
+      texte.textContent = message;
+
+      point.append(date, titre, texte);
+      historique.prepend(point);
+
+      // Le statut de la réparation reste inchangé :
+      // l’administrateur mettra à jour son avancement.
+    }
+
+    boutonAccepter.addEventListener("click", function () {
+      repondreAuDevis(true);
+    });
+
+    boutonRefuser.addEventListener("click", function () {
+      repondreAuDevis(false);
+    });
+  </script>
+
+</body>
+</html>

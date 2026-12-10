@@ -3102,3 +3102,768 @@ html {
     transition: none;
   }
 }
+
+/* ==========================================
+   TECHRELAIS — DÉTAIL D’UNE RÉPARATION
+   ========================================== */
+
+.tr-detail-page {
+  --detail-petrol: #153e48;
+  --detail-teal: #087f79;
+  --detail-teal-dark: #06645f;
+  --detail-text: #243d46;
+  --detail-muted: #627780;
+  --detail-background: #f3f5f6;
+  --detail-mint: #e7f6f1;
+  --detail-border: #d2dcdf;
+
+  margin: 0;
+  background: var(--detail-background);
+  color: var(--detail-text);
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.tr-detail-page *,
+.tr-detail-page *::before,
+.tr-detail-page *::after {
+  box-sizing: border-box;
+}
+
+.tr-detail-page a {
+  text-decoration: none;
+}
+
+.tr-detail-page [hidden] {
+  display: none !important;
+}
+
+.tr-detail-page a:focus-visible,
+.tr-detail-page button:focus-visible {
+  outline: 3px solid var(--detail-teal);
+  outline-offset: 4px;
+}
+
+/* Barre latérale */
+
+.tr-detail-page .tr-client-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  width: 245px;
+  padding: 25px 14px 20px;
+  overflow-y: auto;
+  border-right: 1px solid var(--detail-border);
+  background: #fff;
+}
+
+.tr-detail-page .tr-client-brand-wrap {
+  margin-bottom: 42px;
+  text-align: center;
+}
+
+.tr-detail-page .tr-client-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--detail-petrol);
+  font-family: "Manrope", sans-serif;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.tr-detail-page .tr-client-logo-icon {
+  position: relative;
+  display: block;
+  width: 78px;
+  height: 64px;
+  color: var(--detail-teal);
+}
+
+.tr-detail-page .tr-client-logo-icon .bi-laptop {
+  position: absolute;
+  inset: -10px 0 auto;
+  font-size: 72px;
+  line-height: 1;
+}
+
+.tr-detail-page .tr-client-logo-icon .bi-wrench {
+  position: absolute;
+  top: 8px;
+  left: 27px;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.tr-detail-page .tr-client-brand-wrap p {
+  margin: 3px 0 0;
+  color: var(--detail-muted);
+  font-size: 16px;
+}
+
+.tr-detail-page .tr-client-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tr-detail-page .tr-client-nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 49px;
+  padding: 11px 15px;
+  border-radius: 7px;
+  color: var(--detail-petrol);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.tr-detail-page .tr-client-nav-link > i {
+  flex-shrink: 0;
+  font-size: 22px;
+}
+
+.tr-detail-page .tr-client-nav-link:hover {
+  background: #f1f7f6;
+  color: var(--detail-teal);
+}
+
+.tr-detail-page .tr-client-nav-link.active {
+  background: var(--detail-mint);
+  color: var(--detail-teal-dark);
+  font-weight: 700;
+}
+
+.tr-detail-page .tr-client-nav-link.active::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  border-radius: 7px 0 0 7px;
+  background: var(--detail-teal);
+  content: "";
+}
+
+.tr-detail-page .tr-client-sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 35px;
+}
+
+/* Structure et en-tête */
+
+.tr-detail-page .tr-client-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin-left: 245px;
+  padding: 29px;
+}
+
+.tr-detail-page .tr-client-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.tr-detail-page .tr-client-header h1 {
+  margin: 0 0 5px;
+  color: var(--detail-petrol);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(28px, 2.7vw, 39px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+
+.tr-detail-page .tr-client-header p {
+  margin: 0;
+  color: var(--detail-muted);
+  font-size: 15px;
+}
+
+.tr-detail-page .tr-client-user {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 15px;
+  padding-top: 3px;
+  color: var(--detail-petrol);
+}
+
+.tr-detail-page .tr-client-avatar {
+  display: grid;
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border-radius: 50%;
+  background: #c6ecdd;
+  color: var(--detail-teal-dark);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.tr-detail-page .tr-client-user-info {
+  display: flex;
+  flex-direction: column;
+  padding-left: 16px;
+  border-left: 1px solid var(--detail-border);
+}
+
+.tr-detail-page .tr-client-user-info strong {
+  font-size: 16px;
+}
+
+.tr-detail-page .tr-client-user-info > span {
+  color: var(--detail-muted);
+}
+
+.tr-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Retour */
+
+.tr-detail-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 15px;
+  border: 1px solid var(--detail-teal);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--detail-teal-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tr-detail-back:hover {
+  background: var(--detail-mint);
+  color: var(--detail-teal-dark);
+}
+
+/* Résumé */
+
+.tr-detail-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 20px 23px;
+  border: 1px solid var(--detail-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.tr-detail-summary h2 {
+  margin: 0;
+  color: var(--detail-petrol);
+  font-family: "Manrope", sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+/* Panneaux */
+
+.tr-detail-panel {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid var(--detail-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.tr-detail-panel > h2,
+.tr-detail-panel-heading h2 {
+  margin: 0 0 22px;
+  color: var(--detail-petrol);
+  font-family: "Manrope", sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+}
+
+.tr-detail-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.tr-detail-panel-heading h2 {
+  margin: 0;
+}
+
+.tr-detail-panel h3 {
+  color: var(--detail-petrol);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tr-detail-paragraph {
+  margin: 0;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+/* Appareil */
+
+.tr-detail-device {
+  display: grid;
+  grid-template-columns: minmax(200px, 35%) minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+}
+
+.tr-detail-device-photo {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  background: #eeecea;
+}
+
+.tr-detail-device-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tr-detail-device-fields {
+  margin: 0;
+}
+
+.tr-detail-device-fields > div {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid #e0e7ea;
+}
+
+.tr-detail-device-fields > div:first-child {
+  padding-top: 4px;
+}
+
+.tr-detail-device-fields dt {
+  color: var(--detail-muted);
+  font-weight: 400;
+}
+
+.tr-detail-device-fields dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--detail-petrol);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.tr-detail-deposit-notes {
+  margin-top: 22px;
+}
+
+.tr-detail-deposit-notes > div + div {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid var(--detail-border);
+}
+
+.tr-detail-deposit-notes h3 {
+  margin: 0 0 5px;
+}
+
+.tr-detail-deposit-notes p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Diagnostic et devis */
+
+.tr-detail-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 20px;
+}
+
+.tr-detail-quote {
+  scroll-margin-top: 25px;
+}
+
+.tr-detail-quote-description h3 {
+  margin: 0 0 5px;
+}
+
+.tr-detail-quote-description p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.tr-detail-price {
+  margin: 12px 0 0;
+  color: var(--detail-petrol);
+  font-family: "Manrope", sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -1px;
+}
+
+.tr-detail-quote-date {
+  margin: 0 0 20px;
+  color: var(--detail-muted);
+  font-size: 12px;
+}
+
+.tr-detail-quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tr-detail-button {
+  display: inline-flex;
+  flex: 1 1 155px;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 10px 13px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.tr-detail-button-primary {
+  border-color: var(--detail-teal);
+  background: var(--detail-teal);
+  color: #fff;
+}
+
+.tr-detail-button-primary:hover {
+  border-color: var(--detail-teal-dark);
+  background: var(--detail-teal-dark);
+}
+
+.tr-detail-button-danger {
+  border-color: #ae5141;
+  background: #fff;
+  color: #a44031;
+}
+
+.tr-detail-button-danger:hover {
+  background: #fff0ec;
+}
+
+.tr-detail-quote-hint {
+  margin: 12px 0 0;
+  color: var(--detail-muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* Statuts */
+
+.tr-detail-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.tr-detail-badge-waiting {
+  background: #ffead7;
+  color: #934710;
+}
+
+.tr-detail-badge-neutral {
+  background: #e8edf0;
+  color: #42545d;
+}
+
+.tr-detail-badge-success {
+  background: #d9f4e7;
+  color: #176648;
+}
+
+.tr-detail-badge-refused {
+  background: #fce7e2;
+  color: #9e4233;
+}
+
+/* Réponse au devis */
+
+.tr-detail-response {
+  margin-top: 15px;
+  padding: 13px 15px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.tr-detail-response-success {
+  border-color: #bfe4d3;
+  background: #e9f7ef;
+  color: #176648;
+}
+
+.tr-detail-response-refused {
+  border-color: #efccc4;
+  background: #fdf0ec;
+  color: #934333;
+}
+
+/* Historique */
+
+.tr-detail-timeline {
+  margin: 0;
+  padding: 0 0 0 12px;
+  list-style: none;
+}
+
+.tr-detail-timeline-item {
+  position: relative;
+  padding: 0 0 26px 28px;
+  border-left: 2px solid #dce6e7;
+}
+
+.tr-detail-timeline-item:last-child {
+  padding-bottom: 0;
+  border-left-color: transparent;
+}
+
+.tr-detail-timeline-item::before {
+  position: absolute;
+  top: 5px;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--detail-teal);
+  box-shadow: 0 0 0 1px #d9e8e5;
+  content: "";
+}
+
+.tr-detail-timeline-item > time {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--detail-muted);
+  font-size: 12px;
+}
+
+.tr-detail-timeline-item h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.tr-detail-timeline-item p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.tr-detail-timeline-item:last-child p:last-child {
+  margin-bottom: 0;
+}
+
+/* Pied de page */
+
+.tr-detail-page .tr-client-footer {
+  margin-top: 28px;
+  padding-top: 15px;
+  border-top: 1px solid var(--detail-border);
+  color: var(--detail-muted);
+}
+
+.tr-detail-page .tr-client-footer p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.tr-detail-page .tr-client-footer strong {
+  color: var(--detail-petrol);
+  font-weight: 600;
+}
+
+/* Responsive */
+
+@media (max-width: 1199.98px) {
+  .tr-detail-page .tr-client-header {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .tr-detail-device {
+    gap: 20px;
+  }
+
+  .tr-detail-device-fields > div {
+    grid-template-columns: 125px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .tr-detail-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .tr-detail-page .tr-client-sidebar {
+    width: 210px;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .tr-detail-page .tr-client-main {
+    margin-left: 210px;
+    padding: 24px 20px;
+  }
+
+  .tr-detail-page .tr-client-brand {
+    font-size: 26px;
+  }
+
+  .tr-detail-page .tr-client-nav-link {
+    gap: 10px;
+    padding-right: 10px;
+    padding-left: 12px;
+    font-size: 14px;
+  }
+
+  .tr-detail-device {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tr-detail-device-photo {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .tr-detail-device-fields > div {
+    grid-template-columns: 145px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .tr-detail-page .tr-client-sidebar {
+    position: static;
+    width: 100%;
+    padding: 18px;
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid var(--detail-border);
+  }
+
+  .tr-detail-page .tr-client-brand-wrap {
+    margin-bottom: 20px;
+  }
+
+  .tr-detail-page .tr-client-navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .tr-detail-page .tr-client-sidebar-bottom {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid var(--detail-border);
+  }
+
+  .tr-detail-page .tr-client-main {
+    min-height: auto;
+    margin-left: 0;
+    padding: 25px 18px;
+  }
+
+  .tr-detail-page .tr-client-header h1 {
+    font-size: 30px;
+  }
+
+  .tr-detail-page .tr-client-header p {
+    font-size: 14px;
+  }
+
+  .tr-detail-page .tr-client-avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 17px;
+  }
+
+  .tr-detail-panel {
+    padding: 20px;
+  }
+
+  .tr-detail-panel > h2,
+  .tr-detail-panel-heading h2 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .tr-detail-summary {
+    padding: 18px;
+  }
+
+  .tr-detail-summary h2 {
+    font-size: 23px;
+  }
+
+  .tr-detail-panel {
+    padding: 18px;
+  }
+
+  .tr-detail-device-photo {
+    max-width: none;
+  }
+
+  .tr-detail-device-fields > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding: 10px 0;
+  }
+
+  .tr-detail-device-fields dt {
+    font-size: 12px;
+  }
+
+  .tr-detail-quote-actions {
+    flex-direction: column;
+  }
+
+  .tr-detail-button {
+    flex: auto;
+    width: 100%;
+  }
+
+  .tr-detail-timeline-item {
+    padding-left: 22px;
+  }
+}
