@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Détail du client — TechRelais</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="tr-admin-page tr-client-detail-page">
+
+  <!-- Barre latérale -->
+  <aside class="tr-admin-sidebar">
+
+    <div class="tr-admin-brand-wrap">
+      <a href="tableau-de-bord.html" class="tr-admin-brand">
+        <span class="tr-admin-logo-icon" aria-hidden="true">
+          <i class="bi bi-laptop"></i>
+          <i class="bi bi-wrench"></i>
+        </span>
+
+        <span>TechRelais</span>
+      </a>
+
+      <p>Espace administrateur</p>
+    </div>
+
+    <nav class="tr-admin-navigation"
+         aria-label="Navigation administrateur">
+
+      <a href="tableau-de-bord.html" class="tr-admin-nav-link">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a href="clients.html" class="tr-admin-nav-link active">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Clients</span>
+      </a>
+
+      <a href="appareils.html" class="tr-admin-nav-link">
+        <i class="bi bi-laptop" aria-hidden="true"></i>
+        <span>Appareils</span>
+      </a>
+
+      <a href="reparations.html" class="tr-admin-nav-link">
+        <i class="bi bi-wrench" aria-hidden="true"></i>
+        <span>Réparations</span>
+      </a>
+
+    </nav>
+
+    <div class="tr-admin-sidebar-bottom">
+      <a href="../public/accueil.html" class="tr-admin-nav-link">
+        <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+        <span>Retour au site</span>
+      </a>
+
+      <a href="../public/connexion.html" class="tr-admin-nav-link">
+        <i class="bi bi-power" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <div class="tr-admin-main">
+
+    <!-- En-tête -->
+    <header class="tr-admin-header">
+      <div>
+        <h1>Détail du client</h1>
+        <p>Consultez les coordonnées du client et ses appareils.</p>
+      </div>
+
+      <div class="tr-admin-user">
+        <span class="tr-admin-avatar" aria-hidden="true">NB</span>
+
+        <div class="tr-admin-user-info">
+          <strong>Nadia Benali</strong>
+          <span>Administrateur</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="tr-client-detail-content">
+
+      <!-- Actions -->
+      <div class="tr-client-detail-toolbar">
+
+        <a href="clients.html"
+           class="tr-admin-button tr-admin-button-outline">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          Retour aux clients
+        </a>
+
+        <a href="modifier-client.html?id=1"
+           class="tr-admin-button tr-admin-button-outline">
+          <i class="bi bi-pencil" aria-hidden="true"></i>
+          Modifier le client
+        </a>
+
+      </div>
+
+      <!-- Coordonnées -->
+      <section class="tr-client-detail-identity"
+               aria-labelledby="nom-client">
+
+        <div class="tr-client-detail-person">
+          <span class="tr-client-detail-avatar" aria-hidden="true">
+            LM
+          </span>
+
+          <div class="tr-client-detail-name">
+            <h2 id="nom-client">Lina Morel</h2>
+            <p>Client</p>
+          </div>
+        </div>
+
+        <dl class="tr-client-detail-contact">
+
+          <div>
+            <i class="bi bi-envelope" aria-hidden="true"></i>
+
+            <div>
+              <dt>E-mail</dt>
+              <dd>
+                <a href="mailto:lina.morel@example.com">
+                  lina.morel@example.com
+                </a>
+              </dd>
+            </div>
+          </div>
+
+          <div>
+            <i class="bi bi-telephone" aria-hidden="true"></i>
+
+            <div>
+              <dt>Téléphone</dt>
+              <dd>
+                <a href="tel:+33612345678">
+                  06 12 34 56 78
+                </a>
+              </dd>
+            </div>
+          </div>
+
+        </dl>
+
+      </section>
+
+      <!-- Appareils -->
+      <section class="tr-admin-panel tr-client-detail-devices"
+               aria-labelledby="titre-appareils">
+
+        <div class="tr-admin-panel-header">
+
+          <div class="tr-client-detail-heading">
+            <h2 id="titre-appareils">Appareils du client</h2>
+            <span class="tr-client-detail-count">3 appareils</span>
+          </div>
+
+          <a href="ajouter-appareil.html?client=1"
+             class="tr-admin-button tr-admin-button-primary">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i>
+            Ajouter un appareil
+          </a>
+
+        </div>
+
+        <ul class="tr-client-detail-device-list">
+
+          <!-- Appareil 1 -->
+          <li class="tr-client-detail-device">
+
+            <div class="tr-client-detail-photo">
+              <img
+                src="../assets/images/hp-pavilion.png"
+                alt="Ordinateur portable HP Pavilion"
+                width="800"
+                height="600">
+            </div>
+
+            <div class="tr-client-detail-device-info">
+              <h3>HP Pavilion</h3>
+              <p>Ordinateur portable</p>
+              <p>
+                N° de série :
+                <span>HP-PAV-001</span>
+              </p>
+            </div>
+
+            <a href="reparations.html?appareil=1"
+               class="tr-admin-button tr-admin-button-outline"
+               aria-label="Voir les réparations du HP Pavilion de Lina Morel">
+              Voir les réparations
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+
+          </li>
+
+          <!-- Appareil 2 -->
+          <li class="tr-client-detail-device">
+
+            <div class="tr-client-detail-photo">
+              <img
+                src="../assets/images/lenovo-thinkpad.png"
+                alt="Ordinateur portable Lenovo ThinkPad"
+                width="800"
+                height="600"
+                loading="lazy">
+            </div>
+
+            <div class="tr-client-detail-device-info">
+              <h3>Lenovo ThinkPad</h3>
+              <p>Ordinateur portable</p>
+              <p>
+                N° de série :
+                <span class="tr-client-detail-unfilled">
+                  Non renseigné
+                </span>
+              </p>
+            </div>
+
+            <a href="reparations.html?appareil=2"
+               class="tr-admin-button tr-admin-button-outline"
+               aria-label="Voir les réparations du Lenovo ThinkPad de Lina Morel">
+              Voir les réparations
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+
+          </li>
+
+          <!-- Appareil 3 -->
+          <li class="tr-client-detail-device">
+
+            <div class="tr-client-detail-photo">
+              <img
+                src="../assets/images/dell-optiplex.png"
+                alt="Unité centrale Dell OptiPlex"
+                width="800"
+                height="600"
+                loading="lazy">
+            </div>
+
+            <div class="tr-client-detail-device-info">
+              <h3>Dell OptiPlex</h3>
+              <p>Unité centrale</p>
+              <p>
+                N° de série :
+                <span>DELL-OPT-003</span>
+              </p>
+            </div>
+
+            <a href="reparations.html?appareil=3"
+               class="tr-admin-button tr-admin-button-outline"
+               aria-label="Voir les réparations du Dell OptiPlex de Lina Morel">
+              Voir les réparations
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+
+          </li>
+
+        </ul>
+
+      </section>
+
+    </main>
+
+    <footer class="tr-admin-footer">
+      <p><strong>TechRelais</strong> · Espace administrateur</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
