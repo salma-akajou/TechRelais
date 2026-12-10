@@ -5643,3 +5643,234 @@ html {
     margin-bottom: 18px;
   }
 }
+
+/* ==========================================
+   TECHRELAIS — AJOUTER UN CLIENT
+   Complète le CSS commun administrateur
+   ========================================== */
+
+.tr-add-client-page .tr-admin-header {
+  margin-bottom: 26px;
+}
+
+.tr-add-client-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Carte du formulaire */
+
+.tr-add-client-form {
+  overflow: hidden;
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.tr-add-client-body {
+  padding: 25px 27px 24px;
+}
+
+.tr-add-client-form h2 {
+  margin: 0 0 21px;
+  color: var(--admin-petrol);
+  font-family: "Manrope", sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.6px;
+}
+
+/* Champs */
+
+.tr-add-client-form .form-label {
+  margin-bottom: 8px;
+  color: var(--admin-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tr-add-client-form .form-control {
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid #bdcbd0;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--admin-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.tr-add-client-form .form-control::placeholder {
+  color: #7a858c;
+  opacity: 1;
+}
+
+.tr-add-client-form .form-control:focus {
+  border-color: var(--admin-teal);
+  box-shadow: 0 0 0 3px rgb(8 127 121 / 12%);
+}
+
+.tr-add-client-page .tr-required {
+  color: #bf4538;
+}
+
+/* Section accès */
+
+.tr-add-client-access {
+  margin-top: 28px;
+  padding-top: 23px;
+  border-top: 1px solid var(--admin-border);
+}
+
+.tr-add-client-password {
+  position: relative;
+}
+
+.tr-add-client-password .form-control {
+  padding-right: 49px;
+}
+
+.tr-add-client-eye {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--admin-muted);
+  font-size: 20px;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.tr-add-client-eye:hover {
+  background: var(--admin-mint);
+  color: var(--admin-teal);
+}
+
+.tr-add-client-hint {
+  margin: 6px 0 0;
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+/* Bas du formulaire */
+
+.tr-add-client-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 17px 27px;
+  border-top: 1px solid var(--admin-border);
+  background: #fbfcfc;
+}
+
+.tr-add-client-footer > p {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 13px;
+}
+
+.tr-add-client-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tr-add-client-actions .tr-admin-button {
+  min-width: 125px;
+}
+
+.tr-add-client-cancel {
+  border-color: #aab6bc;
+  background: transparent;
+  color: #52616a;
+}
+
+.tr-add-client-cancel:hover {
+  border-color: #8d9ba3;
+  background: #edf1f3;
+  color: var(--admin-petrol);
+}
+
+/* Message de démonstration */
+
+.tr-add-client-message {
+  margin: 20px 0 0;
+  padding: 12px 15px;
+  border: 1px solid #c8e7db;
+  border-radius: 7px;
+  background: #edf8f2;
+  color: #256448;
+  font-size: 13px;
+}
+
+.tr-add-client-message-error {
+  border-color: #edc9c2;
+  background: #fff0ed;
+  color: #984536;
+}
+
+.tr-add-client-page [hidden] {
+  display: none !important;
+}
+
+/* Responsive */
+
+@media (max-width: 767.98px) {
+  .tr-add-client-body {
+    padding: 22px;
+  }
+
+  .tr-add-client-form h2 {
+    font-size: 23px;
+  }
+
+  .tr-add-client-footer {
+    padding: 17px 22px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .tr-add-client-content {
+    gap: 20px;
+  }
+
+  .tr-add-client-body {
+    padding: 20px 18px;
+  }
+
+  .tr-add-client-access {
+    margin-top: 24px;
+    padding-top: 21px;
+  }
+
+  .tr-add-client-form h2 {
+    font-size: 22px;
+  }
+
+  .tr-add-client-footer {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .tr-add-client-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .tr-add-client-actions .tr-admin-button {
+    width: 100%;
+  }
+}
