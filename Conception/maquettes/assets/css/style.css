@@ -6510,3 +6510,290 @@ html {
     font-size: 22px;
   }
 }
+
+/* ==========================================
+   TECHRELAIS — AJOUTER UN APPAREIL
+   Complète le CSS commun administrateur
+   ========================================== */
+
+.tr-add-device-page .tr-admin-header {
+  margin-bottom: 26px;
+}
+
+.tr-add-device-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Formulaire */
+
+.tr-add-device-form {
+  overflow: hidden;
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.tr-add-device-body {
+  padding: 25px 27px 28px;
+}
+
+.tr-add-device-body h2 {
+  margin: 0 0 24px;
+  color: var(--admin-petrol);
+  font-family: "Manrope", sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.6px;
+}
+
+.tr-add-device-owner {
+  margin-bottom: 28px;
+}
+
+.tr-add-device-form .form-label {
+  margin-bottom: 8px;
+  color: var(--admin-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tr-add-device-form .form-control,
+.tr-add-device-form .form-select {
+  min-height: 46px;
+  border: 1px solid #bdcbd0;
+  border-radius: 7px;
+  background-color: #fff;
+  color: var(--admin-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.tr-add-device-form .form-control {
+  padding: 10px 14px;
+}
+
+.tr-add-device-form .form-select {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 14px;
+}
+
+.tr-add-device-form .form-control::placeholder {
+  color: #7a858c;
+  opacity: 1;
+}
+
+.tr-add-device-form .form-control:focus,
+.tr-add-device-form .form-select:focus {
+  border-color: var(--admin-teal);
+  box-shadow: 0 0 0 3px rgb(8 127 121 / 12%);
+}
+
+.tr-add-device-page .tr-device-required {
+  color: #bf4538;
+}
+
+.tr-add-device-hint {
+  margin: 6px 0 0;
+  color: var(--admin-muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* Photo */
+
+.tr-add-device-photo {
+  text-align: center;
+}
+
+.tr-add-device-preview {
+  display: grid;
+  width: 100%;
+  height: 190px;
+  overflow: hidden;
+  place-items: center;
+  border: 1px dashed #aabac2;
+  border-radius: 9px;
+  background: #f6f8f9;
+}
+
+#photo-placeholder {
+  padding: 15px;
+  color: var(--admin-muted);
+}
+
+#photo-placeholder > i {
+  display: block;
+  margin-bottom: 6px;
+  color: #8b999f;
+  font-size: 49px;
+  line-height: 1.2;
+}
+
+#photo-placeholder p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.tr-add-device-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.tr-add-device-photo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 39px;
+  margin-top: 16px;
+  padding: 8px 23px;
+  border: 1px solid var(--admin-teal);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--admin-teal-dark);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tr-add-device-photo-button:hover {
+  background: var(--admin-mint);
+}
+
+/* Rend le focus clavier du champ fichier visible. */
+
+.tr-add-device-file:focus-visible + .tr-add-device-photo-button {
+  outline: 3px solid var(--admin-teal);
+  outline-offset: 4px;
+}
+
+.tr-add-device-photo-error {
+  margin: 9px 0 0;
+  color: #a34032;
+  font-size: 12px;
+}
+
+/* Actions */
+
+.tr-add-device-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 27px;
+  border-top: 1px solid var(--admin-border);
+  background: #fbfcfc;
+}
+
+.tr-add-device-footer > p {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 13px;
+}
+
+.tr-add-device-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tr-add-device-cancel {
+  border-color: #aab6bc;
+  background: transparent;
+  color: #52616a;
+}
+
+.tr-add-device-cancel:hover {
+  border-color: #8d9ba3;
+  background: #edf1f3;
+  color: var(--admin-petrol);
+}
+
+/* Message de démonstration */
+
+.tr-add-device-message {
+  margin: 22px 0 0;
+  padding: 12px 15px;
+  border: 1px solid #c8e7db;
+  border-radius: 7px;
+  background: #edf8f2;
+  color: #256448;
+  font-size: 13px;
+}
+
+.tr-add-device-message-error {
+  border-color: #edc9c2;
+  background: #fff0ed;
+  color: #984536;
+}
+
+.tr-add-device-page [hidden] {
+  display: none !important;
+}
+
+/* Responsive */
+
+@media (max-width: 991.98px) {
+  .tr-add-device-photo {
+    max-width: 380px;
+  }
+
+  .tr-add-device-preview {
+    height: 220px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .tr-add-device-body {
+    padding: 22px;
+  }
+
+  .tr-add-device-body h2 {
+    font-size: 23px;
+  }
+
+  .tr-add-device-footer {
+    padding: 18px 22px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .tr-add-device-content {
+    gap: 20px;
+  }
+
+  .tr-add-device-body {
+    padding: 20px 18px;
+  }
+
+  .tr-add-device-body h2 {
+    font-size: 22px;
+  }
+
+  .tr-add-device-photo {
+    max-width: none;
+  }
+
+  .tr-add-device-footer {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .tr-add-device-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .tr-add-device-actions .tr-admin-button {
+    width: 100%;
+  }
+}
