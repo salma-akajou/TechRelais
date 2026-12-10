@@ -6255,3 +6255,258 @@ html {
     width: 100%;
   }
 }
+
+/* ==========================================
+   TECHRELAIS — GESTION DES APPAREILS
+   Complète le CSS commun administrateur
+   ========================================== */
+
+.tr-devices-admin-page .tr-admin-header {
+  margin-bottom: 28px;
+}
+
+.tr-devices-admin-content {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* Recherche et ajout */
+
+.tr-devices-admin-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.tr-devices-admin-search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.tr-devices-admin-search > i {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  color: var(--admin-muted);
+  font-size: 20px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.tr-devices-admin-search .form-control {
+  min-height: 47px;
+  padding: 11px 15px 11px 47px;
+  border: 1px solid #bdcdd3;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--admin-text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.tr-devices-admin-search .form-control::placeholder {
+  color: #7a8991;
+  opacity: 1;
+}
+
+.tr-devices-admin-search .form-control:focus {
+  border-color: var(--admin-teal);
+  box-shadow: 0 0 0 3px rgb(8 127 121 / 12%);
+}
+
+.tr-devices-admin-toolbar > .tr-admin-button {
+  flex-shrink: 0;
+  min-height: 47px;
+  padding-right: 20px;
+  padding-left: 20px;
+}
+
+/* Panneau */
+
+.tr-devices-admin-panel {
+  padding-top: 23px;
+}
+
+.tr-devices-admin-panel .tr-admin-panel-header {
+  margin-bottom: 22px;
+}
+
+.tr-devices-admin-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.tr-devices-admin-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 13px;
+  border-radius: 25px;
+  background: #d9f3e9;
+  color: var(--admin-teal-dark);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Tableau */
+
+.tr-devices-admin-table {
+  min-width: 940px;
+}
+
+.tr-devices-admin-table > tbody > tr > th,
+.tr-devices-admin-table > tbody > tr > td {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.tr-devices-admin-product {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.tr-devices-admin-product > img {
+  display: block;
+  flex-shrink: 0;
+  width: 115px;
+  height: 85px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #eeecea;
+}
+
+.tr-devices-admin-description {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tr-device-admin-name {
+  color: var(--admin-petrol);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tr-device-admin-type {
+  color: var(--admin-muted);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.tr-device-admin-owner,
+.tr-device-admin-serial {
+  white-space: nowrap;
+}
+
+.tr-devices-admin-table .tr-devices-admin-empty-value {
+  color: var(--admin-muted);
+  font-style: italic;
+}
+
+/* Actions */
+
+.tr-devices-admin-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.tr-devices-admin-repairs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 35px;
+  padding: 6px 13px;
+  border: 1px solid var(--admin-teal);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--admin-teal-dark);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tr-devices-admin-repairs:hover {
+  background: var(--admin-mint);
+  color: var(--admin-teal-dark);
+}
+
+.tr-devices-admin-repairs > i {
+  font-size: 17px;
+}
+
+.tr-devices-admin-actions .tr-admin-icon-button {
+  width: 35px;
+  height: 35px;
+  font-size: 17px;
+}
+
+/* Aucun résultat */
+
+.tr-devices-admin-table [hidden] {
+  display: none !important;
+}
+
+.tr-devices-admin-table .tr-devices-admin-empty {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.tr-devices-admin-empty > i {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--admin-muted);
+  font-size: 27px;
+}
+
+.tr-devices-admin-empty p {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 991.98px) {
+  .tr-devices-admin-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .tr-devices-admin-toolbar > .tr-admin-button {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .tr-devices-admin-content {
+    gap: 22px;
+  }
+
+  .tr-devices-admin-toolbar > .tr-admin-button {
+    align-self: stretch;
+    width: 100%;
+  }
+
+  .tr-devices-admin-search .form-control {
+    font-size: 12px;
+  }
+
+  .tr-devices-admin-heading {
+    gap: 12px;
+  }
+
+  .tr-devices-admin-heading h2 {
+    font-size: 22px;
+  }
+}

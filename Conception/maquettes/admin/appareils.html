@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Gestion des appareils — TechRelais</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="tr-admin-page tr-devices-admin-page">
+
+  <!-- Barre latérale -->
+  <aside class="tr-admin-sidebar">
+
+    <div class="tr-admin-brand-wrap">
+      <a href="tableau-de-bord.html" class="tr-admin-brand">
+        <span class="tr-admin-logo-icon" aria-hidden="true">
+          <i class="bi bi-laptop"></i>
+          <i class="bi bi-wrench"></i>
+        </span>
+        <span>TechRelais</span>
+      </a>
+
+      <p>Espace administrateur</p>
+    </div>
+
+    <nav class="tr-admin-navigation"
+         aria-label="Navigation administrateur">
+
+      <a href="tableau-de-bord.html" class="tr-admin-nav-link">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a href="clients.html" class="tr-admin-nav-link">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Clients</span>
+      </a>
+
+      <a href="appareils.html"
+         class="tr-admin-nav-link active"
+         aria-current="page">
+        <i class="bi bi-laptop" aria-hidden="true"></i>
+        <span>Appareils</span>
+      </a>
+
+      <a href="reparations.html" class="tr-admin-nav-link">
+        <i class="bi bi-wrench" aria-hidden="true"></i>
+        <span>Réparations</span>
+      </a>
+
+    </nav>
+
+    <div class="tr-admin-sidebar-bottom">
+      <a href="../public/accueil.html" class="tr-admin-nav-link">
+        <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+        <span>Retour au site</span>
+      </a>
+
+      <a href="../public/connexion.html" class="tr-admin-nav-link">
+        <i class="bi bi-power" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <div class="tr-admin-main">
+
+    <!-- En-tête -->
+    <header class="tr-admin-header">
+      <div>
+        <h1>Gestion des appareils</h1>
+        <p>Retrouvez les appareils enregistrés et leur propriétaire.</p>
+      </div>
+
+      <div class="tr-admin-user">
+        <span class="tr-admin-avatar" aria-hidden="true">NB</span>
+
+        <div class="tr-admin-user-info">
+          <strong>Nadia Benali</strong>
+          <span>Administrateur</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="tr-devices-admin-content">
+
+      <!-- Recherche et ajout -->
+      <div class="tr-devices-admin-toolbar">
+
+        <div class="tr-devices-admin-search">
+          <label for="recherche-appareil" class="visually-hidden">
+            Rechercher un appareil, un client ou un numéro de série
+          </label>
+
+          <i class="bi bi-search" aria-hidden="true"></i>
+
+          <input
+            type="search"
+            class="form-control"
+            id="recherche-appareil"
+            placeholder="Rechercher un appareil, un client ou un numéro de série…">
+        </div>
+
+        <a href="ajouter-appareil.html"
+           class="tr-admin-button tr-admin-button-primary">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          Ajouter un appareil
+        </a>
+
+      </div>
+
+      <!-- Liste -->
+      <section class="tr-admin-panel tr-devices-admin-panel"
+               aria-labelledby="titre-appareils">
+
+        <div class="tr-admin-panel-header">
+          <div class="tr-devices-admin-heading">
+            <h2 id="titre-appareils">Liste des appareils</h2>
+
+            <span class="tr-devices-admin-count"
+                  id="nombre-appareils"
+                  aria-live="polite">
+              5 appareils
+            </span>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table tr-admin-table tr-devices-admin-table">
+
+            <caption class="visually-hidden">
+              Appareils enregistrés, propriétaires et numéros de série.
+            </caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Appareil</th>
+                <th scope="col">Client</th>
+                <th scope="col">Numéro de série</th>
+                <th scope="col" class="text-center">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <!-- HP -->
+              <tr class="tr-device-admin-row">
+                <th scope="row">
+                  <div class="tr-devices-admin-product">
+                    <img
+                      src="../assets/images/hp-pavilion.png"
+                      alt="HP Pavilion"
+                      width="800"
+                      height="600">
+
+                    <div class="tr-devices-admin-description">
+                      <span class="tr-device-admin-name">HP Pavilion</span>
+                      <span class="tr-device-admin-type">
+                        Ordinateur portable
+                      </span>
+                    </div>
+                  </div>
+                </th>
+
+                <td class="tr-device-admin-owner">Lina Morel</td>
+                <td class="tr-device-admin-serial">HP-PAV-001</td>
+
+                <td>
+                  <div class="tr-devices-admin-actions">
+                    <a href="reparations.html?appareil=1"
+                       class="tr-devices-admin-repairs"
+                       aria-label="Voir les réparations du HP Pavilion">
+                      Réparations
+                      <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                    <a href="modifier-appareil.html?id=1"
+                       class="tr-admin-icon-button"
+                       aria-label="Modifier le HP Pavilion"
+                       title="Modifier">
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Lenovo -->
+              <tr class="tr-device-admin-row">
+                <th scope="row">
+                  <div class="tr-devices-admin-product">
+                    <img
+                      src="../assets/images/lenovo-thinkpad.png"
+                      alt="Lenovo ThinkPad"
+                      width="800"
+                      height="600"
+                      loading="lazy">
+
+                    <div class="tr-devices-admin-description">
+                      <span class="tr-device-admin-name">
+                        Lenovo ThinkPad
+                      </span>
+                      <span class="tr-device-admin-type">
+                        Ordinateur portable
+                      </span>
+                    </div>
+                  </div>
+                </th>
+
+                <td class="tr-device-admin-owner">Lina Morel</td>
+                <td class="tr-device-admin-serial tr-devices-admin-empty-value">
+                  Non renseigné
+                </td>
+
+                <td>
+                  <div class="tr-devices-admin-actions">
+                    <a href="reparations.html?appareil=2"
+                       class="tr-devices-admin-repairs"
+                       aria-label="Voir les réparations du Lenovo ThinkPad">
+                      Réparations
+                      <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                    <a href="modifier-appareil.html?id=2"
+                       class="tr-admin-icon-button"
+                       aria-label="Modifier le Lenovo ThinkPad"
+                       title="Modifier">
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Dell -->
+              <tr class="tr-device-admin-row">
+                <th scope="row">
+                  <div class="tr-devices-admin-product">
+                    <img
+                      src="../assets/images/dell-optiplex.png"
+                      alt="Dell OptiPlex"
+                      width="800"
+                      height="600"
+                      loading="lazy">
+
+                    <div class="tr-devices-admin-description">
+                      <span class="tr-device-admin-name">Dell OptiPlex</span>
+                      <span class="tr-device-admin-type">Unité centrale</span>
+                    </div>
+                  </div>
+                </th>
+
+                <td class="tr-device-admin-owner">Lina Morel</td>
+                <td class="tr-device-admin-serial">DELL-OPT-003</td>
+
+                <td>
+                  <div class="tr-devices-admin-actions">
+                    <a href="reparations.html?appareil=3"
+                       class="tr-devices-admin-repairs"
+                       aria-label="Voir les réparations du Dell OptiPlex">
+                      Réparations
+                      <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                    <a href="modifier-appareil.html?id=3"
+                       class="tr-admin-icon-button"
+                       aria-label="Modifier le Dell OptiPlex"
+                       title="Modifier">
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Acer : photo provisoire -->
+              <tr class="tr-device-admin-row">
+                <th scope="row">
+                  <div class="tr-devices-admin-product">
+                    <img
+                      src="../assets/images/hp-pavilion.png"
+                      alt="Photo illustrative d'un ordinateur portable"
+                      width="800"
+                      height="600"
+                      loading="lazy">
+
+                    <div class="tr-devices-admin-description">
+                      <span class="tr-device-admin-name">Acer Aspire</span>
+                      <span class="tr-device-admin-type">
+                        Ordinateur portable
+                      </span>
+                    </div>
+                  </div>
+                </th>
+
+                <td class="tr-device-admin-owner">Adam Martin</td>
+                <td class="tr-device-admin-serial">AC-ASP-004</td>
+
+                <td>
+                  <div class="tr-devices-admin-actions">
+                    <a href="reparations.html?appareil=4"
+                       class="tr-devices-admin-repairs"
+                       aria-label="Voir les réparations de l'Acer Aspire">
+                      Réparations
+                      <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                    <a href="modifier-appareil.html?id=4"
+                       class="tr-admin-icon-button"
+                       aria-label="Modifier l'Acer Aspire"
+                       title="Modifier">
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Asus : photo provisoire -->
+              <tr class="tr-device-admin-row">
+                <th scope="row">
+                  <div class="tr-devices-admin-product">
+                    <img
+                      src="../assets/images/lenovo-thinkpad.png"
+                      alt="Photo illustrative d'un ordinateur portable"
+                      width="800"
+                      height="600"
+                      loading="lazy">
+
+                    <div class="tr-devices-admin-description">
+                      <span class="tr-device-admin-name">Asus VivoBook</span>
+                      <span class="tr-device-admin-type">
+                        Ordinateur portable
+                      </span>
+                    </div>
+                  </div>
+                </th>
+
+                <td class="tr-device-admin-owner">Emma Robert</td>
+                <td class="tr-device-admin-serial">ASUS-VB-005</td>
+
+                <td>
+                  <div class="tr-devices-admin-actions">
+                    <a href="reparations.html?appareil=5"
+                       class="tr-devices-admin-repairs"
+                       aria-label="Voir les réparations de l'Asus VivoBook">
+                      Réparations
+                      <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                    <a href="modifier-appareil.html?id=5"
+                       class="tr-admin-icon-button"
+                       aria-label="Modifier l'Asus VivoBook"
+                       title="Modifier">
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Aucun résultat -->
+              <tr id="aucun-appareil" hidden>
+                <td colspan="4" class="tr-devices-admin-empty">
+                  <i class="bi bi-search" aria-hidden="true"></i>
+                  <p>Aucun appareil ne correspond à votre recherche.</p>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer class="tr-admin-footer">
+      <p><strong>TechRelais</strong> · Espace administrateur</p>
+    </footer>
+
+  </div>
+
+  <script>
+    const rechercheAppareil =
+      document.getElementById("recherche-appareil");
+
+    const lignesAppareils =
+      document.querySelectorAll(".tr-device-admin-row");
+
+    const compteurAppareils =
+      document.getElementById("nombre-appareils");
+
+    const messageVide =
+      document.getElementById("aucun-appareil");
+
+    function normaliser(texte) {
+      return texte
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    rechercheAppareil.addEventListener("input", function () {
+      const terme = normaliser(rechercheAppareil.value);
+      let nombreVisible = 0;
+
+      lignesAppareils.forEach(function (ligne) {
+        const nom = ligne.querySelector(".tr-device-admin-name").textContent;
+        const type = ligne.querySelector(".tr-device-admin-type").textContent;
+        const client = ligne.querySelector(".tr-device-admin-owner").textContent;
+        const serie = ligne.querySelector(".tr-device-admin-serial").textContent;
+
+        const contenu = normaliser(
+          nom + " " + type + " " + client + " " + serie
+        );
+
+        const correspond = contenu.includes(terme);
+
+        ligne.hidden = !correspond;
+
+        if (correspond) {
+          nombreVisible++;
+        }
+      });
+
+      compteurAppareils.textContent =
+        nombreVisible + (nombreVisible > 1 ? " appareils" : " appareil");
+
+      messageVide.hidden = nombreVisible !== 0;
+    });
+  </script>
+
+</body>
+</html>
