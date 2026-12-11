@@ -130,25 +130,6 @@
         </div>
 
         <div>
-          <label for="filtre-appareil" class="form-label">
-            Appareil
-          </label>
-
-          <select class="form-select" id="filtre-appareil">
-            <option value="">Tous les appareils</option>
-
-            <option value="1">HP Pavilion — Lina Morel</option>
-            <option value="2">Lenovo ThinkPad — Lina Morel</option>
-            <option value="3">Dell OptiPlex — Lina Morel</option>
-            <option value="4">Acer Aspire — Adam Martin</option>
-            <option value="5">Asus VivoBook — Emma Robert</option>
-            <option value="6">HP ProBook — Yacine Bernard</option>
-            <option value="7">Lenovo ThinkPad — Sarah Ali</option>
-            <option value="8">Dell OptiPlex — Karim Said</option>
-          </select>
-        </div>
-
-        <div>
           <label for="filtre-statut" class="form-label">
             Statut
           </label>
@@ -205,7 +186,6 @@
             <tbody>
 
               <tr class="tr-repair-admin-row"
-                  data-appareil="6"
                   data-statut="DEPOSE">
 
                 <th scope="row" class="tr-admin-reference">
@@ -236,7 +216,6 @@
               </tr>
 
               <tr class="tr-repair-admin-row"
-                  data-appareil="1"
                   data-statut="EN_ATTENTE_DECISION">
 
                 <th scope="row" class="tr-admin-reference">
@@ -267,7 +246,6 @@
               </tr>
 
               <tr class="tr-repair-admin-row"
-                  data-appareil="4"
                   data-statut="EN_DIAGNOSTIC">
 
                 <th scope="row" class="tr-admin-reference">
@@ -298,7 +276,6 @@
               </tr>
 
               <tr class="tr-repair-admin-row"
-                  data-appareil="7"
                   data-statut="EN_REPARATION">
 
                 <th scope="row" class="tr-admin-reference">
@@ -329,7 +306,6 @@
               </tr>
 
               <tr class="tr-repair-admin-row"
-                  data-appareil="8"
                   data-statut="PRET_A_RECUPERER">
 
                 <th scope="row" class="tr-admin-reference">
@@ -360,7 +336,6 @@
               </tr>
 
               <tr class="tr-repair-admin-row"
-                  data-appareil="5"
                   data-statut="RESTITUE">
 
                 <th scope="row" class="tr-admin-reference">
@@ -413,7 +388,6 @@
 
   <script>
     const recherche = document.getElementById("recherche-reparation");
-    const filtreAppareil = document.getElementById("filtre-appareil");
     const filtreStatut = document.getElementById("filtre-statut");
 
     const lignes = document.querySelectorAll(".tr-repair-admin-row");
@@ -440,17 +414,12 @@
         const rechercheCorrespond =
           normaliser(reference + " " + client).includes(terme);
 
-        const appareilCorrespond =
-          filtreAppareil.value === "" ||
-          ligne.dataset.appareil === filtreAppareil.value;
-
         const statutCorrespond =
           filtreStatut.value === "" ||
           ligne.dataset.statut === filtreStatut.value;
 
         const afficher =
           rechercheCorrespond &&
-          appareilCorrespond &&
           statutCorrespond;
 
         ligne.hidden = !afficher;
@@ -483,11 +452,9 @@
       }
     }
 
-    appliquerParametre(filtreAppareil, parametres.get("appareil"));
     appliquerParametre(filtreStatut, parametres.get("statut"));
 
     recherche.addEventListener("input", filtrerDossiers);
-    filtreAppareil.addEventListener("change", filtrerDossiers);
     filtreStatut.addEventListener("change", filtrerDossiers);
 
     filtrerDossiers();
