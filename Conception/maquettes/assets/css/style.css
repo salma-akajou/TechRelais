@@ -7003,3 +7003,234 @@ html {
     font-size: 12px;
   }
 }
+
+/* ==========================================
+   TECHRELAIS — ENREGISTRER UNE RÉPARATION
+   Complète le CSS commun administrateur
+   ========================================== */
+
+.tr-add-repair-page .tr-admin-header {
+  margin-bottom: 26px;
+}
+
+.tr-add-repair-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Carte du formulaire */
+
+.tr-add-repair-form {
+  overflow: hidden;
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.tr-add-repair-body {
+  padding: 25px 27px 26px;
+}
+
+.tr-add-repair-form h2 {
+  margin: 0 0 21px;
+  color: var(--admin-petrol);
+  font-family: "Manrope", sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.6px;
+}
+
+/* Champs */
+
+.tr-add-repair-form .form-label {
+  margin-bottom: 8px;
+  color: var(--admin-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tr-add-repair-form .form-control,
+.tr-add-repair-form .form-select {
+  min-height: 46px;
+  border: 1px solid #bdcbd0;
+  border-radius: 7px;
+  background-color: #fff;
+  color: var(--admin-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.tr-add-repair-form .form-control {
+  padding: 10px 14px;
+}
+
+.tr-add-repair-form .form-select {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 14px;
+}
+
+.tr-add-repair-form .form-control::placeholder {
+  color: #7a858c;
+  opacity: 1;
+}
+
+.tr-add-repair-form .form-control:focus,
+.tr-add-repair-form .form-select:focus {
+  border-color: var(--admin-teal);
+  box-shadow: 0 0 0 3px rgb(8 127 121 / 12%);
+}
+
+.tr-add-repair-form textarea.form-control {
+  resize: vertical;
+}
+
+.tr-add-repair-form #panne {
+  min-height: 110px;
+}
+
+.tr-add-repair-form #accessoires {
+  min-height: 75px;
+}
+
+.tr-add-repair-page .tr-repair-required {
+  color: #bf4538;
+}
+
+.tr-add-repair-hint {
+  margin: 6px 0 0;
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+/* Informations du dépôt */
+
+.tr-add-repair-deposit {
+  margin-top: 27px;
+  padding-top: 23px;
+  border-top: 1px solid var(--admin-border);
+}
+
+.tr-add-repair-status-wrap {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+}
+
+.tr-add-repair-status-wrap .tr-admin-badge {
+  min-width: 100px;
+  padding: 7px 17px;
+  font-size: 13px;
+}
+
+/* Actions */
+
+.tr-add-repair-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 27px;
+  border-top: 1px solid var(--admin-border);
+  background: #f5f7f8;
+}
+
+.tr-add-repair-footer > p {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 13px;
+}
+
+.tr-add-repair-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tr-add-repair-cancel {
+  border-color: #aab6bc;
+  background: #fff;
+  color: #52616a;
+}
+
+.tr-add-repair-cancel:hover {
+  border-color: #8d9ba3;
+  background: #edf1f3;
+  color: var(--admin-petrol);
+}
+
+/* Message de démonstration */
+
+.tr-add-repair-message {
+  margin: 22px 0 0;
+  padding: 12px 15px;
+  border: 1px solid #c8e7db;
+  border-radius: 7px;
+  background: #edf8f2;
+  color: #256448;
+  font-size: 13px;
+}
+
+.tr-add-repair-message-error {
+  border-color: #edc9c2;
+  background: #fff0ed;
+  color: #984536;
+}
+
+.tr-add-repair-page [hidden] {
+  display: none !important;
+}
+
+/* Responsive */
+
+@media (max-width: 767.98px) {
+  .tr-add-repair-body {
+    padding: 22px;
+  }
+
+  .tr-add-repair-form h2 {
+    font-size: 23px;
+  }
+
+  .tr-add-repair-footer {
+    padding: 18px 22px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .tr-add-repair-content {
+    gap: 20px;
+  }
+
+  .tr-add-repair-body {
+    padding: 20px 18px;
+  }
+
+  .tr-add-repair-form h2 {
+    font-size: 22px;
+  }
+
+  .tr-add-repair-deposit {
+    margin-top: 23px;
+    padding-top: 21px;
+  }
+
+  .tr-add-repair-footer {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .tr-add-repair-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .tr-add-repair-actions .tr-admin-button {
+    width: 100%;
+  }
+}
