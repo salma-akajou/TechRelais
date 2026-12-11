@@ -7234,3 +7234,457 @@ html {
     width: 100%;
   }
 }
+
+/* ==========================================
+   TECHRELAIS — DÉTAIL RÉPARATION ADMIN
+   Complète le CSS commun administrateur
+   ========================================== */
+
+.tr-repair-detail-page .tr-admin-header {
+  margin-bottom: 25px;
+}
+
+.tr-rd-content {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+/* Résumé */
+
+.tr-rd-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 20px 23px;
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.tr-rd-summary h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  color: var(--admin-petrol);
+  font-family: "Manrope", sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.tr-rd-summary h2 i {
+  color: var(--admin-teal);
+  font-size: 27px;
+}
+
+/* Cartes */
+
+.tr-rd-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.tr-rd-card-header {
+  padding: 14px 20px;
+  background: var(--admin-petrol);
+}
+
+.tr-rd-card-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: #fff;
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.tr-rd-card-header h2 i {
+  flex-shrink: 0;
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.tr-rd-card-body {
+  flex: 1;
+  padding: 21px;
+}
+
+/* Appareil et dépôt */
+
+.tr-rd-device {
+  display: grid;
+  grid-template-columns: minmax(180px, 34%) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.tr-rd-photo {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  background: #eeecea;
+}
+
+.tr-rd-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tr-rd-fields {
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid #e0e7e9;
+  border-radius: 8px;
+}
+
+.tr-rd-fields > div {
+  display: grid;
+  grid-template-columns: 155px minmax(0, 1fr);
+}
+
+.tr-rd-fields > div + div {
+  border-top: 1px solid #e0e7e9;
+}
+
+.tr-rd-fields dt {
+  padding: 11px 13px;
+  background: #f0f4f6;
+  color: var(--admin-petrol);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tr-rd-fields dd {
+  min-width: 0;
+  margin: 0;
+  padding: 11px 13px;
+  color: var(--admin-text);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.tr-rd-fields dd a {
+  color: var(--admin-petrol);
+  font-weight: 600;
+}
+
+.tr-rd-fields dd a:hover {
+  color: var(--admin-teal);
+  text-decoration: underline;
+}
+
+.tr-rd-deposit-notes {
+  margin-top: 18px;
+}
+
+.tr-rd-deposit-notes > div {
+  grid-template-columns: 200px minmax(0, 1fr);
+}
+
+.tr-rd-deposit-notes dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tr-rd-deposit-notes dt i {
+  font-size: 18px;
+}
+
+/* Diagnostic et devis */
+
+.tr-rd-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.tr-rd-diagnostic-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tr-rd-diagnostic-action {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+}
+
+/* Champs des formulaires */
+
+.tr-repair-detail-page .form-label {
+  margin-bottom: 7px;
+  color: var(--admin-petrol);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tr-repair-detail-page .form-control,
+.tr-repair-detail-page .form-select {
+  min-height: 43px;
+  border: 1px solid #bdcbd0;
+  border-radius: 7px;
+  background-color: #fff;
+  color: var(--admin-text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.tr-repair-detail-page .form-control {
+  padding: 10px 12px;
+}
+
+.tr-repair-detail-page .form-control:focus,
+.tr-repair-detail-page .form-select:focus {
+  border-color: var(--admin-teal);
+  box-shadow: 0 0 0 3px rgb(8 127 121 / 12%);
+}
+
+.tr-repair-detail-page textarea.form-control {
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.tr-repair-detail-page #diagnostic {
+  min-height: 170px;
+}
+
+.tr-rd-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 15px 0 0;
+  color: var(--admin-muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.tr-rd-hint i {
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+/* Suivi */
+
+.tr-rd-status-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 25px;
+}
+
+.tr-rd-current-status {
+  margin: 0 0 10px;
+  padding-left: 22px;
+  border-left: 1px solid var(--admin-border);
+  color: var(--admin-muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.tr-rd-current-status strong {
+  font-weight: 500;
+}
+
+.tr-rd-followup-action {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 17px;
+}
+
+/* Historique */
+
+.tr-rd-timeline {
+  margin: 0;
+  padding: 0 0 0 12px;
+  list-style: none;
+}
+
+.tr-rd-timeline > li {
+  position: relative;
+  padding: 0 0 24px 27px;
+  border-left: 2px solid #dce5e8;
+}
+
+.tr-rd-timeline > li:last-child {
+  padding-bottom: 0;
+  border-left-color: transparent;
+}
+
+.tr-rd-timeline > li::before {
+  position: absolute;
+  top: 5px;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #bccbd0;
+  content: "";
+}
+
+.tr-rd-timeline > li:first-child::before {
+  background: var(--admin-teal);
+}
+
+.tr-rd-timeline-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-bottom: 8px;
+}
+
+.tr-rd-timeline-heading time {
+  color: var(--admin-petrol);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tr-rd-timeline > li > p {
+  margin: 0 0 7px;
+  color: var(--admin-text);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.tr-rd-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--admin-muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.tr-rd-author i {
+  font-size: 16px;
+}
+
+/* Message de démonstration */
+
+.tr-rd-demo-message {
+  margin: 15px 0 0;
+  padding: 11px 13px;
+  border: 1px solid #c8e7db;
+  border-radius: 7px;
+  background: #edf8f2;
+  color: #256448;
+  font-size: 12px;
+}
+
+.tr-repair-detail-page [hidden] {
+  display: none !important;
+}
+
+/* Responsive */
+
+@media (max-width: 1199.98px) {
+  .tr-rd-device {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+
+  .tr-rd-fields > div {
+    grid-template-columns: 125px minmax(0, 1fr);
+  }
+
+  .tr-rd-deposit-notes > div {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .tr-rd-device,
+  .tr-rd-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tr-rd-photo {
+    width: 100%;
+    max-width: 330px;
+  }
+
+  .tr-rd-fields > div {
+    grid-template-columns: 160px minmax(0, 1fr);
+  }
+
+  .tr-rd-diagnostic-action {
+    justify-content: flex-end;
+  }
+
+  .tr-rd-status-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .tr-rd-current-status {
+    margin: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .tr-rd-content {
+    gap: 20px;
+  }
+
+  .tr-rd-summary {
+    gap: 13px;
+    padding: 18px;
+  }
+
+  .tr-rd-summary h2 {
+    font-size: 21px;
+  }
+
+  .tr-rd-card-header {
+    padding: 13px 17px;
+  }
+
+  .tr-rd-card-header h2 {
+    gap: 9px;
+    font-size: 18px;
+  }
+
+  .tr-rd-card-body {
+    padding: 17px;
+  }
+
+  .tr-rd-photo {
+    max-width: none;
+  }
+
+  .tr-rd-fields > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tr-rd-fields dt {
+    padding-bottom: 7px;
+  }
+
+  .tr-rd-fields dd {
+    padding-top: 8px;
+  }
+
+  .tr-rd-diagnostic-action .tr-admin-button,
+  .tr-rd-followup-action .tr-admin-button {
+    width: 100%;
+  }
+
+  .tr-rd-timeline > li {
+    padding-left: 21px;
+  }
+}
