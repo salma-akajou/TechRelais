@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Gestion des réparations — TechRelais</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="tr-admin-page tr-repairs-admin-page">
+
+  <!-- Barre latérale -->
+  <aside class="tr-admin-sidebar">
+
+    <div class="tr-admin-brand-wrap">
+      <a href="tableau-de-bord.html" class="tr-admin-brand">
+        <span class="tr-admin-logo-icon" aria-hidden="true">
+          <i class="bi bi-laptop"></i>
+          <i class="bi bi-wrench"></i>
+        </span>
+
+        <span>TechRelais</span>
+      </a>
+
+      <p>Espace administrateur</p>
+    </div>
+
+    <nav class="tr-admin-navigation"
+         aria-label="Navigation administrateur">
+
+      <a href="tableau-de-bord.html" class="tr-admin-nav-link">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a href="clients.html" class="tr-admin-nav-link">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Clients</span>
+      </a>
+
+      <a href="appareils.html" class="tr-admin-nav-link">
+        <i class="bi bi-laptop" aria-hidden="true"></i>
+        <span>Appareils</span>
+      </a>
+
+      <a href="reparations.html"
+         class="tr-admin-nav-link active"
+         aria-current="page">
+        <i class="bi bi-wrench" aria-hidden="true"></i>
+        <span>Réparations</span>
+      </a>
+
+    </nav>
+
+    <div class="tr-admin-sidebar-bottom">
+      <a href="../public/accueil.html" class="tr-admin-nav-link">
+        <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+        <span>Retour au site</span>
+      </a>
+
+      <a href="../public/connexion.html" class="tr-admin-nav-link">
+        <i class="bi bi-power" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <div class="tr-admin-main">
+
+    <!-- En-tête -->
+    <header class="tr-admin-header">
+      <div>
+        <h1>Gestion des réparations</h1>
+        <p>
+          Consultez les dossiers et suivez les interventions de l'atelier.
+        </p>
+      </div>
+
+      <div class="tr-admin-user">
+        <span class="tr-admin-avatar" aria-hidden="true">NB</span>
+
+        <div class="tr-admin-user-info">
+          <strong>Nadia Benali</strong>
+          <span>Administrateur</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="tr-repairs-admin-content">
+
+      <!-- Ajout -->
+      <div class="tr-repairs-admin-toolbar">
+        <a href="ajouter-reparation.html"
+           class="tr-admin-button tr-admin-button-primary">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          Enregistrer une réparation
+        </a>
+      </div>
+
+      <!-- Recherche et filtres -->
+      <section class="tr-repairs-admin-filters"
+               aria-label="Rechercher et filtrer les réparations">
+
+        <div class="tr-repairs-admin-search">
+          <label for="recherche-reparation" class="visually-hidden">
+            Rechercher une référence ou un client
+          </label>
+
+          <i class="bi bi-search" aria-hidden="true"></i>
+
+          <input
+            type="search"
+            class="form-control"
+            id="recherche-reparation"
+            placeholder="Rechercher une référence ou un client…">
+        </div>
+
+        <div>
+          <label for="filtre-appareil" class="form-label">
+            Appareil
+          </label>
+
+          <select class="form-select" id="filtre-appareil">
+            <option value="">Tous les appareils</option>
+
+            <option value="1">HP Pavilion — Lina Morel</option>
+            <option value="2">Lenovo ThinkPad — Lina Morel</option>
+            <option value="3">Dell OptiPlex — Lina Morel</option>
+            <option value="4">Acer Aspire — Adam Martin</option>
+            <option value="5">Asus VivoBook — Emma Robert</option>
+            <option value="6">HP ProBook — Yacine Bernard</option>
+            <option value="7">Lenovo ThinkPad — Sarah Ali</option>
+            <option value="8">Dell OptiPlex — Karim Said</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filtre-statut" class="form-label">
+            Statut
+          </label>
+
+          <select class="form-select" id="filtre-statut">
+            <option value="">Tous les statuts</option>
+            <option value="DEPOSE">Déposé</option>
+            <option value="EN_DIAGNOSTIC">En diagnostic</option>
+            <option value="EN_ATTENTE_DECISION">
+              En attente de décision
+            </option>
+            <option value="EN_REPARATION">En réparation</option>
+            <option value="PRET_A_RECUPERER">Prêt à récupérer</option>
+            <option value="RESTITUE">Restitué</option>
+          </select>
+        </div>
+
+      </section>
+
+      <!-- Dossiers -->
+      <section class="tr-admin-panel tr-repairs-admin-panel"
+               aria-labelledby="titre-reparations">
+
+        <div class="tr-admin-panel-header">
+          <div class="tr-repairs-admin-heading">
+            <h2 id="titre-reparations">Liste des réparations</h2>
+
+            <span class="tr-repairs-admin-count"
+                  id="nombre-dossiers"
+                  aria-live="polite">
+              6 dossiers
+            </span>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table tr-admin-table tr-repairs-admin-table">
+
+            <caption class="visually-hidden">
+              Liste des dossiers de réparation de l'atelier.
+            </caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Référence</th>
+                <th scope="col">Client</th>
+                <th scope="col">Appareil</th>
+                <th scope="col">Date de dépôt</th>
+                <th scope="col">Statut</th>
+                <th scope="col" class="text-center">Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr class="tr-repair-admin-row"
+                  data-appareil="6"
+                  data-statut="DEPOSE">
+
+                <th scope="row" class="tr-admin-reference">
+                  TR-009
+                </th>
+
+                <td class="tr-repair-admin-client">Yacine Bernard</td>
+                <td>HP ProBook</td>
+
+                <td>
+                  <time datetime="2026-12-10">10/12/2026</time>
+                </td>
+
+                <td>
+                  <span class="tr-admin-badge tr-admin-status-deposited">
+                    Déposé
+                  </span>
+                </td>
+
+                <td class="text-center">
+                  <a href="detail-reparation.html?id=9"
+                     class="tr-admin-icon-button"
+                     aria-label="Consulter le dossier TR-009"
+                     title="Consulter">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <tr class="tr-repair-admin-row"
+                  data-appareil="1"
+                  data-statut="EN_ATTENTE_DECISION">
+
+                <th scope="row" class="tr-admin-reference">
+                  TR-008
+                </th>
+
+                <td class="tr-repair-admin-client">Lina Morel</td>
+                <td>HP Pavilion</td>
+
+                <td>
+                  <time datetime="2026-12-09">09/12/2026</time>
+                </td>
+
+                <td>
+                  <span class="tr-admin-badge tr-admin-status-waiting">
+                    En attente de décision
+                  </span>
+                </td>
+
+                <td class="text-center">
+                  <a href="detail-reparation.html?id=8"
+                     class="tr-admin-icon-button"
+                     aria-label="Consulter le dossier TR-008"
+                     title="Consulter">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <tr class="tr-repair-admin-row"
+                  data-appareil="4"
+                  data-statut="EN_DIAGNOSTIC">
+
+                <th scope="row" class="tr-admin-reference">
+                  TR-007
+                </th>
+
+                <td class="tr-repair-admin-client">Adam Martin</td>
+                <td>Acer Aspire</td>
+
+                <td>
+                  <time datetime="2026-12-09">09/12/2026</time>
+                </td>
+
+                <td>
+                  <span class="tr-admin-badge tr-admin-status-diagnostic">
+                    En diagnostic
+                  </span>
+                </td>
+
+                <td class="text-center">
+                  <a href="detail-reparation.html?id=7"
+                     class="tr-admin-icon-button"
+                     aria-label="Consulter le dossier TR-007"
+                     title="Consulter">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <tr class="tr-repair-admin-row"
+                  data-appareil="7"
+                  data-statut="EN_REPARATION">
+
+                <th scope="row" class="tr-admin-reference">
+                  TR-006
+                </th>
+
+                <td class="tr-repair-admin-client">Sarah Ali</td>
+                <td>Lenovo ThinkPad</td>
+
+                <td>
+                  <time datetime="2026-12-08">08/12/2026</time>
+                </td>
+
+                <td>
+                  <span class="tr-admin-badge tr-admin-status-progress">
+                    En réparation
+                  </span>
+                </td>
+
+                <td class="text-center">
+                  <a href="detail-reparation.html?id=6"
+                     class="tr-admin-icon-button"
+                     aria-label="Consulter le dossier TR-006"
+                     title="Consulter">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <tr class="tr-repair-admin-row"
+                  data-appareil="8"
+                  data-statut="PRET_A_RECUPERER">
+
+                <th scope="row" class="tr-admin-reference">
+                  TR-005
+                </th>
+
+                <td class="tr-repair-admin-client">Karim Said</td>
+                <td>Dell OptiPlex</td>
+
+                <td>
+                  <time datetime="2026-12-07">07/12/2026</time>
+                </td>
+
+                <td>
+                  <span class="tr-admin-badge tr-admin-status-ready">
+                    Prêt à récupérer
+                  </span>
+                </td>
+
+                <td class="text-center">
+                  <a href="detail-reparation.html?id=5"
+                     class="tr-admin-icon-button"
+                     aria-label="Consulter le dossier TR-005"
+                     title="Consulter">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <tr class="tr-repair-admin-row"
+                  data-appareil="5"
+                  data-statut="RESTITUE">
+
+                <th scope="row" class="tr-admin-reference">
+                  TR-004
+                </th>
+
+                <td class="tr-repair-admin-client">Emma Robert</td>
+                <td>Asus VivoBook</td>
+
+                <td>
+                  <time datetime="2026-12-06">06/12/2026</time>
+                </td>
+
+                <td>
+                  <span class="tr-admin-badge tr-admin-status-returned">
+                    Restitué
+                  </span>
+                </td>
+
+                <td class="text-center">
+                  <a href="detail-reparation.html?id=4"
+                     class="tr-admin-icon-button"
+                     aria-label="Consulter le dossier TR-004"
+                     title="Consulter">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </a>
+                </td>
+              </tr>
+
+              <tr id="aucun-dossier" hidden>
+                <td colspan="6" class="tr-repairs-admin-empty">
+                  <i class="bi bi-search" aria-hidden="true"></i>
+                  <p>Aucun dossier ne correspond à ces critères.</p>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer class="tr-admin-footer">
+      <p><strong>TechRelais</strong> · Espace administrateur</p>
+    </footer>
+
+  </div>
+
+  <script>
+    const recherche = document.getElementById("recherche-reparation");
+    const filtreAppareil = document.getElementById("filtre-appareil");
+    const filtreStatut = document.getElementById("filtre-statut");
+
+    const lignes = document.querySelectorAll(".tr-repair-admin-row");
+    const compteur = document.getElementById("nombre-dossiers");
+    const messageVide = document.getElementById("aucun-dossier");
+
+    function normaliser(texte) {
+      return texte
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function filtrerDossiers() {
+      const terme = normaliser(recherche.value);
+      let nombreVisible = 0;
+
+      lignes.forEach(function (ligne) {
+        const reference = ligne.querySelector(".tr-admin-reference").textContent;
+        const client = ligne.querySelector(".tr-repair-admin-client").textContent;
+
+        const rechercheCorrespond =
+          normaliser(reference + " " + client).includes(terme);
+
+        const appareilCorrespond =
+          filtreAppareil.value === "" ||
+          ligne.dataset.appareil === filtreAppareil.value;
+
+        const statutCorrespond =
+          filtreStatut.value === "" ||
+          ligne.dataset.statut === filtreStatut.value;
+
+        const afficher =
+          rechercheCorrespond &&
+          appareilCorrespond &&
+          statutCorrespond;
+
+        ligne.hidden = !afficher;
+
+        if (afficher) {
+          nombreVisible++;
+        }
+      });
+
+      compteur.textContent =
+        nombreVisible + (nombreVisible > 1 ? " dossiers" : " dossier");
+
+      messageVide.hidden = nombreVisible !== 0;
+    }
+
+    // Présélection des filtres transmis par un lien.
+    const parametres = new URLSearchParams(window.location.search);
+
+    function appliquerParametre(select, valeur) {
+      if (valeur === null) {
+        return;
+      }
+
+      const existe = Array.from(select.options).some(function (option) {
+        return option.value === valeur;
+      });
+
+      if (existe) {
+        select.value = valeur;
+      }
+    }
+
+    appliquerParametre(filtreAppareil, parametres.get("appareil"));
+    appliquerParametre(filtreStatut, parametres.get("statut"));
+
+    recherche.addEventListener("input", filtrerDossiers);
+    filtreAppareil.addEventListener("change", filtrerDossiers);
+    filtreStatut.addEventListener("change", filtrerDossiers);
+
+    filtrerDossiers();
+  </script>
+
+</body>
+</html>

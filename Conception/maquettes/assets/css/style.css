@@ -6797,3 +6797,220 @@ html {
     width: 100%;
   }
 }
+
+/* ==========================================
+   TECHRELAIS — GESTION DES RÉPARATIONS
+   Complète le CSS commun administrateur
+   ========================================== */
+
+.tr-repairs-admin-page .tr-admin-header {
+  margin-bottom: 18px;
+}
+
+.tr-repairs-admin-content {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* Ajout */
+
+.tr-repairs-admin-toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Recherche et filtres */
+
+.tr-repairs-admin-filters {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.65fr)
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+  align-items: end;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 9px rgb(21 62 72 / 3%);
+}
+
+.tr-repairs-admin-filters > div {
+  min-width: 0;
+}
+
+.tr-repairs-admin-filters .form-label {
+  margin-bottom: 7px;
+  color: var(--admin-petrol);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tr-repairs-admin-filters .form-control,
+.tr-repairs-admin-filters .form-select {
+  min-height: 45px;
+  border: 1px solid #bdcdd3;
+  border-radius: 7px;
+  background-color: #fff;
+  color: var(--admin-text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.tr-repairs-admin-filters .form-control:focus,
+.tr-repairs-admin-filters .form-select:focus {
+  border-color: var(--admin-teal);
+  box-shadow: 0 0 0 3px rgb(8 127 121 / 12%);
+}
+
+.tr-repairs-admin-filters .form-select {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.tr-repairs-admin-search {
+  position: relative;
+}
+
+.tr-repairs-admin-search > i {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  color: var(--admin-muted);
+  font-size: 19px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.tr-repairs-admin-search .form-control {
+  padding: 10px 13px 10px 43px;
+}
+
+.tr-repairs-admin-search .form-control::placeholder {
+  color: #7a8991;
+  opacity: 1;
+}
+
+/* Panneau et titre */
+
+.tr-repairs-admin-panel {
+  padding-top: 23px;
+}
+
+.tr-repairs-admin-panel .tr-admin-panel-header {
+  margin-bottom: 22px;
+}
+
+.tr-repairs-admin-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.tr-repairs-admin-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 13px;
+  border-radius: 25px;
+  background: #d9f3e9;
+  color: var(--admin-teal-dark);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Tableau */
+
+.tr-repairs-admin-table {
+  min-width: 930px;
+}
+
+.tr-repairs-admin-table > tbody > tr > th,
+.tr-repairs-admin-table > tbody > tr > td {
+  padding-top: 17px;
+  padding-bottom: 17px;
+}
+
+.tr-repair-admin-client {
+  white-space: nowrap;
+}
+
+/* Aucun résultat */
+
+.tr-repairs-admin-table [hidden] {
+  display: none !important;
+}
+
+.tr-repairs-admin-table .tr-repairs-admin-empty {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.tr-repairs-admin-empty > i {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--admin-muted);
+  font-size: 27px;
+}
+
+.tr-repairs-admin-empty p {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 1199.98px) {
+  .tr-repairs-admin-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tr-repairs-admin-search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .tr-repairs-admin-toolbar {
+    justify-content: flex-start;
+  }
+
+  .tr-repairs-admin-filters {
+    gap: 16px;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .tr-repairs-admin-content {
+    gap: 22px;
+  }
+
+  .tr-repairs-admin-toolbar .tr-admin-button {
+    width: 100%;
+  }
+
+  .tr-repairs-admin-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tr-repairs-admin-search {
+    grid-column: auto;
+  }
+
+  .tr-repairs-admin-heading {
+    gap: 12px;
+  }
+
+  .tr-repairs-admin-heading h2 {
+    font-size: 22px;
+  }
+
+  .tr-repairs-admin-search .form-control {
+    font-size: 12px;
+  }
+}
