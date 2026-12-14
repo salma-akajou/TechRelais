@@ -7688,3 +7688,57 @@ html {
     padding-left: 21px;
   }
 }
+
+/* ==========================================
+   TECHRELAIS — MODIFIER UN APPAREIL
+   Complète le CSS « Ajouter un appareil »
+   ========================================== */
+
+.tr-edit-device-owner-field {
+  position: relative;
+}
+
+.tr-edit-device-owner-field .form-control {
+  padding-right: 45px;
+  background: #e9edef;
+  color: #52616a;
+}
+
+.tr-edit-device-owner-field > i {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  color: #687981;
+  font-size: 19px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.tr-edit-device-page .tr-add-device-photo {
+  padding-left: 21px;
+  border-left: 1px solid var(--admin-border);
+  text-align: left;
+}
+
+.tr-edit-device-page .tr-add-device-preview {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border: 0;
+  background: #eeecea;
+}
+
+.tr-edit-device-page .tr-add-device-photo-button {
+  margin-top: 13px;
+}
+
+.tr-edit-device-page .tr-add-device-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 991.98px) {
+  .tr-edit-device-page .tr-add-device-photo {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
