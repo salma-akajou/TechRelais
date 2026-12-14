@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Modifier un client — TechRelais</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="tr-admin-page tr-add-client-page">
+
+  <!-- Barre latérale -->
+  <aside class="tr-admin-sidebar">
+
+    <div class="tr-admin-brand-wrap">
+      <a href="tableau-de-bord.html" class="tr-admin-brand">
+        <span class="tr-admin-logo-icon" aria-hidden="true">
+          <i class="bi bi-laptop"></i>
+          <i class="bi bi-wrench"></i>
+        </span>
+
+        <span>TechRelais</span>
+      </a>
+
+      <p>Espace administrateur</p>
+    </div>
+
+    <nav class="tr-admin-navigation"
+         aria-label="Navigation administrateur">
+
+      <a href="tableau-de-bord.html" class="tr-admin-nav-link">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a href="clients.html" class="tr-admin-nav-link active">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Clients</span>
+      </a>
+
+      <a href="appareils.html" class="tr-admin-nav-link">
+        <i class="bi bi-laptop" aria-hidden="true"></i>
+        <span>Appareils</span>
+      </a>
+
+      <a href="reparations.html" class="tr-admin-nav-link">
+        <i class="bi bi-wrench" aria-hidden="true"></i>
+        <span>Réparations</span>
+      </a>
+
+    </nav>
+
+    <div class="tr-admin-sidebar-bottom">
+      <a href="../public/accueil.html" class="tr-admin-nav-link">
+        <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+        <span>Retour au site</span>
+      </a>
+
+      <a href="../public/connexion.html" class="tr-admin-nav-link">
+        <i class="bi bi-power" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <div class="tr-admin-main">
+
+    <!-- En-tête -->
+    <header class="tr-admin-header">
+
+      <div>
+        <h1>Modifier un client</h1>
+        <p>Mettez à jour les coordonnées du client.</p>
+      </div>
+
+      <div class="tr-admin-user">
+        <span class="tr-admin-avatar" aria-hidden="true">NB</span>
+
+        <div class="tr-admin-user-info">
+          <strong>Nadia Benali</strong>
+          <span>Administrateur</span>
+        </div>
+      </div>
+
+    </header>
+
+    <main class="tr-add-client-content">
+
+      <div>
+        <a href="clients.html"
+           class="tr-admin-button tr-admin-button-outline">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          Retour aux clients
+        </a>
+      </div>
+
+      <!-- Formulaire de modification -->
+      <form class="tr-add-client-form"
+            id="form-modifier-client"
+            method="post">
+
+        <!-- Identifiant du client : ne change pas -->
+        <input type="hidden"
+               id="id-utilisateur"
+               name="id_utilisateur"
+               value="1">
+
+        <div class="tr-add-client-body">
+
+          <h2>Coordonnées du client</h2>
+
+          <div class="row g-4">
+
+            <div class="col-md-6">
+              <label for="nom" class="form-label">
+                Nom
+                <span class="tr-required" aria-hidden="true">*</span>
+              </label>
+
+              <input
+                type="text"
+                class="form-control"
+                id="nom"
+                name="nom"
+                value="Morel"
+                autocomplete="family-name"
+                maxlength="50"
+                required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="prenom" class="form-label">
+                Prénom
+                <span class="tr-required" aria-hidden="true">*</span>
+              </label>
+
+              <input
+                type="text"
+                class="form-control"
+                id="prenom"
+                name="prenom"
+                value="Lina"
+                autocomplete="given-name"
+                maxlength="50"
+                required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="email" class="form-label">
+                Adresse e-mail
+                <span class="tr-required" aria-hidden="true">*</span>
+              </label>
+
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                name="email"
+                value="lina.morel@example.com"
+                autocomplete="email"
+                maxlength="100"
+                required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="telephone" class="form-label">
+                Téléphone
+                <span class="tr-required" aria-hidden="true">*</span>
+              </label>
+
+              <input
+                type="tel"
+                class="form-control"
+                id="telephone"
+                name="telephone"
+                value="06 12 34 56 78"
+                autocomplete="tel"
+                maxlength="25"
+                required>
+            </div>
+
+          </div>
+
+          <p class="tr-add-client-message"
+             id="message-formulaire"
+             role="status"
+             hidden>
+          </p>
+
+        </div>
+
+        <div class="tr-add-client-footer">
+
+          <p>
+            <span class="tr-required" aria-hidden="true">*</span>
+            Champs obligatoires
+          </p>
+
+          <div class="tr-add-client-actions">
+
+            <a href="clients.html"
+               class="tr-admin-button tr-add-client-cancel">
+              Annuler
+            </a>
+
+            <button type="submit"
+                    class="tr-admin-button tr-admin-button-primary">
+              Enregistrer les modifications
+            </button>
+
+          </div>
+
+        </div>
+
+      </form>
+
+    </main>
+
+    <footer class="tr-admin-footer">
+      <p><strong>TechRelais</strong> · Espace administrateur</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // Données de démonstration pour les liens de la liste des clients.
+    const clients = [
+      {
+        id: "1",
+        nom: "Morel",
+        prenom: "Lina",
+        email: "lina.morel@example.com",
+        telephone: "06 12 34 56 78"
+      },
+      {
+        id: "2",
+        nom: "Martin",
+        prenom: "Adam",
+        email: "adam.martin@example.com",
+        telephone: "06 23 45 67 89"
+      },
+      {
+        id: "3",
+        nom: "Ali",
+        prenom: "Sarah",
+        email: "sarah.ali@example.com",
+        telephone: "06 34 56 78 90"
+      },
+      {
+        id: "4",
+        nom: "Said",
+        prenom: "Karim",
+        email: "karim.said@example.com",
+        telephone: "06 45 67 89 01"
+      },
+      {
+        id: "5",
+        nom: "Robert",
+        prenom: "Emma",
+        email: "emma.robert@example.com",
+        telephone: "06 56 78 90 12"
+      },
+      {
+        id: "6",
+        nom: "Bernard",
+        prenom: "Yacine",
+        email: "yacine.bernard@example.com",
+        telephone: "06 67 89 01 23"
+      }
+    ];
+
+    const formulaire = document.getElementById("form-modifier-client");
+    const message = document.getElementById("message-formulaire");
+    const boutonEnregistrer = formulaire.querySelector('button[type="submit"]');
+
+    const parametres = new URLSearchParams(window.location.search);
+    const idClient = parametres.get("id") || "1";
+
+    const client = clients.find(function (element) {
+      return element.id === idClient;
+    });
+
+    // Préremplissage du formulaire.
+    if (client) {
+      document.getElementById("id-utilisateur").value = client.id;
+      document.getElementById("nom").value = client.nom;
+      document.getElementById("prenom").value = client.prenom;
+      document.getElementById("email").value = client.email;
+      document.getElementById("telephone").value = client.telephone;
+    } else {
+      formulaire.reset();
+
+      formulaire.querySelectorAll("input").forEach(function (champ) {
+        champ.value = "";
+        champ.disabled = true;
+      });
+
+      boutonEnregistrer.disabled = true;
+
+      message.textContent = "Le client demandé est introuvable.";
+      message.className =
+        "tr-add-client-message tr-add-client-message-error";
+      message.hidden = false;
+    }
+
+    // Simulation : aucune modification n’est enregistrée en base.
+    formulaire.addEventListener("submit", function (evenement) {
+      evenement.preventDefault();
+
+      const nom = document.getElementById("nom").value.trim();
+      const prenom = document.getElementById("prenom").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const telephone = document.getElementById("telephone").value.trim();
+
+      if (!nom || !prenom || !telephone) {
+        afficherMessage("Veuillez renseigner tous les champs.", true);
+        return;
+      }
+
+      const emailUtilise = clients.some(function (element) {
+        return element.id !== idClient &&
+          element.email.toLowerCase() === email.toLowerCase();
+      });
+
+      if (emailUtilise) {
+        afficherMessage(
+          "Cette adresse e-mail est déjà utilisée par un autre client.",
+          true
+        );
+        return;
+      }
+
+      afficherMessage(
+        "Formulaire valide. La modification sera reliée à PHP/MySQL.",
+        false
+      );
+    });
+
+    function afficherMessage(texte, erreur) {
+      message.textContent = texte;
+
+      message.className = erreur
+        ? "tr-add-client-message tr-add-client-message-error"
+        : "tr-add-client-message";
+
+      message.hidden = false;
+    }
+  </script>
+
+</body>
+</html>
