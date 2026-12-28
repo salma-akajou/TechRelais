@@ -16,7 +16,7 @@ Le client dispose d’un espace personnel pour consulter ses dossiers, accepter 
 - Conserver l’historique des réparations et des mises à jour.
 - Identifier les appareils prêts à être récupérés.
 
-## Technologies prévues
+## Technologies utilisées
 
 | Technologie | Utilisation |
 |---|---|
@@ -28,7 +28,7 @@ Le client dispose d’un espace personnel pour consulter ses dossiers, accepter 
 | MySQL | Stockage des données |
 | PDO | Accès à la base de données |
 
-L’application sera organisée selon une architecture **MVC (Modèle - Vue - Contrôleur)**.
+L’application est organisée selon une architecture **MVC (Modèle - Vue - Contrôleur)**.
 
 ## Profils utilisateurs
 
@@ -332,7 +332,7 @@ Les formulaires de modification reprennent la structure des formulaires d’ajou
 - Un dossier restitué reste consultable et n’est plus modifié dans le fonctionnement courant.
 - Le paiement s’effectue à l’atelier et n’est pas géré dans l’application.
 
-## Interface et sécurité prévues
+## Interface et sécurité
 
 - Interface responsive adaptée aux ordinateurs, tablettes et téléphones.
 - Navigation et formulaires cohérents entre les pages.
@@ -379,20 +379,20 @@ Les fonctionnalités suivantes ne sont pas incluses :
 
 ## Méthodologie de travail
 
-Le projet sera développé en suivant les phases ci-dessous, dans l’ordre.
+Le projet a été développé en suivant les phases ci-dessous, dans l’ordre.
 
-Chaque phase produira un ou plusieurs livrables, rangés dans le dossier correspondant.
+Chaque phase produit un ou plusieurs livrables, rangés dans le dossier correspondant.
 
 | Phase | Livrable | Dossier | Statut |
 |---|---|---|---|
-| 1. Analyse des besoins | Tableau des besoins priorisés selon la méthode MoSCoW | `Analyse/` | À faire |
-| 2. Conception des données | Dictionnaire de données, MCD et MLD en notation Merise | `Conception/` | À faire |
-| 3. Maquettage | Maquettes statiques HTML/CSS/Bootstrap des pages principales | `Conception/maquettes/` | À faire |
-| 4. Création de la base de données | Scripts SQL de création des tables et d’insertion des données de test | `app/base_de_donnees/` | À faire |
-| 5. Développement | Code PHP MVC, accès aux données avec PDO et interfaces | `app/` | À faire |
-| 6. Tests | Scénarios de test manuels et vérification des règles de gestion | `Tests/` | À faire |
-| 7. Déploiement | Procédure de mise en ligne et plan de retour arrière | `Deploiement/` | À faire |
-| 8. Documentation et soutenance | Support de présentation finale | `Documentation/` | À faire |
+| 1. Analyse des besoins | Tableau des besoins priorisés selon la méthode MoSCoW | `Analyse/` | Fait |
+| 2. Conception des données | Dictionnaire de données, MCD et MLD en notation Merise | `Conception/` | Fait |
+| 3. Maquettage | Maquettes statiques HTML/CSS/Bootstrap des pages principales | `Conception/maquettes/` | Fait |
+| 4. Création de la base de données | Scripts SQL de création des tables et d’insertion des données de test | `app/base_de_donnees/` | Fait |
+| 5. Développement | Code PHP MVC, accès aux données avec PDO et interfaces | `app/` | Fait |
+| 6. Tests | Scénarios de test manuels et vérification des règles de gestion | `Tests/` | Fait |
+| 7. Déploiement | Procédure de mise en ligne et plan de retour arrière | `Deploiement/` | Fait |
+| 8. Documentation et soutenance | Support de présentation finale | `Documentation/` | À venir |
 
 Chaque phase s’appuie sur la précédente :
 
@@ -435,11 +435,10 @@ TechRelais/
 │   ├── modeles/
 │   ├── layouts/
 │   ├── assets/
-│   ├── vues/
-│   │   ├── public/
-│   │   ├── client/
-│   │   └── admin/
-│   └── index.php
+│   └── vues/
+│       ├── public/
+│       ├── client/
+│       └── admin/
 │
 ├── Tests/
 │   └── scenarios_de_test.md
@@ -456,7 +455,7 @@ TechRelais/
 
 ### Rôle des dossiers
 
-| Dossier ou fichier | Contenu prévu |
+| Dossier ou fichier | Contenu |
 |---|---|
 | `Analyse/` | Besoins fonctionnels et priorités MoSCoW |
 | `Maquettes/` | Visuels des maquettes classés par espace |
@@ -469,13 +468,10 @@ TechRelais/
 | `app/layouts/` | Éléments communs aux vues |
 | `app/assets/` | CSS, JavaScript et images de l’application |
 | `app/vues/` | Pages des espaces public, client et administrateur |
-| `app/index.php` | Point d’entrée et routage de l’application |
 | `Tests/` | Scénarios et résultats des tests manuels |
 | `Deploiement/` | Mise en ligne et procédure de retour arrière |
 | `Documentation/` | Support de présentation du projet |
 
 ## État du projet
 
-Le périmètre fonctionnel du projet est défini.
-
-L’analyse détaillée, la conception des données, les maquettes, le développement, les tests et le déploiement restent à réaliser.
+Les fonctionnalités présentées dans ce document sont implémentées et fonctionnelles (phases 1 à 7, voir le tableau des phases ci-dessus). Reste à produire le support de présentation de la phase 8.
