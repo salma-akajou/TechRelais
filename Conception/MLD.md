@@ -4,7 +4,7 @@ Convention : clé primaire en **gras**, clé étrangère précédée de `#`.
 
 **UTILISATEUR** (**id_utilisateur**, nom, prenom, email, telephone, mot_de_passe, role, date_creation)
 
-**APPAREIL** (**id_appareil**, type, marque, modele, numero_serie, #id_proprietaire)
+**APPAREIL** (**id_appareil**, type, marque, modele, numero_serie, photo, #id_proprietaire)
 - `#id_proprietaire` : non nul, référence vers UTILISATEUR (rôle client)
 
 **REPARATION** (**id_reparation**, panne_signalee, accessoires_confies, diagnostic, statut, date_depot, date_restitution, #id_appareil)
@@ -36,4 +36,4 @@ Règles de gestion associées :
 
 ## Correspondance avec les tables MySQL
 
-Chaque entité ci-dessus correspondra à une table MySQL créée via un script SQL (phase suivante), avec les mêmes noms de champs et des contraintes `FOREIGN KEY`. L'`AUTO_INCREMENT` s'applique à toutes les tables, chacune ayant un identifiant simple (`UTILISATEUR`, `APPAREIL`, `REPARATION`, `DEVIS`, `SUIVI_REPARATION`).
+Chaque entité ci-dessus correspond à une table MySQL créée via le script SQL (`app/base_de_donnees/script_creation.sql`), avec les mêmes noms de champs et des contraintes `FOREIGN KEY`. L'`AUTO_INCREMENT` s'applique à toutes les tables, chacune ayant un identifiant simple (`UTILISATEUR`, `APPAREIL`, `REPARATION`, `DEVIS`, `SUIVI_REPARATION`).

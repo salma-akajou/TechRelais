@@ -51,7 +51,7 @@ Ce tableau recense, pour chaque acteur (Visiteur, Client, Administrateur), les b
 | Mettre à jour le statut de la réparation | Must have |
 | Ajouter des notes de suivi datées | Must have |
 | Enregistrer la restitution de l'appareil | Must have |
-| Rechercher et filtrer les dossiers par client, date de dépôt et statut | Should have |
+| Rechercher les dossiers par client ou appareil, et filtrer par statut | Should have |
 | Se déconnecter | Must have |
 
 ## Hors périmètre (Won't have)

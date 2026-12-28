@@ -1,13 +1,13 @@
 # Modèle Conceptuel de Données (MCD) — Notation Merise
 
-Ce document décrit les entités de l'application, leurs propriétés, ainsi que les associations entre elles et leurs cardinalités, en notation Merise, à partir du README et du diagramme de classes de TechRelais.
+Ce document décrit les entités de l'application, leurs propriétés, ainsi que les associations entre elles et leurs cardinalités, en notation Merise, à partir du README et du code de TechRelais.
 
 ## Entités et identifiants
 
 | Entité | Identifiant | Autres propriétés |
 |---|---|---|
 | UTILISATEUR | id_utilisateur | nom, prenom, email, telephone, mot_de_passe, role, date_creation |
-| APPAREIL | id_appareil | type, marque, modele, numero_serie |
+| APPAREIL | id_appareil | type, marque, modele, numero_serie, photo |
 | REPARATION | id_reparation | panne_signalee, accessoires_confies, diagnostic, statut, date_depot, date_restitution |
 | DEVIS | id_devis | travaux_proposes, montant, statut, date_creation, date_reponse |
 | SUIVI_REPARATION | id_suivi | date_suivi, statut, note |

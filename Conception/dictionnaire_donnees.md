@@ -24,6 +24,7 @@ Ce dictionnaire décrit, pour chaque entité de l'application (Utilisateur, Appa
 | marque | Texte | 50 | Non nul | Marque de l'appareil |
 | modele | Texte | 100 | Non nul | Modèle de l'appareil |
 | numero_serie | Texte | 100 | Nul | Numéro de série, lorsqu'il est disponible |
+| photo | Texte | 255 | Nul | Nom du fichier image envoyé pour l'appareil ; à défaut, une photo générique est utilisée selon le type/la marque |
 | id_proprietaire | Entier | - | Clé étrangère → UTILISATEUR, non nul | Client propriétaire de l'appareil |
 
 Règle de gestion : id_proprietaire doit référencer un utilisateur de rôle client.
@@ -37,7 +38,7 @@ Règle de gestion : id_proprietaire doit référencer un utilisateur de rôle cl
 | accessoires_confies | Texte | 255 | Nul | Accessoires confiés avec l'appareil |
 | diagnostic | Texte long | - | Nul | Problème identifié par l'atelier |
 | statut | Enuméré | - | Non nul (déposé / en diagnostic / en attente de décision / en réparation / prêt à récupérer / restitué) | Statut d'avancement du dossier |
-| date_depot | Date | - | Non nul | Date de dépôt de l'appareil |
+| date_depot | Date/heure | - | Non nul | Date et heure de dépôt de l'appareil |
 | date_restitution | Date | - | Nul ; obligatoire si statut = restitué, et ≥ date_depot ; absente sinon | Date de restitution de l'appareil |
 | id_appareil | Entier | - | Clé étrangère → APPAREIL, non nul | Appareil concerné par le dossier |
 
