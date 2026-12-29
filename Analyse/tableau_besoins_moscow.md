@@ -54,6 +54,8 @@ Ce tableau recense, pour chaque acteur (Visiteur, Client, Administrateur), les b
 | Ajouter des notes de suivi datées | Must have |
 | Enregistrer la restitution de l'appareil | Must have |
 | Rechercher les dossiers par client ou appareil, et filtrer par statut | Should have |
+| Rechercher un client par nom, e-mail ou téléphone | Could have |
+| Rechercher un appareil par marque, modèle, type, numéro de série ou propriétaire | Could have |
 | Se déconnecter | Must have |
 
 ## Hors périmètre (Won't have)

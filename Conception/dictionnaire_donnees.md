@@ -24,7 +24,7 @@ Ce dictionnaire décrit, pour chaque entité de l'application (Utilisateur, Appa
 | marque | Texte | 50 | Non nul | Marque de l'appareil |
 | modele | Texte | 100 | Non nul | Modèle de l'appareil |
 | numero_serie | Texte | 100 | Nul | Numéro de série, lorsqu'il est disponible |
-| photo | Texte | 255 | Nul | Nom du fichier image envoyé pour l'appareil ; à défaut, une photo générique est utilisée selon le type/la marque |
+| photo | Texte | 255 | Nul | Nom du fichier image envoyé pour l'appareil ; à défaut, une icône générique est affichée |
 | id_proprietaire | Entier | - | Clé étrangère → UTILISATEUR, non nul | Client propriétaire de l'appareil |
 
 Règle de gestion : id_proprietaire doit référencer un utilisateur de rôle client.

@@ -70,6 +70,11 @@ Chaque ligne se teste à la main dans le navigateur : on suit les étapes, on co
 | A24 | Ajouter une note sans changer le statut | Laisser le statut actuel sélectionné, remplir uniquement la note | Note ajoutée à l'historique sans changement de statut | OK |
 | A25 | Consulter l'historique d'un dossier | Ouvrir un dossier avec plusieurs mises à jour | Toutes les notes s'affichent du plus récent au plus ancien, avec leur auteur | OK |
 | A26 | Accès client refusé à un administrateur | Un administrateur essaie d'ouvrir une page `client/...` | Redirection vers son propre tableau de bord | OK |
+| A27 | Liste des clients triée du plus récent au plus ancien | Ajouter un nouveau client | Le nouveau client apparaît en haut de la liste « Clients » | OK |
+| A28 | Supprimer un client sans appareil | Depuis la liste des clients, cliquer sur « Supprimer » pour un client sans appareil enregistré | Client supprimé, message de confirmation | OK |
+| A29 | Supprimer un client avec des appareils enregistrés | Essayer de supprimer un client qui a des appareils enregistrés | Bouton de suppression désactivé ; si l'action est forcée, message d'erreur et client non supprimé | OK |
+| A30 | Supprimer un appareil sans dossier de réparation | Depuis la liste des appareils, cliquer sur « Supprimer » pour un appareil sans réparation | Appareil supprimé, message de confirmation | OK |
+| A31 | Supprimer un appareil avec un dossier de réparation | Essayer de supprimer un appareil qui a un dossier de réparation | Bouton de suppression désactivé ; si l'action est forcée, message d'erreur et appareil non supprimé | OK |
 
 ## 4. Règles de gestion transversales
 
@@ -82,3 +87,5 @@ Chaque ligne se teste à la main dans le navigateur : on suit les étapes, on co
 | R5 | Le passage au statut « restitué » exige toujours une date de restitution valide | Voir A21, A22 | OK |
 | R6 | Les comptes sont créés uniquement par l'administrateur (dépôt physique de l'appareil en atelier, pas d'inscription publique) | Aucune page d'inscription accessible côté public | OK |
 | R7 | Les pages d'administration sont réservées à l'administrateur, les pages client au client | Voir C15, A26 | OK |
+| R8 | Un client ne peut être supprimé que s'il n'a aucun appareil enregistré à son nom | Voir A28, A29 | OK |
+| R9 | Un appareil ne peut être supprimé que s'il n'a aucun dossier de réparation rattaché | Voir A30, A31 | OK |

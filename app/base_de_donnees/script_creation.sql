@@ -52,7 +52,7 @@ CREATE TABLE APPAREIL (
   -- Photo facultative de l'appareil (non présente dans le dictionnaire
   -- de données initial, ajoutée pour correspondre à la maquette
   -- "Ajouter un appareil" qui propose un envoi de photo). À défaut,
-  -- une photo générique est utilisée selon le type/la marque.
+  -- une icône générique est affichée.
   photo VARCHAR(255) NULL,
   id_proprietaire INT UNSIGNED NOT NULL,
 
