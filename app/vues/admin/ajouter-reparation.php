@@ -58,7 +58,7 @@ $appareilsPourJs = array_map(function ($appareil) {
         </a>
       </div>
 
-      <form class="tr-add-repair-form" id="form-reparation" method="post" action="ajouter-reparation.php">
+      <form class="tr-add-repair-form" id="form-reparation" method="post" action="ajouter-reparation.php" novalidate>
 
         <div class="tr-add-repair-body">
 
@@ -72,7 +72,7 @@ $appareilsPourJs = array_map(function ($appareil) {
                   Client <span class="tr-repair-required" aria-hidden="true">*</span>
                 </label>
 
-                <select class="form-select" id="client" required>
+                <select class="form-select" id="client">
                   <option value="">Sélectionner un client</option>
                   <?php foreach ($donnees['clients'] as $client): ?>
                     <option value="<?= (int) $client['id_utilisateur'] ?>">
@@ -87,13 +87,16 @@ $appareilsPourJs = array_map(function ($appareil) {
                   Appareil <span class="tr-repair-required" aria-hidden="true">*</span>
                 </label>
 
-                <select class="form-select" id="appareil" name="id_appareil" aria-describedby="aide-appareil" required>
+                <select class="form-select<?= isset($donnees['erreurs']['id_appareil']) ? ' is-invalid' : '' ?>" id="appareil" name="id_appareil" aria-describedby="aide-appareil">
                   <option value="">Sélectionnez d'abord un client</option>
                 </select>
 
                 <p class="tr-add-repair-hint" id="aide-appareil" aria-live="polite">
                   Appareils du client sélectionné.
                 </p>
+                <?php if (isset($donnees['erreurs']['id_appareil'])): ?>
+                  <div class="invalid-feedback d-block"><?= htmlspecialchars($donnees['erreurs']['id_appareil']) ?></div>
+                <?php endif; ?>
               </div>
 
             </div>
@@ -110,7 +113,10 @@ $appareilsPourJs = array_map(function ($appareil) {
                   Date et heure de dépôt <span class="tr-repair-required" aria-hidden="true">*</span>
                 </label>
 
-                <input type="datetime-local" class="form-control" id="date-depot" name="date_depot" required>
+                <input type="datetime-local" class="form-control<?= isset($donnees['erreurs']['date_depot']) ? ' is-invalid' : '' ?>" id="date-depot" name="date_depot">
+                <?php if (isset($donnees['erreurs']['date_depot'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['date_depot']) ?></div>
+                <?php endif; ?>
               </div>
 
               <div class="col-md-6">
@@ -128,8 +134,11 @@ $appareilsPourJs = array_map(function ($appareil) {
                 Panne signalée <span class="tr-repair-required" aria-hidden="true">*</span>
               </label>
 
-              <textarea class="form-control" id="panne" name="panne_signalee" rows="4"
-                        placeholder="Décrivez le problème indiqué par le client…" required></textarea>
+              <textarea class="form-control<?= isset($donnees['erreurs']['panne_signalee']) ? ' is-invalid' : '' ?>" id="panne" name="panne_signalee" rows="4"
+                        placeholder="Décrivez le problème indiqué par le client…"></textarea>
+              <?php if (isset($donnees['erreurs']['panne_signalee'])): ?>
+                <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['panne_signalee']) ?></div>
+              <?php endif; ?>
             </div>
 
             <div>
@@ -142,12 +151,6 @@ $appareilsPourJs = array_map(function ($appareil) {
             </div>
 
           </section>
-
-          <?php foreach ($donnees['erreurs'] as $erreur): ?>
-            <p class="tr-add-repair-message tr-add-repair-message-error" role="status">
-              <?= htmlspecialchars($erreur) ?>
-            </p>
-          <?php endforeach; ?>
 
         </div>
 

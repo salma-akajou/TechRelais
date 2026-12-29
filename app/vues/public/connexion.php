@@ -62,13 +62,13 @@ $donnees = $controleur->afficher();
           <h1 id="titre-connexion">Heureux de vous retrouver.</h1>
           <p class="tr-login-intro">Connectez-vous pour accéder à votre espace.</p>
 
-          <?php if (!empty($donnees['erreurs'])): ?>
+          <?php if (isset($donnees['erreurs']['general'])): ?>
             <p class="tr-login-message" role="status">
-              <?= htmlspecialchars($donnees['erreurs'][0]) ?>
+              <?= htmlspecialchars($donnees['erreurs']['general']) ?>
             </p>
           <?php endif; ?>
 
-          <form method="post">
+          <form method="post" novalidate>
 
             <div class="tr-login-field">
               <label for="email" class="form-label">Adresse e-mail</label>
@@ -77,12 +77,14 @@ $donnees = $controleur->afficher();
                 type="email"
                 id="email"
                 name="email"
-                class="form-control"
+                class="form-control<?= isset($donnees['erreurs']['email']) ? ' is-invalid' : '' ?>"
                 placeholder="vous@exemple.fr"
                 autocomplete="username"
                 value="<?= htmlspecialchars($donnees['email']) ?>"
-                required
               >
+              <?php if (isset($donnees['erreurs']['email'])): ?>
+                <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['email']) ?></div>
+              <?php endif; ?>
             </div>
 
             <div class="tr-login-field">
@@ -93,10 +95,9 @@ $donnees = $controleur->afficher();
                   type="password"
                   id="mot_de_passe"
                   name="mot_de_passe"
-                  class="form-control"
+                  class="form-control<?= isset($donnees['erreurs']['mot_de_passe']) ? ' is-invalid' : '' ?>"
                   placeholder="Votre mot de passe"
                   autocomplete="current-password"
-                  required
                 >
 
                 <button
@@ -110,6 +111,9 @@ $donnees = $controleur->afficher();
                   <i class="bi bi-eye" aria-hidden="true"></i>
                 </button>
               </div>
+              <?php if (isset($donnees['erreurs']['mot_de_passe'])): ?>
+                <div class="invalid-feedback d-block"><?= htmlspecialchars($donnees['erreurs']['mot_de_passe']) ?></div>
+              <?php endif; ?>
             </div>
 
             <button type="submit" class="tr-button tr-button-primary tr-login-submit">

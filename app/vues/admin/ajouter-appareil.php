@@ -53,7 +53,7 @@ $types = ['Ordinateur portable', 'Unité centrale', 'Écran', 'Clavier', 'Souris
         </a>
       </div>
 
-      <form class="tr-add-device-form" id="form-appareil" method="post" action="ajouter-appareil.php" enctype="multipart/form-data">
+      <form class="tr-add-device-form" id="form-appareil" method="post" action="ajouter-appareil.php" enctype="multipart/form-data" novalidate>
 
         <div class="tr-add-device-body">
 
@@ -64,7 +64,7 @@ $types = ['Ordinateur portable', 'Unité centrale', 'Écran', 'Clavier', 'Souris
               Client propriétaire <span class="tr-device-required" aria-hidden="true">*</span>
             </label>
 
-            <select class="form-select" id="client" name="id_utilisateur" required>
+            <select class="form-select<?= isset($donnees['erreurs']['id_utilisateur']) ? ' is-invalid' : '' ?>" id="client" name="id_utilisateur">
               <option value="">Sélectionner un client</option>
               <?php foreach ($donnees['clients'] as $client): ?>
                 <option value="<?= (int) $client['id_utilisateur'] ?>" <?= $clientPreselectionne === (int) $client['id_utilisateur'] ? 'selected' : '' ?>>
@@ -72,6 +72,9 @@ $types = ['Ordinateur portable', 'Unité centrale', 'Écran', 'Clavier', 'Souris
                 </option>
               <?php endforeach; ?>
             </select>
+            <?php if (isset($donnees['erreurs']['id_utilisateur'])): ?>
+              <div class="invalid-feedback d-block"><?= htmlspecialchars($donnees['erreurs']['id_utilisateur']) ?></div>
+            <?php endif; ?>
           </div>
 
           <div class="row g-4">
@@ -83,7 +86,7 @@ $types = ['Ordinateur portable', 'Unité centrale', 'Écran', 'Clavier', 'Souris
                   Type d'appareil <span class="tr-device-required" aria-hidden="true">*</span>
                 </label>
 
-                <select class="form-select" id="type" name="type" required>
+                <select class="form-select<?= isset($donnees['erreurs']['type']) ? ' is-invalid' : '' ?>" id="type" name="type">
                   <option value="">Sélectionner un type</option>
                   <?php foreach ($types as $type): ?>
                     <option value="<?= htmlspecialchars($type) ?>" <?= ($_POST['type'] ?? '') === $type ? 'selected' : '' ?>>
@@ -91,6 +94,9 @@ $types = ['Ordinateur portable', 'Unité centrale', 'Écran', 'Clavier', 'Souris
                     </option>
                   <?php endforeach; ?>
                 </select>
+                <?php if (isset($donnees['erreurs']['type'])): ?>
+                  <div class="invalid-feedback d-block"><?= htmlspecialchars($donnees['erreurs']['type']) ?></div>
+                <?php endif; ?>
               </div>
 
               <div class="row g-4 mb-4">
@@ -99,18 +105,24 @@ $types = ['Ordinateur portable', 'Unité centrale', 'Écran', 'Clavier', 'Souris
                   <label for="marque" class="form-label">
                     Marque <span class="tr-device-required" aria-hidden="true">*</span>
                   </label>
-                  <input type="text" class="form-control" id="marque" name="marque"
+                  <input type="text" class="form-control<?= isset($donnees['erreurs']['marque']) ? ' is-invalid' : '' ?>" id="marque" name="marque"
                          value="<?= htmlspecialchars($_POST['marque'] ?? '') ?>"
-                         placeholder="Ex. HP, Dell, Lenovo" required>
+                         placeholder="Ex. HP, Dell, Lenovo">
+                  <?php if (isset($donnees['erreurs']['marque'])): ?>
+                    <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['marque']) ?></div>
+                  <?php endif; ?>
                 </div>
 
                 <div class="col-md-6">
                   <label for="modele" class="form-label">
                     Modèle <span class="tr-device-required" aria-hidden="true">*</span>
                   </label>
-                  <input type="text" class="form-control" id="modele" name="modele"
+                  <input type="text" class="form-control<?= isset($donnees['erreurs']['modele']) ? ' is-invalid' : '' ?>" id="modele" name="modele"
                          value="<?= htmlspecialchars($_POST['modele'] ?? '') ?>"
-                         placeholder="Ex. Pavilion, OptiPlex" required>
+                         placeholder="Ex. Pavilion, OptiPlex">
+                  <?php if (isset($donnees['erreurs']['modele'])): ?>
+                    <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['modele']) ?></div>
+                  <?php endif; ?>
                 </div>
 
               </div>
@@ -146,18 +158,12 @@ $types = ['Ordinateur portable', 'Unité centrale', 'Écran', 'Clavier', 'Souris
 
                 <p class="tr-add-device-hint" id="aide-photo">JPG ou PNG · Facultatif</p>
 
-                <p id="erreur-photo" class="tr-add-device-photo-error" role="alert" hidden></p>
+                <p id="erreur-photo" class="tr-add-device-photo-error" role="alert" <?= isset($donnees['erreurs']['photo']) ? '' : 'hidden' ?>><?= isset($donnees['erreurs']['photo']) ? htmlspecialchars($donnees['erreurs']['photo']) : '' ?></p>
 
               </div>
             </div>
 
           </div>
-
-          <?php foreach ($donnees['erreurs'] as $erreur): ?>
-            <p class="tr-add-device-message tr-add-device-message-error" role="status">
-              <?= htmlspecialchars($erreur) ?>
-            </p>
-          <?php endforeach; ?>
 
         </div>
 
@@ -201,7 +207,6 @@ $types = ['Ordinateur portable', 'Unité centrale', 'Écran', 'Clavier', 'Souris
 
     photo.addEventListener("change", function () {
       reinitialiserApercu();
-      photo.setCustomValidity("");
       erreurPhoto.hidden = true;
 
       const fichier = photo.files[0];
@@ -212,7 +217,6 @@ $types = ['Ordinateur portable', 'Unité centrale', 'Écran', 'Clavier', 'Souris
 
       if (!["image/jpeg", "image/png"].includes(fichier.type)) {
         photo.value = "";
-        photo.setCustomValidity("Choisissez une image JPG ou PNG.");
 
         erreurPhoto.textContent = "Choisissez une image JPG ou PNG.";
         erreurPhoto.hidden = false;

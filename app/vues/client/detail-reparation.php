@@ -89,11 +89,15 @@ $badgesDevis = [
         <div class="tr-detail-device">
 
           <div class="tr-detail-device-photo">
-            <img
-              src="../../assets/images/<?= htmlspecialchars($reparation['photo'] ?? Appareil::photoGenerique($reparation['marque'])) ?>"
-              alt="<?= htmlspecialchars($reparation['type'] . ' ' . $reparation['marque'] . ' ' . $reparation['modele']) ?>"
-              width="800"
-              height="600">
+            <?php if ($reparation['photo']): ?>
+              <img
+                src="../../assets/images/<?= htmlspecialchars($reparation['photo']) ?>"
+                alt="<?= htmlspecialchars($reparation['type'] . ' ' . $reparation['marque'] . ' ' . $reparation['modele']) ?>"
+                width="800"
+                height="600">
+            <?php else: ?>
+              <div class="tr-device-photo-placeholder" aria-hidden="true"><i class="bi bi-image"></i></div>
+            <?php endif; ?>
           </div>
 
           <dl class="tr-detail-device-fields">

@@ -49,7 +49,7 @@ $classePage = 'tr-add-client-page';
         </a>
       </div>
 
-      <form class="tr-add-client-form" method="post" action="ajouter-client.php">
+      <form class="tr-add-client-form" method="post" action="ajouter-client.php" novalidate>
 
         <div class="tr-add-client-body">
 
@@ -62,36 +62,48 @@ $classePage = 'tr-add-client-page';
                 <label for="nom" class="form-label">
                   Nom <span class="tr-required" aria-hidden="true">*</span>
                 </label>
-                <input type="text" class="form-control" id="nom" name="nom"
+                <input type="text" class="form-control<?= isset($donnees['erreurs']['nom']) ? ' is-invalid' : '' ?>" id="nom" name="nom"
                        value="<?= htmlspecialchars($_POST['nom'] ?? '') ?>"
-                       placeholder="Nom du client" autocomplete="family-name" maxlength="50" required>
+                       placeholder="Nom du client" autocomplete="family-name" maxlength="50">
+                <?php if (isset($donnees['erreurs']['nom'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['nom']) ?></div>
+                <?php endif; ?>
               </div>
 
               <div class="col-md-6">
                 <label for="prenom" class="form-label">
                   Prénom <span class="tr-required" aria-hidden="true">*</span>
                 </label>
-                <input type="text" class="form-control" id="prenom" name="prenom"
+                <input type="text" class="form-control<?= isset($donnees['erreurs']['prenom']) ? ' is-invalid' : '' ?>" id="prenom" name="prenom"
                        value="<?= htmlspecialchars($_POST['prenom'] ?? '') ?>"
-                       placeholder="Prénom du client" autocomplete="given-name" maxlength="50" required>
+                       placeholder="Prénom du client" autocomplete="given-name" maxlength="50">
+                <?php if (isset($donnees['erreurs']['prenom'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['prenom']) ?></div>
+                <?php endif; ?>
               </div>
 
               <div class="col-md-6">
                 <label for="email" class="form-label">
                   Adresse e-mail <span class="tr-required" aria-hidden="true">*</span>
                 </label>
-                <input type="email" class="form-control" id="email" name="email"
+                <input type="email" class="form-control<?= isset($donnees['erreurs']['email']) ? ' is-invalid' : '' ?>" id="email" name="email"
                        value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"
-                       placeholder="client@exemple.fr" autocomplete="email" maxlength="100" required>
+                       placeholder="client@exemple.fr" autocomplete="email" maxlength="100">
+                <?php if (isset($donnees['erreurs']['email'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['email']) ?></div>
+                <?php endif; ?>
               </div>
 
               <div class="col-md-6">
                 <label for="telephone" class="form-label">
                   Téléphone <span class="tr-required" aria-hidden="true">*</span>
                 </label>
-                <input type="tel" class="form-control" id="telephone" name="telephone"
+                <input type="tel" class="form-control<?= isset($donnees['erreurs']['telephone']) ? ' is-invalid' : '' ?>" id="telephone" name="telephone"
                        value="<?= htmlspecialchars($_POST['telephone'] ?? '') ?>"
-                       placeholder="06 12 34 56 78" autocomplete="tel" maxlength="25" required>
+                       placeholder="06 12 34 56 78" autocomplete="tel" maxlength="25">
+                <?php if (isset($donnees['erreurs']['telephone'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['telephone']) ?></div>
+                <?php endif; ?>
               </div>
 
             </div>
@@ -106,8 +118,8 @@ $classePage = 'tr-add-client-page';
             </label>
 
             <div class="tr-add-client-password">
-              <input type="password" class="form-control" id="motdepasse" name="mot_de_passe"
-                     autocomplete="new-password" aria-describedby="aide-motdepasse" minlength="8" required>
+              <input type="password" class="form-control<?= isset($donnees['erreurs']['mot_de_passe']) ? ' is-invalid' : '' ?>" id="motdepasse" name="mot_de_passe"
+                     autocomplete="new-password" aria-describedby="aide-motdepasse">
 
               <button type="button" class="tr-add-client-eye" id="afficher-motdepasse"
                       aria-label="Afficher le mot de passe initial" aria-controls="motdepasse" aria-pressed="false">
@@ -116,14 +128,11 @@ $classePage = 'tr-add-client-page';
             </div>
 
             <p class="tr-add-client-hint" id="aide-motdepasse">Au moins 8 caractères.</p>
+            <?php if (isset($donnees['erreurs']['mot_de_passe'])): ?>
+              <div class="invalid-feedback d-block"><?= htmlspecialchars($donnees['erreurs']['mot_de_passe']) ?></div>
+            <?php endif; ?>
 
           </section>
-
-          <?php foreach ($donnees['erreurs'] as $erreur): ?>
-            <p class="tr-add-client-message tr-add-client-message-error" role="status">
-              <?= htmlspecialchars($erreur) ?>
-            </p>
-          <?php endforeach; ?>
 
         </div>
 

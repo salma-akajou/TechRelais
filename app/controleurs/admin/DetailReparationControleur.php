@@ -31,7 +31,7 @@ class DetailReparationControleur
                 $diagnostic = trim($_POST['diagnostic'] ?? '');
 
                 if ($diagnostic === '') {
-                    $erreurs[] = 'Veuillez renseigner le diagnostic.';
+                    $erreurs['diagnostic'] = 'Le diagnostic est obligatoire.';
                 } else {
                     Reparation::enregistrerDiagnostic($id, $diagnostic);
                     header('Location: detail-reparation.php?id=' . $id . '&action=diagnostic#section-diagnostic');
@@ -42,17 +42,27 @@ class DetailReparationControleur
                 $montant = (float) ($_POST['montant'] ?? 0);
 
                 if ($reparation['diagnostic'] === null || $reparation['diagnostic'] === '') {
-                    $erreurs[] = "Renseignez d'abord le diagnostic avant de créer un devis.";
-                } elseif ($travaux === '' || $montant <= 0) {
-                    $erreurs[] = 'Veuillez renseigner les travaux proposés et un montant supérieur à 0.';
-                } elseif (Devis::trouverParReparation($id) !== null) {
-                    $erreurs[] = 'Un devis existe déjà pour ce dossier.';
+                    $erreurs['devis_general'] = "Renseignez d'abord le diagnostic avant de créer un devis.";
                 } else {
-                    Devis::creer($id, $travaux, $montant);
-                    Reparation::changerStatut($id, 'en attente de décision', 'Devis préparé, en attente de la décision du client.', $idAuteur);
+                    if ($travaux === '') {
+                        $erreurs['travaux_proposes'] = 'Les travaux proposés sont obligatoires.';
+                    }
 
-                    header('Location: detail-reparation.php?id=' . $id . '&action=devis#section-devis');
-                    exit;
+                    if ($montant <= 0) {
+                        $erreurs['montant'] = 'Le montant doit être supérieur à 0.';
+                    }
+
+                    if (empty($erreurs) && Devis::trouverParReparation($id) !== null) {
+                        $erreurs['devis_general'] = 'Un devis existe déjà pour ce dossier.';
+                    }
+
+                    if (empty($erreurs)) {
+                        Devis::creer($id, $travaux, $montant);
+                        Reparation::changerStatut($id, 'en attente de décision', 'Devis préparé, en attente de la décision du client.', $idAuteur);
+
+                        header('Location: detail-reparation.php?id=' . $id . '&action=devis#section-devis');
+                        exit;
+                    }
                 }
             } elseif ($formulaire === 'suivi') {
                 $statut = $_POST['statut'] ?? '';
@@ -60,7 +70,7 @@ class DetailReparationControleur
                 $dateRestitution = trim($_POST['date_restitution'] ?? '');
 
                 if ($note === '') {
-                    $erreurs[] = 'Veuillez renseigner une note de suivi.';
+                    $erreurs['note'] = 'Une note de suivi est obligatoire.';
                 } elseif ($statut === $reparation['statut']) {
                     Reparation::ajouterNote($id, $note, $idAuteur);
                     header('Location: detail-reparation.php?id=' . $id . '&action=suivi#section-suivi');
@@ -73,9 +83,11 @@ class DetailReparationControleur
                         exit;
                     }
 
-                    $erreurs[] = $statut === 'restitué'
-                        ? 'La date de restitution est obligatoire et ne peut pas précéder la date de dépôt.'
-                        : 'Cette transition de statut n\'est pas autorisée.';
+                    if ($statut === 'restitué') {
+                        $erreurs['date_restitution'] = 'La date de restitution est obligatoire et ne peut pas précéder la date de dépôt.';
+                    } else {
+                        $erreurs['statut'] = "Cette transition de statut n'est pas autorisée.";
+                    }
                 }
             }
 

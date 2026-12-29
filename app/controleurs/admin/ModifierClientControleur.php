@@ -24,13 +24,27 @@ class ModifierClientControleur
             $email = trim($_POST['email'] ?? '');
             $telephone = trim($_POST['telephone'] ?? '');
 
-            if ($nom === '' || $prenom === '' || $email === '' || $telephone === '') {
-                $erreurs[] = 'Veuillez renseigner tous les champs.';
+            if ($nom === '') {
+                $erreurs['nom'] = 'Le nom est obligatoire.';
+            }
+
+            if ($prenom === '') {
+                $erreurs['prenom'] = 'Le prénom est obligatoire.';
+            }
+
+            if ($telephone === '') {
+                $erreurs['telephone'] = 'Le téléphone est obligatoire.';
+            }
+
+            if ($email === '') {
+                $erreurs['email'] = 'L’adresse e-mail est obligatoire.';
             } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                $erreurs[] = 'Adresse e-mail invalide.';
+                $erreurs['email'] = 'Adresse e-mail invalide.';
             } elseif (Utilisateur::emailExistePourUnAutreCompte($email, $id)) {
-                $erreurs[] = 'Cette adresse e-mail est déjà utilisée par un autre compte.';
-            } else {
+                $erreurs['email'] = 'Cette adresse e-mail est déjà utilisée par un autre compte.';
+            }
+
+            if (empty($erreurs)) {
                 Utilisateur::modifierInfos($id, $nom, $prenom, $email, $telephone);
 
                 header('Location: clients.php?action=modifie');

@@ -45,6 +45,12 @@ $initiales = strtoupper(mb_substr($utilisateur['prenom'], 0, 1) . mb_substr($uti
 
 <?php require __DIR__ . '/../../layouts/client/header.php'; ?>
 
+      <?php if ($donnees['succes'] === 'coordonnees'): ?>
+        <p class="tr-profile-message tr-profile-message-success" role="status">Vos coordonnées ont été mises à jour.</p>
+      <?php elseif ($donnees['succes'] === 'motdepasse'): ?>
+        <p class="tr-profile-message tr-profile-message-success" role="status">Votre mot de passe a été modifié.</p>
+      <?php endif; ?>
+
       <!-- Bandeau d'identité -->
       <section class="tr-profile-banner" aria-label="Votre compte">
 
@@ -89,14 +95,14 @@ $initiales = strtoupper(mb_substr($utilisateur['prenom'], 0, 1) . mb_substr($uti
 
           <li class="nav-item" role="presentation">
             <button
-              class="nav-link active"
+              class="nav-link<?= $donnees['ongletActif'] === 'coordonnees' ? ' active' : '' ?>"
               id="coordonnees-tab"
               data-bs-toggle="tab"
               data-bs-target="#coordonnees-panel"
               type="button"
               role="tab"
               aria-controls="coordonnees-panel"
-              aria-selected="true">
+              aria-selected="<?= $donnees['ongletActif'] === 'coordonnees' ? 'true' : 'false' ?>">
 
               <i class="bi bi-person-fill" aria-hidden="true"></i>
               Mes coordonnées
@@ -105,14 +111,14 @@ $initiales = strtoupper(mb_substr($utilisateur['prenom'], 0, 1) . mb_substr($uti
 
           <li class="nav-item" role="presentation">
             <button
-              class="nav-link"
+              class="nav-link<?= $donnees['ongletActif'] === 'motdepasse' ? ' active' : '' ?>"
               id="motdepasse-tab"
               data-bs-toggle="tab"
               data-bs-target="#motdepasse-panel"
               type="button"
               role="tab"
               aria-controls="motdepasse-panel"
-              aria-selected="false">
+              aria-selected="<?= $donnees['ongletActif'] === 'motdepasse' ? 'true' : 'false' ?>">
 
               <i class="bi bi-lock" aria-hidden="true"></i>
               Mot de passe
@@ -124,9 +130,9 @@ $initiales = strtoupper(mb_substr($utilisateur['prenom'], 0, 1) . mb_substr($uti
         <div class="tab-content">
 
           <!-- Onglet coordonnées -->
-          <div class="tab-pane fade show active" id="coordonnees-panel" role="tabpanel" aria-labelledby="coordonnees-tab" tabindex="0">
+          <div class="tab-pane fade<?= $donnees['ongletActif'] === 'coordonnees' ? ' show active' : '' ?>" id="coordonnees-panel" role="tabpanel" aria-labelledby="coordonnees-tab" tabindex="0">
 
-            <form method="post" action="mon-profil.php">
+            <form method="post" action="mon-profil.php" novalidate>
               <input type="hidden" name="formulaire" value="coordonnees">
 
               <div class="tr-profile-form-body">
@@ -138,43 +144,51 @@ $initiales = strtoupper(mb_substr($utilisateur['prenom'], 0, 1) . mb_substr($uti
 
                 <div class="tr-profile-form-row">
                   <label for="nom">Nom</label>
-                  <input type="text" class="form-control" id="nom" name="nom"
-                         value="<?= htmlspecialchars($utilisateur['nom']) ?>"
-                         autocomplete="family-name" maxlength="50" required>
+                  <div>
+                    <input type="text" class="form-control<?= isset($donnees['erreursCoordonnees']['nom']) ? ' is-invalid' : '' ?>" id="nom" name="nom"
+                           value="<?= htmlspecialchars($utilisateur['nom']) ?>"
+                           autocomplete="family-name" maxlength="50">
+                    <?php if (isset($donnees['erreursCoordonnees']['nom'])): ?>
+                      <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreursCoordonnees']['nom']) ?></div>
+                    <?php endif; ?>
+                  </div>
                 </div>
 
                 <div class="tr-profile-form-row">
                   <label for="prenom">Prénom</label>
-                  <input type="text" class="form-control" id="prenom" name="prenom"
-                         value="<?= htmlspecialchars($utilisateur['prenom']) ?>"
-                         autocomplete="given-name" maxlength="50" required>
+                  <div>
+                    <input type="text" class="form-control<?= isset($donnees['erreursCoordonnees']['prenom']) ? ' is-invalid' : '' ?>" id="prenom" name="prenom"
+                           value="<?= htmlspecialchars($utilisateur['prenom']) ?>"
+                           autocomplete="given-name" maxlength="50">
+                    <?php if (isset($donnees['erreursCoordonnees']['prenom'])): ?>
+                      <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreursCoordonnees']['prenom']) ?></div>
+                    <?php endif; ?>
+                  </div>
                 </div>
 
                 <div class="tr-profile-form-row">
                   <label for="email">Adresse e-mail</label>
-                  <input type="email" class="form-control" id="email" name="email"
-                         value="<?= htmlspecialchars($utilisateur['email']) ?>"
-                         autocomplete="email" maxlength="100" required>
+                  <div>
+                    <input type="email" class="form-control<?= isset($donnees['erreursCoordonnees']['email']) ? ' is-invalid' : '' ?>" id="email" name="email"
+                           value="<?= htmlspecialchars($utilisateur['email']) ?>"
+                           autocomplete="email" maxlength="100">
+                    <?php if (isset($donnees['erreursCoordonnees']['email'])): ?>
+                      <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreursCoordonnees']['email']) ?></div>
+                    <?php endif; ?>
+                  </div>
                 </div>
 
                 <div class="tr-profile-form-row">
                   <label for="telephone">Téléphone</label>
-                  <input type="tel" class="form-control" id="telephone" name="telephone"
-                         value="<?= htmlspecialchars($utilisateur['telephone']) ?>"
-                         autocomplete="tel" maxlength="25" required>
+                  <div>
+                    <input type="tel" class="form-control<?= isset($donnees['erreursCoordonnees']['telephone']) ? ' is-invalid' : '' ?>" id="telephone" name="telephone"
+                           value="<?= htmlspecialchars($utilisateur['telephone']) ?>"
+                           autocomplete="tel" maxlength="25">
+                    <?php if (isset($donnees['erreursCoordonnees']['telephone'])): ?>
+                      <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreursCoordonnees']['telephone']) ?></div>
+                    <?php endif; ?>
+                  </div>
                 </div>
-
-                <?php if ($donnees['messageCoordonnees'] !== ''): ?>
-                  <p class="tr-profile-message tr-profile-message-success" role="status">
-                    <?= htmlspecialchars($donnees['messageCoordonnees']) ?>
-                  </p>
-                <?php endif; ?>
-
-                <?php foreach ($donnees['erreursCoordonnees'] as $erreur): ?>
-                  <p class="tr-profile-message tr-profile-message-error" role="status">
-                    <?= htmlspecialchars($erreur) ?>
-                  </p>
-                <?php endforeach; ?>
 
               </div>
 
@@ -191,9 +205,9 @@ $initiales = strtoupper(mb_substr($utilisateur['prenom'], 0, 1) . mb_substr($uti
           </div>
 
           <!-- Onglet mot de passe -->
-          <div class="tab-pane fade" id="motdepasse-panel" role="tabpanel" aria-labelledby="motdepasse-tab" tabindex="0">
+          <div class="tab-pane fade<?= $donnees['ongletActif'] === 'motdepasse' ? ' show active' : '' ?>" id="motdepasse-panel" role="tabpanel" aria-labelledby="motdepasse-tab" tabindex="0">
 
-            <form method="post" action="mon-profil.php">
+            <form method="post" action="mon-profil.php" novalidate>
               <input type="hidden" name="formulaire" value="motdepasse">
 
               <div class="tr-profile-form-body">
@@ -207,13 +221,17 @@ $initiales = strtoupper(mb_substr($utilisateur['prenom'], 0, 1) . mb_substr($uti
                   <label for="motdepasse-actuel">Mot de passe actuel</label>
 
                   <div class="tr-profile-password">
-                    <input type="password" class="form-control" id="motdepasse-actuel"
-                           name="motdepasse_actuel" autocomplete="current-password" required>
+                    <input type="password" class="form-control<?= isset($donnees['erreursMotDePasse']['motdepasse_actuel']) ? ' is-invalid' : '' ?>" id="motdepasse-actuel"
+                           name="motdepasse_actuel" autocomplete="current-password">
 
                     <button type="button" class="tr-profile-eye" data-password="motdepasse-actuel"
                             aria-label="Afficher le mot de passe actuel" aria-pressed="false">
                       <i class="bi bi-eye" aria-hidden="true"></i>
                     </button>
+
+                    <?php if (isset($donnees['erreursMotDePasse']['motdepasse_actuel'])): ?>
+                      <div class="invalid-feedback d-block"><?= htmlspecialchars($donnees['erreursMotDePasse']['motdepasse_actuel']) ?></div>
+                    <?php endif; ?>
                   </div>
                 </div>
 
@@ -222,9 +240,9 @@ $initiales = strtoupper(mb_substr($utilisateur['prenom'], 0, 1) . mb_substr($uti
 
                   <div>
                     <div class="tr-profile-password">
-                      <input type="password" class="form-control" id="nouveau-motdepasse"
+                      <input type="password" class="form-control<?= isset($donnees['erreursMotDePasse']['nouveau_motdepasse']) ? ' is-invalid' : '' ?>" id="nouveau-motdepasse"
                              name="nouveau_motdepasse" autocomplete="new-password"
-                             aria-describedby="aide-motdepasse" minlength="8" required>
+                             aria-describedby="aide-motdepasse">
 
                       <button type="button" class="tr-profile-eye" data-password="nouveau-motdepasse"
                               aria-label="Afficher le nouveau mot de passe" aria-pressed="false">
@@ -233,6 +251,9 @@ $initiales = strtoupper(mb_substr($utilisateur['prenom'], 0, 1) . mb_substr($uti
                     </div>
 
                     <p class="tr-profile-hint" id="aide-motdepasse">Au moins 8 caractères.</p>
+                    <?php if (isset($donnees['erreursMotDePasse']['nouveau_motdepasse'])): ?>
+                      <div class="invalid-feedback d-block"><?= htmlspecialchars($donnees['erreursMotDePasse']['nouveau_motdepasse']) ?></div>
+                    <?php endif; ?>
                   </div>
                 </div>
 
@@ -240,27 +261,19 @@ $initiales = strtoupper(mb_substr($utilisateur['prenom'], 0, 1) . mb_substr($uti
                   <label for="confirmation-motdepasse">Confirmer le mot de passe</label>
 
                   <div class="tr-profile-password">
-                    <input type="password" class="form-control" id="confirmation-motdepasse"
-                           name="confirmation_motdepasse" autocomplete="new-password" minlength="8" required>
+                    <input type="password" class="form-control<?= isset($donnees['erreursMotDePasse']['confirmation_motdepasse']) ? ' is-invalid' : '' ?>" id="confirmation-motdepasse"
+                           name="confirmation_motdepasse" autocomplete="new-password">
 
                     <button type="button" class="tr-profile-eye" data-password="confirmation-motdepasse"
                             aria-label="Afficher la confirmation du mot de passe" aria-pressed="false">
                       <i class="bi bi-eye" aria-hidden="true"></i>
                     </button>
+
+                    <?php if (isset($donnees['erreursMotDePasse']['confirmation_motdepasse'])): ?>
+                      <div class="invalid-feedback d-block"><?= htmlspecialchars($donnees['erreursMotDePasse']['confirmation_motdepasse']) ?></div>
+                    <?php endif; ?>
                   </div>
                 </div>
-
-                <?php if ($donnees['messageMotDePasse'] !== ''): ?>
-                  <p class="tr-profile-message tr-profile-message-success" role="status">
-                    <?= htmlspecialchars($donnees['messageMotDePasse']) ?>
-                  </p>
-                <?php endif; ?>
-
-                <?php foreach ($donnees['erreursMotDePasse'] as $erreur): ?>
-                  <p class="tr-profile-message tr-profile-message-error" role="status">
-                    <?= htmlspecialchars($erreur) ?>
-                  </p>
-                <?php endforeach; ?>
 
               </div>
 
@@ -304,21 +317,6 @@ $initiales = strtoupper(mb_substr($utilisateur['prenom'], 0, 1) . mb_substr($uti
         bouton.querySelector("i").className = afficher ? "bi bi-eye-slash" : "bi bi-eye";
       });
     });
-
-    // Vérification de la confirmation du nouveau mot de passe.
-    const nouveauMotdepasse = document.getElementById("nouveau-motdepasse");
-    const confirmationMotdepasse = document.getElementById("confirmation-motdepasse");
-
-    function verifierConfirmation() {
-      confirmationMotdepasse.setCustomValidity(
-        confirmationMotdepasse.value !== nouveauMotdepasse.value
-          ? "Les deux mots de passe doivent être identiques."
-          : ""
-      );
-    }
-
-    nouveauMotdepasse.addEventListener("input", verifierConfirmation);
-    confirmationMotdepasse.addEventListener("input", verifierConfirmation);
   </script>
 
 </body>

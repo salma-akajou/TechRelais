@@ -89,10 +89,6 @@ $badgesDevis = [
           </span>
         </section>
 
-        <?php foreach ($donnees['erreurs'] as $erreur): ?>
-          <p class="tr-admin-banner tr-admin-banner-error"><?= htmlspecialchars($erreur) ?></p>
-        <?php endforeach; ?>
-
         <?php if (($_GET['action'] ?? '') === 'ajoutee'): ?>
           <p class="tr-admin-banner tr-admin-banner-success">Le dossier a été créé.</p>
         <?php endif; ?>
@@ -112,11 +108,15 @@ $badgesDevis = [
             <div class="tr-rd-device">
 
               <div class="tr-rd-photo">
-                <img
-                  src="../../assets/images/<?= htmlspecialchars($reparation['photo'] ?? Appareil::photoGenerique($reparation['marque'])) ?>"
-                  alt="<?= htmlspecialchars($reparation['type'] . ' ' . $reparation['marque'] . ' ' . $reparation['modele']) ?>"
-                  width="800"
-                  height="600">
+                <?php if ($reparation['photo']): ?>
+                  <img
+                    src="../../assets/images/<?= htmlspecialchars($reparation['photo']) ?>"
+                    alt="<?= htmlspecialchars($reparation['type'] . ' ' . $reparation['marque'] . ' ' . $reparation['modele']) ?>"
+                    width="800"
+                    height="600">
+                <?php else: ?>
+                  <div class="tr-device-photo-placeholder" aria-hidden="true"><i class="bi bi-image"></i></div>
+                <?php endif; ?>
               </div>
 
               <dl class="tr-rd-fields">
@@ -178,13 +178,16 @@ $badgesDevis = [
               <p class="tr-admin-banner tr-admin-banner-success">Le diagnostic a été enregistré.</p>
             <?php endif; ?>
 
-            <form class="tr-rd-card-body tr-rd-diagnostic-form" method="post" action="detail-reparation.php?id=<?= (int) $reparation['id_reparation'] ?>">
+            <form class="tr-rd-card-body tr-rd-diagnostic-form" method="post" action="detail-reparation.php?id=<?= (int) $reparation['id_reparation'] ?>#section-diagnostic" novalidate>
               <input type="hidden" name="formulaire" value="diagnostic">
               <input type="hidden" name="id_reparation" value="<?= (int) $reparation['id_reparation'] ?>">
 
               <label for="diagnostic" class="visually-hidden">Diagnostic de l'atelier</label>
 
-              <textarea class="form-control" id="diagnostic" name="diagnostic" rows="6" required><?= htmlspecialchars($reparation['diagnostic'] ?? '') ?></textarea>
+              <textarea class="form-control<?= isset($donnees['erreurs']['diagnostic']) ? ' is-invalid' : '' ?>" id="diagnostic" name="diagnostic" rows="6"><?= htmlspecialchars($reparation['diagnostic'] ?? '') ?></textarea>
+              <?php if (isset($donnees['erreurs']['diagnostic'])): ?>
+                <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['diagnostic']) ?></div>
+              <?php endif; ?>
 
               <div class="tr-rd-diagnostic-action">
                 <button type="submit" class="tr-admin-button tr-admin-button-outline">
@@ -205,6 +208,10 @@ $badgesDevis = [
 
             <?php if (($_GET['action'] ?? '') === 'devis'): ?>
               <p class="tr-admin-banner tr-admin-banner-success">Le devis a été créé et transmis au client.</p>
+            <?php endif; ?>
+
+            <?php if (isset($donnees['erreurs']['devis_general'])): ?>
+              <p class="tr-admin-banner tr-admin-banner-error"><?= htmlspecialchars($donnees['erreurs']['devis_general']) ?></p>
             <?php endif; ?>
 
             <?php if ($devis !== null): ?>
@@ -240,18 +247,24 @@ $badgesDevis = [
 
             <?php else: ?>
 
-              <form class="tr-rd-card-body" method="post" action="detail-reparation.php?id=<?= (int) $reparation['id_reparation'] ?>">
+              <form class="tr-rd-card-body" method="post" action="detail-reparation.php?id=<?= (int) $reparation['id_reparation'] ?>#section-devis" novalidate>
                 <input type="hidden" name="formulaire" value="devis">
                 <input type="hidden" name="id_reparation" value="<?= (int) $reparation['id_reparation'] ?>">
 
                 <div class="mb-3">
                   <label for="travaux" class="form-label">Travaux proposés</label>
-                  <textarea class="form-control" id="travaux" name="travaux_proposes" rows="3" required></textarea>
+                  <textarea class="form-control<?= isset($donnees['erreurs']['travaux_proposes']) ? ' is-invalid' : '' ?>" id="travaux" name="travaux_proposes" rows="3"></textarea>
+                  <?php if (isset($donnees['erreurs']['travaux_proposes'])): ?>
+                    <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['travaux_proposes']) ?></div>
+                  <?php endif; ?>
                 </div>
 
                 <div class="mb-3">
                   <label for="montant" class="form-label">Montant total (€)</label>
-                  <input type="number" class="form-control" id="montant" name="montant" min="0.01" step="0.01" required>
+                  <input type="number" class="form-control<?= isset($donnees['erreurs']['montant']) ? ' is-invalid' : '' ?>" id="montant" name="montant" min="0.01" step="0.01">
+                  <?php if (isset($donnees['erreurs']['montant'])): ?>
+                    <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['montant']) ?></div>
+                  <?php endif; ?>
                 </div>
 
                 <button type="submit" class="tr-admin-button tr-admin-button-primary w-100">
@@ -284,22 +297,29 @@ $badgesDevis = [
             <p class="tr-admin-banner tr-admin-banner-success">Le suivi a été mis à jour.</p>
           <?php endif; ?>
 
-          <form class="tr-rd-card-body" method="post" action="detail-reparation.php?id=<?= (int) $reparation['id_reparation'] ?>" id="form-suivi">
+          <form class="tr-rd-card-body" method="post" action="detail-reparation.php?id=<?= (int) $reparation['id_reparation'] ?>#section-suivi" id="form-suivi" novalidate>
             <input type="hidden" name="formulaire" value="suivi">
             <input type="hidden" name="id_reparation" value="<?= (int) $reparation['id_reparation'] ?>">
+
+            <?php if (isset($donnees['erreurs']['statut'])): ?>
+              <p class="tr-admin-banner tr-admin-banner-error"><?= htmlspecialchars($donnees['erreurs']['statut']) ?></p>
+            <?php endif; ?>
 
             <div class="tr-rd-status-row">
               <div>
                 <label for="statut" class="form-label">Statut</label>
 
-                <select class="form-select" id="statut" name="statut" aria-describedby="aide-statut" required>
+                <?php $statutSoumis = ($_POST['formulaire'] ?? '') === 'suivi' ? ($_POST['statut'] ?? '') : null; ?>
+
+                <select class="form-select" id="statut" name="statut" aria-describedby="aide-statut">
                   <?php foreach (Reparation::STATUTS as $statut): ?>
                     <?php
                     $estActuel = $statut === $reparation['statut'];
                     $estAutorise = in_array($statut, $donnees['statutsAutorises'], true);
+                    $estSelectionne = $statutSoumis !== null ? $statut === $statutSoumis : $estActuel;
                     ?>
                     <option value="<?= htmlspecialchars($statut) ?>"
-                            <?= $estActuel ? 'selected' : '' ?>
+                            <?= $estSelectionne ? 'selected' : '' ?>
                             <?= ($estActuel || $estAutorise) ? '' : 'disabled' ?>>
                       <?= $badges[$statut][0] ?>
                     </option>
@@ -312,15 +332,22 @@ $badgesDevis = [
               </p>
             </div>
 
-            <div class="mt-3" id="champ-restitution" hidden>
+            <div class="mt-3" id="champ-restitution" <?= $statutSoumis === 'restitué' ? '' : 'hidden' ?>>
               <label for="date-restitution" class="form-label">Date de restitution</label>
-              <input type="date" class="form-control" id="date-restitution" name="date_restitution"
+              <input type="date" class="form-control<?= isset($donnees['erreurs']['date_restitution']) ? ' is-invalid' : '' ?>" id="date-restitution" name="date_restitution"
+                     value="<?= $statutSoumis === 'restitué' ? htmlspecialchars($_POST['date_restitution'] ?? '') : '' ?>"
                      min="<?= date('Y-m-d', strtotime($reparation['date_depot'])) ?>">
+              <?php if (isset($donnees['erreurs']['date_restitution'])): ?>
+                <div class="invalid-feedback d-block"><?= htmlspecialchars($donnees['erreurs']['date_restitution']) ?></div>
+              <?php endif; ?>
             </div>
 
             <div class="mt-3">
               <label for="note" class="form-label">Note de suivi</label>
-              <textarea class="form-control" id="note" name="note" rows="3" required></textarea>
+              <textarea class="form-control<?= isset($donnees['erreurs']['note']) ? ' is-invalid' : '' ?>" id="note" name="note" rows="3"><?= ($_POST['formulaire'] ?? '') === 'suivi' ? htmlspecialchars($_POST['note'] ?? '') : '' ?></textarea>
+              <?php if (isset($donnees['erreurs']['note'])): ?>
+                <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['note']) ?></div>
+              <?php endif; ?>
             </div>
 
             <div class="tr-rd-followup-action">

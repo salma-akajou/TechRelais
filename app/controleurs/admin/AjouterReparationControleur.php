@@ -21,9 +21,19 @@ class AjouterReparationControleur
 
             $appareil = $idAppareil !== 0 ? Appareil::trouverParId($idAppareil) : null;
 
-            if ($appareil === null || $dateDepot === '' || $panneSignalee === '') {
-                $erreurs[] = "Sélectionnez un appareil du client et renseignez la date de dépôt et la panne signalée.";
-            } else {
+            if ($appareil === null) {
+                $erreurs['id_appareil'] = 'Sélectionnez un appareil du client.';
+            }
+
+            if ($dateDepot === '') {
+                $erreurs['date_depot'] = 'La date et l’heure de dépôt sont obligatoires.';
+            }
+
+            if ($panneSignalee === '') {
+                $erreurs['panne_signalee'] = 'La panne signalée est obligatoire.';
+            }
+
+            if (empty($erreurs)) {
                 $id = Reparation::creer(
                     $panneSignalee,
                     $accessoiresConfies !== '' ? $accessoiresConfies : null,

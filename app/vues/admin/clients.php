@@ -48,6 +48,10 @@ $nombre = count($donnees['clients']);
         <p class="tr-admin-banner tr-admin-banner-success">Le client a été créé.</p>
       <?php elseif (($_GET['action'] ?? '') === 'modifie'): ?>
         <p class="tr-admin-banner tr-admin-banner-success">Les coordonnées du client ont été mises à jour.</p>
+      <?php elseif (($_GET['action'] ?? '') === 'supprime'): ?>
+        <p class="tr-admin-banner tr-admin-banner-success">Le client a été supprimé.</p>
+      <?php elseif (($_GET['action'] ?? '') === 'utilise'): ?>
+        <p class="tr-admin-banner tr-admin-banner-error">Impossible de supprimer : ce client a encore des appareils enregistrés.</p>
       <?php endif; ?>
 
       <div class="tr-clients-toolbar">
@@ -127,6 +131,20 @@ $nombre = count($donnees['clients']);
                          title="Modifier">
                         <i class="bi bi-pencil" aria-hidden="true"></i>
                       </a>
+
+                      <form method="post" action="clients.php" onsubmit="return confirm('Supprimer le client « <?= htmlspecialchars($client['prenom'] . ' ' . $client['nom'], ENT_QUOTES) ?> » ?');">
+                        <input type="hidden" name="action" value="supprimer">
+                        <input type="hidden" name="id_utilisateur" value="<?= (int) $client['id_utilisateur'] ?>">
+
+                        <button
+                          type="submit"
+                          class="tr-admin-icon-button"
+                          aria-label="Supprimer le client <?= htmlspecialchars($client['prenom'] . ' ' . $client['nom']) ?>"
+                          title="<?= $client['nombre_appareils'] > 0 ? 'Impossible de supprimer : des appareils sont enregistrés à son nom' : 'Supprimer' ?>"
+                          <?= $client['nombre_appareils'] > 0 ? 'disabled' : '' ?>>
+                          <i class="bi bi-trash" aria-hidden="true"></i>
+                        </button>
+                      </form>
                     </div>
                   </td>
                 </tr>

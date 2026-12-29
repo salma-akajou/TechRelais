@@ -60,7 +60,7 @@ $types = ['Ordinateur portable', 'Unité centrale', 'Écran', 'Clavier', 'Souris
 
         <?php $appareil = $donnees['appareil']; $proprietaire = $donnees['proprietaire']; ?>
 
-        <form class="tr-add-device-form" method="post" action="modifier-appareil.php?id=<?= (int) $appareil['id_appareil'] ?>" enctype="multipart/form-data">
+        <form class="tr-add-device-form" method="post" action="modifier-appareil.php?id=<?= (int) $appareil['id_appareil'] ?>" enctype="multipart/form-data" novalidate>
           <input type="hidden" name="id_appareil" value="<?= (int) $appareil['id_appareil'] ?>">
 
           <div class="tr-add-device-body">
@@ -87,13 +87,16 @@ $types = ['Ordinateur portable', 'Unité centrale', 'Écran', 'Clavier', 'Souris
                     Type d’appareil <span class="tr-device-required" aria-hidden="true">*</span>
                   </label>
 
-                  <select class="form-select" id="type" name="type" required>
+                  <select class="form-select<?= isset($donnees['erreurs']['type']) ? ' is-invalid' : '' ?>" id="type" name="type">
                     <?php foreach ($types as $type): ?>
                       <option value="<?= htmlspecialchars($type) ?>" <?= $appareil['type'] === $type ? 'selected' : '' ?>>
                         <?= htmlspecialchars($type) ?>
                       </option>
                     <?php endforeach; ?>
                   </select>
+                  <?php if (isset($donnees['erreurs']['type'])): ?>
+                    <div class="invalid-feedback d-block"><?= htmlspecialchars($donnees['erreurs']['type']) ?></div>
+                  <?php endif; ?>
                 </div>
 
                 <div class="row g-4 mb-4">
@@ -102,16 +105,22 @@ $types = ['Ordinateur portable', 'Unité centrale', 'Écran', 'Clavier', 'Souris
                     <label for="marque" class="form-label">
                       Marque <span class="tr-device-required" aria-hidden="true">*</span>
                     </label>
-                    <input type="text" class="form-control" id="marque" name="marque"
-                           value="<?= htmlspecialchars($appareil['marque']) ?>" required>
+                    <input type="text" class="form-control<?= isset($donnees['erreurs']['marque']) ? ' is-invalid' : '' ?>" id="marque" name="marque"
+                           value="<?= htmlspecialchars($appareil['marque']) ?>">
+                    <?php if (isset($donnees['erreurs']['marque'])): ?>
+                      <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['marque']) ?></div>
+                    <?php endif; ?>
                   </div>
 
                   <div class="col-md-6">
                     <label for="modele" class="form-label">
                       Modèle <span class="tr-device-required" aria-hidden="true">*</span>
                     </label>
-                    <input type="text" class="form-control" id="modele" name="modele"
-                           value="<?= htmlspecialchars($appareil['modele']) ?>" required>
+                    <input type="text" class="form-control<?= isset($donnees['erreurs']['modele']) ? ' is-invalid' : '' ?>" id="modele" name="modele"
+                           value="<?= htmlspecialchars($appareil['modele']) ?>">
+                    <?php if (isset($donnees['erreurs']['modele'])): ?>
+                      <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['modele']) ?></div>
+                    <?php endif; ?>
                   </div>
 
                 </div>
@@ -131,10 +140,16 @@ $types = ['Ordinateur portable', 'Unité centrale', 'Écran', 'Clavier', 'Souris
                 <div class="tr-add-device-photo">
 
                   <div class="tr-add-device-preview">
+                    <div id="photo-placeholder" <?= $appareil['photo'] ? 'hidden' : '' ?>>
+                      <i class="bi bi-image" aria-hidden="true"></i>
+                      <p>Aucune photo sélectionnée</p>
+                    </div>
+
                     <img
-                      src="../../assets/images/<?= htmlspecialchars($appareil['photo'] ?? Appareil::photoGenerique($appareil['marque'])) ?>"
+                      <?php if ($appareil['photo']): ?>src="../../assets/images/<?= htmlspecialchars($appareil['photo']) ?>"<?php endif; ?>
                       id="photo-apercu"
-                      alt="Photo actuelle de l’appareil">
+                      alt="Photo actuelle de l’appareil"
+                      <?= $appareil['photo'] ? '' : 'hidden' ?>>
                   </div>
 
                   <input type="file" id="photo" name="photo" class="visually-hidden tr-add-device-file"
@@ -144,18 +159,12 @@ $types = ['Ordinateur portable', 'Unité centrale', 'Écran', 'Clavier', 'Souris
 
                   <p class="tr-add-device-hint" id="aide-photo">JPG ou PNG · Facultatif</p>
 
-                  <p id="erreur-photo" class="tr-add-device-photo-error" role="alert" hidden></p>
+                  <p id="erreur-photo" class="tr-add-device-photo-error" role="alert" <?= isset($donnees['erreurs']['photo']) ? '' : 'hidden' ?>><?= isset($donnees['erreurs']['photo']) ? htmlspecialchars($donnees['erreurs']['photo']) : '' ?></p>
 
                 </div>
               </div>
 
             </div>
-
-            <?php foreach ($donnees['erreurs'] as $erreur): ?>
-              <p class="tr-add-device-message tr-add-device-message-error" role="status">
-                <?= htmlspecialchars($erreur) ?>
-              </p>
-            <?php endforeach; ?>
 
           </div>
 
@@ -185,31 +194,42 @@ $types = ['Ordinateur portable', 'Unité centrale', 'Écran', 'Clavier', 'Souris
     // Aperçu d'une nouvelle photo choisie.
     const photo = document.getElementById("photo");
     const apercu = document.getElementById("photo-apercu");
+    const placeholder = document.getElementById("photo-placeholder");
     const erreurPhoto = document.getElementById("erreur-photo");
-    const photoActuelle = apercu.src;
+    const avaitPhotoActuelle = !apercu.hidden;
+    const photoActuelle = avaitPhotoActuelle ? apercu.src : null;
 
     let adresseApercu = null;
 
-    photo.addEventListener("change", function () {
+    function reinitialiserApercu() {
       if (adresseApercu) {
         URL.revokeObjectURL(adresseApercu);
         adresseApercu = null;
       }
 
+      if (avaitPhotoActuelle) {
+        apercu.src = photoActuelle;
+        apercu.hidden = false;
+        placeholder.hidden = true;
+      } else {
+        apercu.hidden = true;
+        apercu.removeAttribute("src");
+        placeholder.hidden = false;
+      }
+    }
+
+    photo.addEventListener("change", function () {
+      reinitialiserApercu();
       erreurPhoto.hidden = true;
-      photo.setCustomValidity("");
 
       const fichier = photo.files[0];
 
       if (!fichier) {
-        apercu.src = photoActuelle;
         return;
       }
 
       if (!["image/jpeg", "image/png"].includes(fichier.type)) {
         photo.value = "";
-        apercu.src = photoActuelle;
-        photo.setCustomValidity("Choisissez une image JPG ou PNG.");
 
         erreurPhoto.textContent = "Choisissez une image JPG ou PNG.";
         erreurPhoto.hidden = false;
@@ -217,8 +237,10 @@ $types = ['Ordinateur portable', 'Unité centrale', 'Écran', 'Clavier', 'Souris
       }
 
       adresseApercu = URL.createObjectURL(fichier);
-      apercu.alt = "Aperçu de la nouvelle photo";
       apercu.src = adresseApercu;
+      apercu.alt = "Aperçu de la nouvelle photo";
+      apercu.hidden = false;
+      placeholder.hidden = true;
     });
   </script>
 

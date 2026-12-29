@@ -57,7 +57,7 @@ $classePage = 'tr-add-client-page';
 
         <?php $client = $donnees['client']; ?>
 
-        <form class="tr-add-client-form" method="post" action="modifier-client.php?id=<?= (int) $client['id_utilisateur'] ?>">
+        <form class="tr-add-client-form" method="post" action="modifier-client.php?id=<?= (int) $client['id_utilisateur'] ?>" novalidate>
           <input type="hidden" name="id_utilisateur" value="<?= (int) $client['id_utilisateur'] ?>">
 
           <div class="tr-add-client-body">
@@ -70,45 +70,51 @@ $classePage = 'tr-add-client-page';
                 <label for="nom" class="form-label">
                   Nom <span class="tr-required" aria-hidden="true">*</span>
                 </label>
-                <input type="text" class="form-control" id="nom" name="nom"
+                <input type="text" class="form-control<?= isset($donnees['erreurs']['nom']) ? ' is-invalid' : '' ?>" id="nom" name="nom"
                        value="<?= htmlspecialchars($client['nom']) ?>"
-                       autocomplete="family-name" maxlength="50" required>
+                       autocomplete="family-name" maxlength="50">
+                <?php if (isset($donnees['erreurs']['nom'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['nom']) ?></div>
+                <?php endif; ?>
               </div>
 
               <div class="col-md-6">
                 <label for="prenom" class="form-label">
                   Prénom <span class="tr-required" aria-hidden="true">*</span>
                 </label>
-                <input type="text" class="form-control" id="prenom" name="prenom"
+                <input type="text" class="form-control<?= isset($donnees['erreurs']['prenom']) ? ' is-invalid' : '' ?>" id="prenom" name="prenom"
                        value="<?= htmlspecialchars($client['prenom']) ?>"
-                       autocomplete="given-name" maxlength="50" required>
+                       autocomplete="given-name" maxlength="50">
+                <?php if (isset($donnees['erreurs']['prenom'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['prenom']) ?></div>
+                <?php endif; ?>
               </div>
 
               <div class="col-md-6">
                 <label for="email" class="form-label">
                   Adresse e-mail <span class="tr-required" aria-hidden="true">*</span>
                 </label>
-                <input type="email" class="form-control" id="email" name="email"
+                <input type="email" class="form-control<?= isset($donnees['erreurs']['email']) ? ' is-invalid' : '' ?>" id="email" name="email"
                        value="<?= htmlspecialchars($client['email']) ?>"
-                       autocomplete="email" maxlength="100" required>
+                       autocomplete="email" maxlength="100">
+                <?php if (isset($donnees['erreurs']['email'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['email']) ?></div>
+                <?php endif; ?>
               </div>
 
               <div class="col-md-6">
                 <label for="telephone" class="form-label">
                   Téléphone <span class="tr-required" aria-hidden="true">*</span>
                 </label>
-                <input type="tel" class="form-control" id="telephone" name="telephone"
+                <input type="tel" class="form-control<?= isset($donnees['erreurs']['telephone']) ? ' is-invalid' : '' ?>" id="telephone" name="telephone"
                        value="<?= htmlspecialchars($client['telephone']) ?>"
-                       autocomplete="tel" maxlength="25" required>
+                       autocomplete="tel" maxlength="25">
+                <?php if (isset($donnees['erreurs']['telephone'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['telephone']) ?></div>
+                <?php endif; ?>
               </div>
 
             </div>
-
-            <?php foreach ($donnees['erreurs'] as $erreur): ?>
-              <p class="tr-add-client-message tr-add-client-message-error" role="status">
-                <?= htmlspecialchars($erreur) ?>
-              </p>
-            <?php endforeach; ?>
 
           </div>
 

@@ -21,12 +21,26 @@ class AjouterAppareilControleur
             $modele = trim($_POST['modele'] ?? '');
             $numeroSerie = trim($_POST['numero_serie'] ?? '');
 
-            if ($idClient === 0 || $type === '' || $marque === '' || $modele === '') {
-                $erreurs[] = 'Veuillez renseigner le client, le type, la marque et le modèle.';
-            } else {
+            if ($idClient === 0) {
+                $erreurs['id_utilisateur'] = 'Le client est obligatoire.';
+            }
+
+            if ($type === '') {
+                $erreurs['type'] = 'Le type est obligatoire.';
+            }
+
+            if ($marque === '') {
+                $erreurs['marque'] = 'La marque est obligatoire.';
+            }
+
+            if ($modele === '') {
+                $erreurs['modele'] = 'Le modèle est obligatoire.';
+            }
+
+            if (empty($erreurs)) {
                 $photo = $this->traiterPhotoEnvoyee($erreurs);
 
-                if ($erreurs === []) {
+                if (empty($erreurs)) {
                     Appareil::creer($type, $marque, $modele, $numeroSerie !== '' ? $numeroSerie : null, $photo, $idClient);
 
                     header('Location: appareils.php?action=ajoute');
@@ -50,14 +64,14 @@ class AjouterAppareilControleur
         }
 
         if ($_FILES['photo']['error'] !== UPLOAD_ERR_OK) {
-            $erreurs[] = "Erreur lors de l'envoi de la photo.";
+            $erreurs['photo'] = "Erreur lors de l'envoi de la photo.";
             return null;
         }
 
         $informations = getimagesize($_FILES['photo']['tmp_name']);
 
         if ($informations === false || !isset(self::TYPES_MIME_AUTORISES[$informations['mime']])) {
-            $erreurs[] = 'La photo doit être une image JPG ou PNG.';
+            $erreurs['photo'] = 'La photo doit être une image JPG ou PNG.';
             return null;
         }
 

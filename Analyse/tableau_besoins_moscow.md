@@ -41,8 +41,10 @@ Ce tableau recense, pour chaque acteur (Visiteur, Client, Administrateur), les b
 | Consulter un tableau de bord (réparations non restituées, devis en attente, appareils prêts à récupérer) | Should have |
 | Créer les comptes clients | Must have |
 | Modifier les coordonnées d'un client | Should have |
+| Supprimer un client (si aucun appareil n'est enregistré à son nom) | Could have |
 | Enregistrer un appareil et l'associer à son propriétaire | Must have |
 | Modifier les informations d'un appareil | Should have |
+| Supprimer un appareil (si aucun dossier de réparation n'y est rattaché) | Could have |
 | Ouvrir un dossier de réparation | Must have |
 | Renseigner la panne signalée et les accessoires confiés | Must have |
 | Saisir le diagnostic | Must have |

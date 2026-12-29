@@ -49,6 +49,10 @@ $nombre = count($donnees['appareils']);
         <p class="tr-admin-banner tr-admin-banner-success">L'appareil a été enregistré.</p>
       <?php elseif (($_GET['action'] ?? '') === 'modifie'): ?>
         <p class="tr-admin-banner tr-admin-banner-success">L'appareil a été mis à jour.</p>
+      <?php elseif (($_GET['action'] ?? '') === 'supprime'): ?>
+        <p class="tr-admin-banner tr-admin-banner-success">L'appareil a été supprimé.</p>
+      <?php elseif (($_GET['action'] ?? '') === 'utilise'): ?>
+        <p class="tr-admin-banner tr-admin-banner-error">Impossible de supprimer : cet appareil est encore lié à un dossier de réparation.</p>
       <?php endif; ?>
 
       <div class="tr-devices-admin-toolbar">
@@ -102,11 +106,15 @@ $nombre = count($donnees['appareils']);
                 <tr class="tr-device-admin-row">
                   <th scope="row">
                     <div class="tr-devices-admin-product">
-                      <img
-                        src="../../assets/images/<?= htmlspecialchars($appareil['photo'] ?? Appareil::photoGenerique($appareil['marque'])) ?>"
-                        alt="<?= htmlspecialchars($appareil['marque'] . ' ' . $appareil['modele']) ?>"
-                        width="800"
-                        height="600">
+                      <?php if ($appareil['photo']): ?>
+                        <img
+                          src="../../assets/images/<?= htmlspecialchars($appareil['photo']) ?>"
+                          alt="<?= htmlspecialchars($appareil['marque'] . ' ' . $appareil['modele']) ?>"
+                          width="800"
+                          height="600">
+                      <?php else: ?>
+                        <div class="tr-device-photo-placeholder" aria-hidden="true"><i class="bi bi-image"></i></div>
+                      <?php endif; ?>
 
                       <div class="tr-devices-admin-description">
                         <span class="tr-device-admin-name"><?= htmlspecialchars($appareil['marque'] . ' ' . $appareil['modele']) ?></span>
@@ -136,6 +144,20 @@ $nombre = count($donnees['appareils']);
                          title="Modifier">
                         <i class="bi bi-pencil" aria-hidden="true"></i>
                       </a>
+
+                      <form method="post" action="appareils.php" onsubmit="return confirm('Supprimer l’appareil « <?= htmlspecialchars($appareil['marque'] . ' ' . $appareil['modele']) ?> » ?');">
+                        <input type="hidden" name="action" value="supprimer">
+                        <input type="hidden" name="id_appareil" value="<?= (int) $appareil['id_appareil'] ?>">
+
+                        <button
+                          type="submit"
+                          class="tr-admin-icon-button"
+                          <?= (int) $appareil['nombre_reparations'] > 0 ? 'disabled' : '' ?>
+                          aria-label="Supprimer <?= htmlspecialchars($appareil['marque'] . ' ' . $appareil['modele']) ?>"
+                          title="<?= (int) $appareil['nombre_reparations'] > 0 ? 'Cet appareil est lié à un dossier de réparation' : 'Supprimer' ?>">
+                          <i class="bi bi-trash" aria-hidden="true"></i>
+                        </button>
+                      </form>
                     </div>
                   </td>
                 </tr>

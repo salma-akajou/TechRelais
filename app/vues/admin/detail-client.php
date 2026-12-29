@@ -127,11 +127,15 @@ $classePage = 'tr-client-detail-page';
                 <li class="tr-client-detail-device">
 
                   <div class="tr-client-detail-photo">
-                    <img
-                      src="../../assets/images/<?= htmlspecialchars($appareil['photo'] ?? Appareil::photoGenerique($appareil['marque'])) ?>"
-                      alt="<?= htmlspecialchars($appareil['type'] . ' ' . $appareil['marque'] . ' ' . $appareil['modele']) ?>"
-                      width="800"
-                      height="600">
+                    <?php if ($appareil['photo']): ?>
+                      <img
+                        src="../../assets/images/<?= htmlspecialchars($appareil['photo']) ?>"
+                        alt="<?= htmlspecialchars($appareil['type'] . ' ' . $appareil['marque'] . ' ' . $appareil['modele']) ?>"
+                        width="800"
+                        height="600">
+                    <?php else: ?>
+                      <div class="tr-device-photo-placeholder" aria-hidden="true"><i class="bi bi-image"></i></div>
+                    <?php endif; ?>
                   </div>
 
                   <div class="tr-client-detail-device-info">

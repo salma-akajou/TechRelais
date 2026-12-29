@@ -260,6 +260,18 @@ class Reparation
         return (int) $stmt->fetchColumn();
     }
 
+    // Utilisé avant la suppression d'un appareil : la contrainte
+    // ON DELETE RESTRICT l'empêche tant qu'un dossier y est rattaché.
+    public static function compterParAppareil(int $idAppareil)
+    {
+        global $pdo;
+
+        $stmt = $pdo->prepare('SELECT COUNT(*) FROM REPARATION WHERE id_appareil = ?');
+        $stmt->execute([$idAppareil]);
+
+        return (int) $stmt->fetchColumn();
+    }
+
     public static function compterEnCoursParProprietaire(int $idProprietaire)
     {
         global $pdo;

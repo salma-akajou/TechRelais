@@ -8,19 +8,6 @@ require_once __DIR__ . '/../config/connexion.php';
  */
 class Appareil
 {
-    // Photo générique selon la marque, utilisée quand aucune photo
-    // n'a été envoyée pour cet appareil.
-    public static function photoGenerique(string $marque)
-    {
-        $correspondances = [
-            'hp' => 'hp-pavilion.png',
-            'dell' => 'dell-optiplex.png',
-            'lenovo' => 'lenovo-thinkpad.png',
-        ];
-
-        return $correspondances[mb_strtolower($marque)] ?? 'hp-pavilion.png';
-    }
-
     public static function trouverParId(int $id)
     {
         global $pdo;
@@ -86,7 +73,8 @@ class Appareil
         global $pdo;
 
         $sql = "SELECT a.id_appareil, a.type, a.marque, a.modele, a.numero_serie, a.photo,
-                    u.id_utilisateur, u.nom AS proprietaire_nom, u.prenom AS proprietaire_prenom
+                    u.id_utilisateur, u.nom AS proprietaire_nom, u.prenom AS proprietaire_prenom,
+                    (SELECT COUNT(*) FROM REPARATION r WHERE r.id_appareil = a.id_appareil) AS nombre_reparations
                 FROM APPAREIL a
                 JOIN UTILISATEUR u ON u.id_utilisateur = a.id_proprietaire
                 WHERE 1 = 1";
@@ -131,5 +119,16 @@ class Appareil
 
         $stmt = $pdo->prepare($sql);
         $stmt->execute([$type, $marque, $modele, $numeroSerie, $photo, $id]);
+    }
+
+    // Suppression possible uniquement si aucun dossier de réparation
+    // n'est rattaché à l'appareil (vérifié par le contrôleur avant appel,
+    // la contrainte ON DELETE RESTRICT protège aussi la base).
+    public static function supprimer(int $id)
+    {
+        global $pdo;
+
+        $stmt = $pdo->prepare('DELETE FROM APPAREIL WHERE id_appareil = ?');
+        $stmt->execute([$id]);
     }
 }

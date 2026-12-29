@@ -19,15 +19,33 @@ class AjouterClientControleur
             $telephone = trim($_POST['telephone'] ?? '');
             $motDePasse = $_POST['mot_de_passe'] ?? '';
 
-            if ($nom === '' || $prenom === '' || $email === '' || $telephone === '' || $motDePasse === '') {
-                $erreurs[] = 'Veuillez renseigner tous les champs.';
+            if ($nom === '') {
+                $erreurs['nom'] = 'Le nom est obligatoire.';
+            }
+
+            if ($prenom === '') {
+                $erreurs['prenom'] = 'Le prénom est obligatoire.';
+            }
+
+            if ($telephone === '') {
+                $erreurs['telephone'] = 'Le téléphone est obligatoire.';
+            }
+
+            if ($email === '') {
+                $erreurs['email'] = 'L’adresse e-mail est obligatoire.';
             } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                $erreurs[] = 'Adresse e-mail invalide.';
+                $erreurs['email'] = 'Adresse e-mail invalide.';
             } elseif (Utilisateur::emailExiste($email)) {
-                $erreurs[] = 'Cette adresse e-mail est déjà utilisée par un autre compte.';
+                $erreurs['email'] = 'Cette adresse e-mail est déjà utilisée par un autre compte.';
+            }
+
+            if ($motDePasse === '') {
+                $erreurs['mot_de_passe'] = 'Le mot de passe initial est obligatoire.';
             } elseif (mb_strlen($motDePasse) < 8) {
-                $erreurs[] = 'Le mot de passe initial doit contenir au moins 8 caractères.';
-            } else {
+                $erreurs['mot_de_passe'] = 'Le mot de passe initial doit contenir au moins 8 caractères.';
+            }
+
+            if (empty($erreurs)) {
                 Utilisateur::creerClient($nom, $prenom, $email, $telephone, $motDePasse);
 
                 header('Location: clients.php?action=ajoute');

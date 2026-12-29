@@ -2131,6 +2131,28 @@ html {
   object-fit: contain;
 }
 
+/* Icône neutre affichée à la place d'une photo quand aucune photo
+   n'a été envoyée pour l'appareil : même cadre qu'une vraie photo,
+   avec une icône assez grande pour bien le remplir. */
+.tr-device-photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #9aa6ab;
+  font-size: 2.5rem;
+}
+
+.tr-devices-admin-product .tr-device-photo-placeholder {
+  flex-shrink: 0;
+  width: 115px;
+  height: 85px;
+  border-radius: 8px;
+  background: #eeecea;
+  font-size: 2rem;
+}
+
 /* Informations */
 
 .tr-device-information {

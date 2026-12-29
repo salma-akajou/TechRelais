@@ -122,6 +122,8 @@ Un client peut posséder plusieurs appareils.
 
 Un même appareil peut faire l’objet de plusieurs réparations au fil du temps. Chaque nouveau dépôt donne lieu à un dossier distinct.
 
+Un appareil peut être supprimé par l’administrateur uniquement si aucun dossier de réparation n’y est rattaché.
+
 ### Ouverture d’un dossier de réparation
 
 Lors du dépôt, l’administrateur sélectionne l’appareil concerné et renseigne :
@@ -295,9 +297,9 @@ L’acceptation ou le refus du devis s’effectue directement dans le détail de
 | Page | Contenu |
 |---|---|
 | Tableau de bord | Indicateurs et derniers dossiers enregistrés |
-| Gestion des clients | Liste des clients, recherche et accès à leurs informations |
+| Gestion des clients | Liste des clients (du plus récent au plus ancien), recherche et accès à leurs informations, avec suppression possible uniquement si aucun appareil n'est enregistré à leur nom |
 | Ajouter / modifier un client | Coordonnées et création du compte lors de l’ajout |
-| Gestion des appareils | Liste des appareils et recherche par propriétaire |
+| Gestion des appareils | Liste des appareils et recherche par propriétaire, avec suppression possible uniquement si aucun dossier de réparation n'y est rattaché |
 | Ajouter / modifier un appareil | Type, marque, modèle, numéro de série et propriétaire |
 | Gestion des réparations | Liste des dossiers et filtres |
 | Ajouter une réparation | Sélection de l’appareil, panne signalée et informations de dépôt |

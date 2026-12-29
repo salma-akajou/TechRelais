@@ -108,6 +108,15 @@ class Utilisateur
         return (int) $stmt->fetchColumn();
     }
 
+    // Ne supprime jamais un compte administrateur.
+    public static function supprimer(int $id)
+    {
+        global $pdo;
+
+        $stmt = $pdo->prepare("DELETE FROM UTILISATEUR WHERE id_utilisateur = ? AND role = 'client'");
+        $stmt->execute([$id]);
+    }
+
     // Liste des clients (jamais l'administrateur), avec nombre
     // d'appareils enregistrés, pour la page "Clients" de l'administration.
     public static function rechercherClients(string $recherche)
@@ -127,7 +136,7 @@ class Utilisateur
             $parametres[] = '%' . $recherche . '%';
         }
 
-        $sql .= ' ORDER BY u.nom, u.prenom';
+        $sql .= ' ORDER BY u.id_utilisateur DESC';
 
         $stmt = $pdo->prepare($sql);
         $stmt->execute($parametres);
