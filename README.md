@@ -344,7 +344,6 @@ Les formulaires de modification reprennent la structure des formulaires d’ajou
 - Requêtes préparées avec PDO.
 - Contrôle des rôles et des droits d’accès.
 - Vérification du propriétaire avant tout accès à un dossier client.
-- Protection des formulaires contre les requêtes non autorisées (CSRF).
 - Échappement des contenus affichés pour prévenir les injections de scripts (XSS).
 - Vérification des statuts et des transitions autorisées côté serveur.
 - Messages de confirmation pour les décisions concernant les devis.
